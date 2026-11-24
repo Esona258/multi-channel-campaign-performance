@@ -1,0 +1,12 @@
+field_path,data_type,daily_tables_with_field
+event_params,"ARRAY<STRUCT<key STRING, value STRUCT<string_value STRING, int_value INT64, float_value FLOAT64, double_value FLOAT64>>>",92
+event_params.key,STRING,92
+event_params.value,"STRUCT<string_value STRING, int_value INT64, float_value FLOAT64, double_value FLOAT64>",92
+event_params.value.double_value,FLOAT64,92
+event_params.value.float_value,FLOAT64,92
+event_params.value.int_value,INT64,92
+event_params.value.string_value,STRING,92
+traffic_source,"STRUCT<medium STRING, name STRING, source STRING>",92
+traffic_source.medium,STRING,92
+traffic_source.name,STRING,92
+traffic_source.source,STRING,92

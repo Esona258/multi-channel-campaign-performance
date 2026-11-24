@@ -1,0 +1,12 @@
+field_name,value_status,event_count,share_of_events
+device.category,populated,4295584,1.0
+device.operating_system,populated,4295584,1.0
+event_timestamp,populated,4295584,1.0
+geo.city,placeholder,1795444,0.41797436623285683
+geo.city,populated,2500140,0.58202563376714322
+geo.country,placeholder,32208,0.0074979327607142595
+geo.country,populated,4263376,0.99250206723928569
+geo.region,placeholder,403316,0.093890842316201942
+geo.region,populated,3892268,0.90610915768379807
+user_id,null,4295584,1.0
+user_pseudo_id,populated,4295584,1.0

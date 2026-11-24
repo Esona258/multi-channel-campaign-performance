@@ -1,0 +1,13 @@
+event_name,field_name,value_status,event_count,share_of_event_type
+add_to_cart,currency,key_absent,58543,1.0
+add_to_cart,value,key_absent,58543,1.0
+begin_checkout,currency,key_absent,38757,1.0
+begin_checkout,value,key_absent,38757,1.0
+purchase,currency,populated,5692,1.0
+purchase,transaction_id,key_absent,450,0.079058327477160933
+purchase,transaction_id,no_nonblank_string,456,0.080112438510189746
+purchase,transaction_id,populated,4786,0.84082923401264931
+purchase,value,key_absent,450,0.079058327477160933
+purchase,value,populated,5242,0.92094167252283909
+view_item,currency,key_absent,386068,1.0
+view_item,value,key_absent,386068,1.0

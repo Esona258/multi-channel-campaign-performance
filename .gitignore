@@ -1,0 +1,35 @@
+# Credentials and private keys
+credentials/
+secrets/
+credentials.json
+credentials.*.json
+*credentials*.json
+*service-account*.json
+service_account*.json
+application_default_credentials.json
+*.pem
+*.key
+*.p12
+*.pfx
+.netrc
+
+# Local environment files
+.env
+.env.*
+.venv/
+venv/
+
+# Temporary files and caches
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*~
+~$*
+__pycache__/
+.pytest_cache/
+
+# Original profiling exports retained locally
+/data/profiling/04c_event_traffic_key_coverage.csv
+/data/profiling/05e_repeated_purchase_transaction_ids.csv

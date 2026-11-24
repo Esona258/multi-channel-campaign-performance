@@ -1,0 +1,5 @@
+event_name,event_count,events_without_items,item_rows,item_rows_without_id_or_name,item_rows_with_null_quantity,item_rows_with_nonpositive_quantity,item_rows_with_null_price,item_rows_with_invalid_price,item_rows_with_zero_price,purchases_with_null_transaction_id,purchases_with_blank_transaction_id,purchases_with_placeholder_transaction_id,purchases_with_null_revenue,purchases_with_invalid_revenue,purchases_with_zero_revenue,purchases_with_comparable_item_quantity,purchases_with_quantity_mismatch
+add_to_cart,58543,0,667426,144,630166,3,144,0,0,,,,,,,,
+begin_checkout,38757,6766,77980,1933,1933,0,1933,0,0,,,,,,,,
+purchase,5692,2,16003,448,448,0,448,0,0,23,0,883,450,0,0,5242,0
+view_item,386068,144192,2748246,9,2729121,0,9,0,0,,,,,,,,

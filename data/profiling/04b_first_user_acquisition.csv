@@ -1,0 +1,17 @@
+field_name,field_value,value_status,event_count,share_of_events
+campaign,(organic),populated,1439399,0.33508808115497218
+campaign,(direct),populated,989684,0.23039568077355721
+campaign,<Other>,populated,782379,0.18213565373183249
+campaign,(referral),populated,778077,0.18113416010488911
+campaign,(data deleted),populated,306045,0.071246424234748987
+medium,organic,populated,1439399,0.33508808115497218
+medium,(none),populated,989684,0.23039568077355721
+medium,referral,populated,778087,0.18113648807705773
+medium,<Other>,populated,597482,0.13909214672556747
+medium,(data deleted),populated,313917,0.073079003925892269
+medium,cpc,populated,177015,0.041208599342953137
+source,google,populated,1500418,0.34929313453071809
+source,<Other>,populated,1131013,0.26329667863554757
+source,(direct),populated,989684,0.23039568077355721
+source,shop.googlemerchandisestore.com,populated,365774,0.085151169200741977
+source,(data deleted),populated,308695,0.071863336859435176

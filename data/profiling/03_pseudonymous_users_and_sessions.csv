@@ -1,0 +1,2 @@
+pseudonymous_user_count,observed_session_count,session_start_event_count,missing_user_id_event_count,missing_session_id_event_count,conflicting_session_id_event_count,events_without_usable_session_pair
+270154,360129,354970,0,0,0,0
