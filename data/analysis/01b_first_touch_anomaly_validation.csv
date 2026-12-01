@@ -1,0 +1,6 @@
+first_touch_class,classified_ids,chronology_exception_ids,min_gap_micros,max_gap_micros,avg_gap_micros
+before,8417,0,,,
+within,257304,3,17977466638,42262606372,33263845746.666666667
+after,0,0,,,
+no_usable_timestamp,4433,0,,,
+conflicting_usable_timestamps,0,0,,,

@@ -12,6 +12,10 @@ application_default_credentials.json
 *.p12
 *.pfx
 .netrc
+*api-key*.json
+*api_key*.json
+*api-key*.txt
+*api_key*.txt
 
 # Local environment files
 .env
@@ -29,6 +33,14 @@ temp/
 ~$*
 __pycache__/
 .pytest_cache/
+*.bak
+
+# Private inputs and identifier-level extracts
+/data/raw/
+/data/private/
+*raw*transaction*id*.csv
+*raw*user*id*.csv
+*user_pseudo_id*.csv
 
 # Original profiling exports retained locally
 /data/profiling/04c_event_traffic_key_coverage.csv
