@@ -1,0 +1,17 @@
+row_type,pair_status,source_status,first_user_source,medium_status,first_user_medium,newly_acquired_users,acquisition_share_pct,acquisition_rank,eligible_users,grouped_users,expected_eligible_users,reconciliation_difference,counts_reconcile
+category,pair_observed,recorded,google,recorded,organic,77850,30.256392318723986,1,,,,,
+category,pair_observed,recorded,(direct),recorded,(none),52746,20.4997260018422,2,,,,,
+category,pair_observed,unknown,<Other>,unknown,<Other>,39232,15.247511669212324,3,,,,,
+category,pair_unresolved,conflicting,,conflicting,,34772,13.51413325249416,4,,,,,
+category,pair_observed,unknown,<Other>,recorded,referral,20303,7.8907582947598334,5,,,,,
+category,pair_observed,recorded,google,recorded,cpc,11779,4.5779068095343582,6,,,,,
+category,pair_observed,recorded,shop.googlemerchandisestore.com,recorded,referral,10973,4.2646550149435871,7,,,,,
+category,pair_observed,unknown,<Other>,recorded,organic,7127,2.7699076179260866,8,,,,,
+category,pair_unresolved,unknown,<Other>,conflicting,,1003,0.38981581882697697,9,,,,,
+category,pair_unresolved,conflicting,,recorded,referral,597,0.23202397192393343,10,,,,,
+category,pair_unresolved,recorded,google,conflicting,,521,0.20248658186326518,11,,,,,
+category,pair_unresolved,conflicting,,recorded,organic,364,0.14146855239583211,12,,,,,
+category,pair_observed,unknown,(data deleted),unknown,(data deleted),32,0.01243679581501821,13,,,,,
+category,pair_observed,recorded,google,unknown,<Other>,1,0.00038864986921931905,14,,,,,
+category,pair_observed,unknown,<Other>,unknown,(data deleted),1,0.00038864986921931905,14,,,,,
+reconciliation,,,,,,,,,257301,257301,257301,0,true
