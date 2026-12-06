@@ -1,6 +1,6 @@
 # Multi-Channel Campaign Performance
 
-A marketing analytics portfolio project using Google Analytics 4 (GA4) e-commerce data. Data discovery, profiling, Phase 1 acquisition analysis and Phase 2 campaign effectiveness analysis are complete. The project examines how observed users first arrived at the Google Merchandise Store and how their subsequent website behaviour and purchasing activity varied by first-user acquisition.
+A marketing analytics portfolio project using Google Analytics 4 (GA4) e-commerce data. Data discovery, profiling and Phases 1–3 are complete. The project examines acquisition, campaign effectiveness and observed shopping behaviour at the Google Merchandise Store.
 
 ## Business and research objectives
 
@@ -65,7 +65,17 @@ Phase 2 applies the Phase 1 eligibility rules, retains original and exploratory 
 - **03e** · [SQL](sql/analysis/03e_equal_follow_up_purchase_outcomes.sql) · [aggregate CSV](data/analysis/03e_equal_follow_up_purchase_outcomes.csv)
 - **03f** · [SQL](sql/analysis/03f_transaction_and_revenue_quality.sql) · [aggregate CSV](data/analysis/03f_transaction_and_revenue_quality.csv)
 - **Historical schema precheck** · [SQL](sql/profiling/05a_verify_historical_schema.sql) · [aggregate CSV](data/profiling/05a_verify_historical_schema.csv)
-- [Analytical reflection journal for Phases 1 and 2](reports/analytical_reflection_journal.md)
+- [Analytical reflection journal for Phases 1–3](reports/analytical_reflection_journal.md)
+
+## Completed Phase 3 consumer behaviour analysis
+
+**Status** · Complete.
+
+- **Shopping funnel** · Among 360,129 observed sessions, 77,020 had a timed product view and 2,778 completed the strict ordered funnel. Of 4,848 purchase sessions, 2,070 lacked a complete strict sequence.
+- **Product identifiers** · Only four IDs appeared at both view and purchase stages. The restricted exact-name sensitivity covered 77 of 16,003 purchase item rows. The evidence does not support product-level progression rankings.
+- **Early browsing** · Among IDs without a first-day purchase, 76.38% of subsequent purchasers viewed a product during the first 24 hours, compared with 19.30% of IDs without a purchase in the 14-day window.
+
+The [Phase 3 report](reports/phase_03_consumer_behaviour_analysis.md) links the four SQL and CSV pairs and describes the methods, findings, limitations and cross-functional recommendations.
 
 ## Data quality and attribution limitations
 
@@ -77,20 +87,16 @@ Missing revenue and unusable or repeated transaction IDs affect revenue and uniq
 
 ```text
 sql/profiling/    12 profiling queries
-sql/analysis/     First-touch validation and Phase 1 and 2 analysis queries
+sql/analysis/     First-touch validation and Phase 1–3 analysis queries
 data/profiling/   11 public profiling CSVs, including two summaries
-data/analysis/    Aggregate validation, acquisition and purchase outcome CSVs
-reports/          Profiling, rules, Phase 1 and 2 reports and analytical reflection journal
+data/analysis/    Aggregate validation, acquisition, purchase outcome and behaviour CSVs
+reports/          Profiling, rules, Phase 1–3 reports and analytical reflection journal
 ```
 
 ## Research Question 1
 
 > Which first-user acquisition channels attracted users, and how did their subsequent website behaviour and purchasing activity differ?
 
-## Phases 3 and 4
+## Phase 4
 
-**Status** · Phases 3 and 4 pending.
-
-- Examine the ordered product-view-to-purchase funnel.
-- Determine which product and retention measures the available observations support.
-- Prepare validated findings for the planned Power BI dashboard and document the evidence required for commercial evaluation.
+**Status** · Pending. The Power BI dashboard remains planned.

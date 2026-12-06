@@ -1,6 +1,6 @@
 # Analytical reflection journal
 
-This journal records how the questions and interpretations developed across Phases 1 and 2. It draws on the documented analysis and preserves material for the planned Lovable storytelling website. [Phase 1 acquisition analysis](phase_01_acquisition_analysis.md) · [Phase 2 campaign effectiveness analysis](phase_02_campaign_effectiveness_analysis.md)
+This journal records how the questions and interpretations developed across Phases 1 to 3. It draws on the documented analysis and preserves material for the planned Lovable storytelling website. [Phase 1 acquisition analysis](phase_01_acquisition_analysis.md) · [Phase 2 campaign effectiveness analysis](phase_02_campaign_effectiveness_analysis.md) · [Phase 3 consumer behaviour analysis](phase_03_consumer_behaviour_analysis.md)
 
 ## Phase 1 · From acquisition volume to effectiveness
 
@@ -35,3 +35,17 @@ This journal records how the questions and interpretations developed across Phas
 **Ethical judgement.** Consumer autonomy, dignity and empowerment matter when interpreting and acting on behaviour. Clear information can help people make their own choices and create mutual value when an offer meets a real need.
 
 **Collaboration.** Analytics can trace attribution and check the measurement. Marketing and SEO can supply campaign objectives, targeting and search evidence. Merchandising and E-commerce can explain offers, availability and checkout changes. Finance and Order Operations can reconcile orders and revenue, and CRM can help assess repeat purchasing where appropriate linkage and history exist. Decisions about effectiveness draw on that context, the observed evidence and professional judgement.
+
+## Phase 3 · Following the evidence through the funnel
+
+**Documented discovery.** There were 2,778 complete strict shopping sequences and 4,848 sessions with an observed purchase. Of the 2,070 purchase sessions outside the strict funnel, 56 could complete the sequence if their tied events occurred in the required order.
+
+**Reflection.** A strict funnel answers a question about the order of recorded actions. Purchases outside that sequence and journeys that stop within a session are worth investigating with the teams that own the store and its instrumentation.
+
+**Documented discovery.** Product-view IDs were almost all alphanumeric, while checkout and purchase IDs were entirely numeric. Only four IDs appeared at both view and purchase stages. A restrictive exact-name match recovered 55 strict view-to-purchase session-name combinations, with only 77 purchase item rows eligible. The original screening output also contained 89 invalid stronger-progression flags from floating-point rounding around zero.
+
+**Reflection.** The identifier audit changed the commercial question from which products progress best to whether the same product can be tracked through the store. Catalogue and engineering evidence is needed to establish SKU and variant identity. Reconciled totals and a valid business interpretation require separate checks.
+
+**Documented discovery.** Among IDs without a first-day purchase, 76.38% of subsequent purchasers had viewed a product in the first 24 hours, compared with 19.30% of IDs with no observed purchase in 14 days.
+
+**Reflection.** Separating first-day purchasers made the timing of the comparison clearer. Early browsing can inform questions about product discovery and shopping support. The observed association leaves motivation and the effect of any intervention open.
