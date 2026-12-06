@@ -1,6 +1,6 @@
 # Multi-Channel Campaign Performance
 
-A marketing analytics portfolio project using Google Analytics 4 (GA4) e-commerce data. Data discovery, profiling and Phase 1 acquisition analysis are complete. The project examines how observed users first arrived at the Google Merchandise Store and how their subsequent website behaviour and purchasing activity varied by first-user acquisition.
+A marketing analytics portfolio project using Google Analytics 4 (GA4) e-commerce data. Data discovery, profiling, Phase 1 acquisition analysis and Phase 2 campaign effectiveness analysis are complete. The project examines how observed users first arrived at the Google Merchandise Store and how their subsequent website behaviour and purchasing activity varied by first-user acquisition.
 
 ## Business and research objectives
 
@@ -46,6 +46,27 @@ The original Step 4C and 5E exports are retained locally and ignored by Git. The
 
 The daily results reconcile to the source-medium totals. Acquisition volume describes observed first-touch activity. Campaign effectiveness, profitability and ROI require additional evidence. See the [Phase 1 Acquisition Analysis](reports/phase_01_acquisition_analysis.md).
 
+## Completed Phase 2 campaign effectiveness analysis
+
+**Status** · Complete. The extended academic literature review is deferred until after project completion.
+
+- **Purchase outcomes** · Across 257,301 newly acquired IDs, 3,509 purchased (1.364%), generating 4,407 recorded purchase events and $274,711 in structured event revenue.
+- **Channel scale and value** · Google / organic led identifiable groups in acquisition and purchasers under both attribution approaches. Under the exploratory full-period assignment, Google / CPC recorded $1.23 per acquired ID versus $1.08 for Google / organic. Under original attribution the figures were $0.31 and $0.28. Recorded revenue per acquired ID cannot establish profitability.
+- **Attribution quality** · All 37,257 IDs with at least one conflicting field had conflicts observable across sessions only. The exploratory method reassigned 25,086 IDs where earliest-session and earliest complete timed first-user evidence agreed.
+- **Equal follow-up** · The elapsed 14-day purchaser rate was 1.449% for November, 1.399% for December and 0.610% for the eligible part of January. UTC coverage buffers and complete follow-up criteria excluded 43,201 IDs.
+- **Order quality** · Of 4,407 purchase events, 622 lacked a usable transaction ID. The remaining events contained 3,529 distinct usable IDs, including 250 repeated IDs. The restricted revenue sensitivity uses a subset and requires order-system reconciliation for commercial use.
+
+Phase 2 applies the Phase 1 eligibility rules, retains original and exploratory attribution side by side, and compares purchases within equal elapsed follow-up. The obfuscated sample, provisional UTC boundaries, attribution ambiguity and unavailable cost, margin and order evidence limit commercial interpretation. The [Phase 2 report](reports/phase_02_campaign_effectiveness_analysis.md) links every SQL and CSV pair and covers the commercial research, stakeholder requirements and 30/60/90-day roadmap.
+
+- **03a** · [SQL](sql/analysis/03a_acquisition_group_purchase_outcomes.sql) · [aggregate CSV](data/analysis/03a_acquisition_group_purchase_outcomes.csv)
+- **03b** · [SQL](sql/analysis/03b_attribution_conflict_and_engagement.sql) · [aggregate CSV](data/analysis/03b_attribution_conflict_and_engagement.csv)
+- **03c** · [SQL](sql/analysis/03c_attribution_conflict_timing.sql) · [aggregate CSV](data/analysis/03c_attribution_conflict_timing.csv)
+- **03d** · [SQL](sql/analysis/03d_attribution_sensitivity_analysis.sql) · [aggregate CSV](data/analysis/03d_attribution_sensitivity_analysis.csv)
+- **03e** · [SQL](sql/analysis/03e_equal_follow_up_purchase_outcomes.sql) · [aggregate CSV](data/analysis/03e_equal_follow_up_purchase_outcomes.csv)
+- **03f** · [SQL](sql/analysis/03f_transaction_and_revenue_quality.sql) · [aggregate CSV](data/analysis/03f_transaction_and_revenue_quality.csv)
+- **Historical schema precheck** · [SQL](sql/profiling/05a_verify_historical_schema.sql) · [aggregate CSV](data/profiling/05a_verify_historical_schema.csv)
+- [Analytical reflection journal for Phases 1 and 2](reports/analytical_reflection_journal.md)
+
 ## Data quality and attribution limitations
 
 First-user source, medium and campaign describe original acquisition. Event-level source, medium and campaign parameters appear on roughly one-third of events, and the profiling did not establish a reliable basis for session-level campaign attribution or campaign ROI.
@@ -56,18 +77,20 @@ Missing revenue and unusable or repeated transaction IDs affect revenue and uniq
 
 ```text
 sql/profiling/    12 profiling queries
-sql/analysis/     First-touch validation and Phase 1 acquisition queries
+sql/analysis/     First-touch validation and Phase 1 and 2 analysis queries
 data/profiling/   11 public profiling CSVs, including two summaries
-data/analysis/    Aggregate validation and acquisition CSVs
-reports/          Data Profiling Report, Analysis Rules and Phase 1 report
+data/analysis/    Aggregate validation, acquisition and purchase outcome CSVs
+reports/          Profiling, rules, Phase 1 and 2 reports and analytical reflection journal
 ```
 
 ## Research Question 1
 
 > Which first-user acquisition channels attracted users, and how did their subsequent website behaviour and purchasing activity differ?
 
-## Remaining analytical work
+## Phases 3 and 4
 
-- Compare engagement and purchasing activity by first-user acquisition, and examine the product-view-to-purchase funnel.
+**Status** · Phases 3 and 4 pending.
+
+- Examine the ordered product-view-to-purchase funnel.
 - Determine which product and retention measures the available observations support.
 - Prepare validated findings for the planned Power BI dashboard and document the evidence required for commercial evaluation.
