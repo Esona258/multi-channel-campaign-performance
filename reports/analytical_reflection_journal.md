@@ -1,6 +1,6 @@
 # Analytical reflection journal
 
-This journal records how the questions and interpretations developed across Phases 1 to 3. It draws on the documented analysis and preserves material for the planned Lovable storytelling website. [Phase 1 acquisition analysis](phase_01_acquisition_analysis.md) · [Phase 2 campaign effectiveness analysis](phase_02_campaign_effectiveness_analysis.md) · [Phase 3 consumer behaviour analysis](phase_03_consumer_behaviour_analysis.md)
+This journal records how the questions and interpretations developed across Phases 1 to 4. It draws on the documented analysis and preserves material for the planned Lovable storytelling website. [Phase 1 acquisition analysis](phase_01_acquisition_analysis.md) · [Phase 2 campaign effectiveness analysis](phase_02_campaign_effectiveness_analysis.md) · [Phase 3 consumer behaviour analysis](phase_03_consumer_behaviour_analysis.md) · [Phase 4 retention analysis](phase_04_retention_analysis.md)
 
 ## Phase 1 · From acquisition volume to effectiveness
 
@@ -49,3 +49,17 @@ This journal records how the questions and interpretations developed across Phas
 **Documented discovery.** Among IDs without a first-day purchase, 76.38% of subsequent purchasers had viewed a product in the first 24 hours, compared with 19.30% of IDs with no observed purchase in 14 days.
 
 **Reflection.** Separating first-day purchasers made the timing of the comparison clearer. Early browsing can inform questions about product discovery and shopping support. The observed association leaves motivation and the effect of any intervention open.
+
+## Phase 4 · What counts as a return or repeat purchase?
+
+**Documented discovery.** There were 19,084 IDs active on a later UTC date and 13,763 active after the first 24 hours. Of the 33,288 IDs with multiple sessions in 14 days, 24,150 already had multiple sessions within the first 24 hours.
+
+**Reflection.** A calendar-date change, a new session and a return after a full day answer different questions. Keeping those measures separate makes the observed return rate easier to explain and avoids treating an arbitrary time boundary as a change in consumer intent.
+
+**Documented discovery.** There were 409 purchasers with multiple purchase events, 216 with multiple usable transaction IDs and 214 with multiple single-owner IDs. Six transaction IDs had conflicting recorded USD amounts. First purchases late in the window left less time to observe another purchase.
+
+**Reflection.** Repeat activity is sensitive to both the unit being counted and the time left to observe it. Order reconciliation and equally mature follow-up from the first order would be needed to interpret repeat purchasing commercially.
+
+**Documented discovery.** Early-window attribution labels changed for 92.33% of returning IDs and 9.71% of non-returning IDs compared with the original labels.
+
+**Reflection.** Comparing channel rates without checking who moved between groups could mistake a measurement pattern for a difference in consumer behaviour. The attribution methods help show where the interpretation depends on the recorded evidence.

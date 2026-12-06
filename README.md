@@ -1,6 +1,6 @@
 # Multi-Channel Campaign Performance
 
-A marketing analytics portfolio project using Google Analytics 4 (GA4) e-commerce data. Data discovery, profiling and Phases 1–3 are complete. The project examines acquisition, campaign effectiveness and observed shopping behaviour at the Google Merchandise Store.
+A marketing analytics portfolio project using Google Analytics 4 (GA4) e-commerce data. Data discovery, profiling and all four analytical phases are complete. The project examines acquisition, campaign effectiveness, observed shopping behaviour and short-term retention at the Google Merchandise Store.
 
 ## Business and research objectives
 
@@ -65,7 +65,7 @@ Phase 2 applies the Phase 1 eligibility rules, retains original and exploratory 
 - **03e** · [SQL](sql/analysis/03e_equal_follow_up_purchase_outcomes.sql) · [aggregate CSV](data/analysis/03e_equal_follow_up_purchase_outcomes.csv)
 - **03f** · [SQL](sql/analysis/03f_transaction_and_revenue_quality.sql) · [aggregate CSV](data/analysis/03f_transaction_and_revenue_quality.csv)
 - **Historical schema precheck** · [SQL](sql/profiling/05a_verify_historical_schema.sql) · [aggregate CSV](data/profiling/05a_verify_historical_schema.csv)
-- [Analytical reflection journal for Phases 1–3](reports/analytical_reflection_journal.md)
+- [Analytical reflection journal for Phases 1–4](reports/analytical_reflection_journal.md)
 
 ## Completed Phase 3 consumer behaviour analysis
 
@@ -87,16 +87,26 @@ Missing revenue and unusable or repeated transaction IDs affect revenue and uniq
 
 ```text
 sql/profiling/    12 profiling queries
-sql/analysis/     First-touch validation and Phase 1–3 analysis queries
+sql/analysis/     First-touch validation and Phase 1–4 analysis queries
 data/profiling/   11 public profiling CSVs, including two summaries
-data/analysis/    Aggregate validation, acquisition, purchase outcome and behaviour CSVs
-reports/          Profiling, rules, Phase 1–3 reports and analytical reflection journal
+data/analysis/    Aggregate validation, acquisition, purchase, behaviour and retention CSVs
+reports/          Profiling, rules, Phase 1–4 reports and analytical reflection journal
 ```
 
 ## Research Question 1
 
 > Which first-user acquisition channels attracted users, and how did their subsequent website behaviour and purchasing activity differ?
 
-## Phase 4
+## Completed Phase 4 retention analysis
 
-**Status** · Pending. The Power BI dashboard remains planned.
+**Status** · Complete.
+
+- **Observed returns** · 13,763 of 214,100 eligible IDs had activity after the first 24 hours (6.43%). A strictly later session was observed for 13,684 IDs.
+- **Repeat purchasing** · Of 2,655 purchasers, 409 had multiple purchase events and 214 had multiple distinct single-owner transaction IDs. These are recorded signals within the 14-day window.
+- **Acquisition attribution** · Label changes were much more common among returning IDs across both exploratory approaches, limiting comparisons of retention by acquisition group.
+
+The [Phase 4 report](reports/phase_04_retention_analysis.md) links all three SQL/CSV pairs and explains the observation window, attribution sensitivity, and transaction-quality limits.
+
+## Future work
+
+The extended academic literature review remains deferred. The Power BI dashboard remains planned.
