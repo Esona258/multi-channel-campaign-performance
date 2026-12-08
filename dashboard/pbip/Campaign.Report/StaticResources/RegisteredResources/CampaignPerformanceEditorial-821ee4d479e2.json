@@ -1,0 +1,41 @@
+{
+  "name": "Campaign Performance Editorial",
+  "dataColors": [
+    "#24557A",
+    "#146D64",
+    "#A45224",
+    "#705485",
+    "#53647A",
+    "#923E52",
+    "#587044",
+    "#795D34"
+  ],
+  "background": "#F7F8FA",
+  "foreground": "#172638",
+  "tableAccent": "#24557A",
+  "good": "#146D64",
+  "neutral": "#53647A",
+  "bad": "#923E52",
+  "textClasses": {
+    "callout": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 30,
+      "color": "#172638"
+    },
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 14,
+      "color": "#172638"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 12,
+      "color": "#172638"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 11,
+      "color": "#45566B"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+relationship Stage2_AcquisitionDaily_DimAcquisitionDate
+	fromColumn: AcquisitionDaily.acquisition_date
+	toColumn: DimAcquisitionDate.Date
+
+relationship Stage2_AcquisitionDaily_DimAcquisitionCategory
+	fromColumn: AcquisitionDaily.CategoryKey
+	toColumn: DimAcquisitionCategory.CategoryKey
+
+relationship Stage2_MarketingFull_DimAcquisitionCategory
+	fromColumn: MarketingFull.CategoryKey
+	toColumn: DimAcquisitionCategory.CategoryKey
+
+relationship Stage2_MarketingFull_DimApproachFull
+	fromColumn: MarketingFull.approach
+	toColumn: DimApproachFull.Approach
+
+relationship Stage2_Marketing14_DimAcquisitionCategory
+	fromColumn: Marketing14.CategoryKey
+	toColumn: DimAcquisitionCategory.CategoryKey
+
+relationship Stage2_Marketing14_DimApproach14
+	fromColumn: Marketing14.approach
+	toColumn: DimApproach14.Approach
+
+relationship Stage2_Marketing14_DimCohort
+	fromColumn: Marketing14.MonthKey
+	toColumn: DimCohort.MonthKey
+
+relationship Stage2_Behaviour_DimCohort
+	fromColumn: Behaviour.MonthKey
+	toColumn: DimCohort.MonthKey
+
+relationship Stage2_ReturnActivity_DimCohort
+	fromColumn: ReturnActivity.MonthKey
+	toColumn: DimCohort.MonthKey
+
+relationship Stage2_RepeatPurchasing_DimCohort
+	fromColumn: RepeatPurchasing.MonthKey
+	toColumn: DimCohort.MonthKey
+
+relationship Stage2_RetentionByGroup_DimAcquisitionCategory
+	fromColumn: RetentionByGroup.CategoryKey
+	toColumn: DimAcquisitionCategory.CategoryKey
+
+relationship Stage2_RetentionByGroup_DimApproach14
+	fromColumn: RetentionByGroup.approach
+	toColumn: DimApproach14.Approach
+
+relationship Stage2_RetentionByGroup_DimCohort
+	fromColumn: RetentionByGroup.MonthKey
+	toColumn: DimCohort.MonthKey
+
+relationship Stage2_AttributionDiagnostics_DimApproach14
+	fromColumn: AttributionDiagnostics.approach
+	toColumn: DimApproach14.Approach
+
+relationship Stage2_AttributionDiagnostics_DimCohort
+	fromColumn: AttributionDiagnostics.MonthKey
+	toColumn: DimCohort.MonthKey
+

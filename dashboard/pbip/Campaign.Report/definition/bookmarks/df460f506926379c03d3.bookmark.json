@@ -1,0 +1,46 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/2.2.0/schema.json",
+  "displayName": "Pooled curves",
+  "name": "df460f506926379c03d3",
+  "options": {
+    "applyOnlyToTargetVisuals": true,
+    "targetVisualNames": [
+      "f99891d9239791e3ae44",
+      "8d847d1522dddadb0007",
+      "29163e10e3736b1f5c49",
+      "2fdaae1c773ce895958d"
+    ],
+    "suppressActiveSection": true,
+    "suppressData": true
+  },
+  "explorationState": {
+    "version": "1.0",
+    "activeSection": "7d966af0160ec0769fdc",
+    "sections": {
+      "7d966af0160ec0769fdc": {
+        "visualContainers": {
+          "f99891d9239791e3ae44": {
+            "singleVisual": {}
+          },
+          "8d847d1522dddadb0007": {
+            "singleVisual": {}
+          },
+          "29163e10e3736b1f5c49": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          },
+          "2fdaae1c773ce895958d": {
+            "singleVisual": {
+              "display": {
+                "mode": "hidden"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

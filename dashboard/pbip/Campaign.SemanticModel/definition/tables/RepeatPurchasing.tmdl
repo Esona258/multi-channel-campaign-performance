@@ -1,0 +1,278 @@
+table RepeatPurchasing
+	lineageTag: 9b3156d8-77ba-4094-bdc7-5ec5aa08873a
+
+	/// Observed purchasers in the selected comparable cohort.
+	measure 'Repeat Cohort Observed Purchasers' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(RepeatPurchasing) = 1, SELECTEDVALUE(RepeatPurchasing[metric_count])),
+			        KEEPFILTERS(RepeatPurchasing[section] = "cohort"),
+			        KEEPFILTERS(RepeatPurchasing[metric] = "observed_purchasers")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: 4be1b550-1f74-4c40-90f5-3258d293fd06
+
+	/// Recorded purchase events in the selected comparable cohort.
+	measure 'Repeat Cohort Purchase Events' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(RepeatPurchasing) = 1, SELECTEDVALUE(RepeatPurchasing[metric_count])),
+			        KEEPFILTERS(RepeatPurchasing[section] = "events"),
+			        KEEPFILTERS(RepeatPurchasing[metric] = "purchase_events")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: 051bee5b-f4e9-40e4-9565-e2e008edd94d
+
+	/// Purchasers with two or more recorded purchase events. Rates use all observed purchasers.
+	measure 'Repeat Purchase Events Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(RepeatPurchasing) = 1, SELECTEDVALUE(RepeatPurchasing[metric_count])),
+			        KEEPFILTERS(RepeatPurchasing[section] = "events"),
+			        KEEPFILTERS(RepeatPurchasing[metric] = "purchasers_with_multiple_events")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: 6c2cc1cf-81b8-4f7b-962c-1a73029580f7
+
+	/// Eligible denominator for purchasers with two or more recorded purchase events. Rates use all observed purchasers.
+	measure 'Repeat Purchase Events Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(RepeatPurchasing) = 1, SELECTEDVALUE(RepeatPurchasing[denominator])),
+			        KEEPFILTERS(RepeatPurchasing[section] = "events"),
+			        KEEPFILTERS(RepeatPurchasing[metric] = "purchasers_with_multiple_events")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: cb55743a-27d5-45f0-9f49-8d0f93f57678
+
+	/// Purchasers with two or more distinct usable structured transaction IDs. Rates use all observed purchasers.
+	measure 'Repeat Usable Transaction IDs Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(RepeatPurchasing) = 1, SELECTEDVALUE(RepeatPurchasing[metric_count])),
+			        KEEPFILTERS(RepeatPurchasing[section] = "transaction_repeat"),
+			        KEEPFILTERS(RepeatPurchasing[metric] = "purchasers_with_multiple_usable_ids")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: 7da4a6cb-fb2c-4660-8a1c-cc975d94f8cd
+
+	/// Eligible denominator for purchasers with two or more distinct usable structured transaction IDs. Rates use all observed purchasers.
+	measure 'Repeat Usable Transaction IDs Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(RepeatPurchasing) = 1, SELECTEDVALUE(RepeatPurchasing[denominator])),
+			        KEEPFILTERS(RepeatPurchasing[section] = "transaction_repeat"),
+			        KEEPFILTERS(RepeatPurchasing[metric] = "purchasers_with_multiple_usable_ids")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: 6e9d1b1b-ad43-4526-9552-6b3ed4d77e95
+
+	/// Purchasers with two or more distinct usable structured transaction IDs after excluding IDs shared across pseudonymous owners. Rates use all observed purchasers.
+	measure 'Repeat Single Owner IDs Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(RepeatPurchasing) = 1, SELECTEDVALUE(RepeatPurchasing[metric_count])),
+			        KEEPFILTERS(RepeatPurchasing[section] = "restricted_repeat"),
+			        KEEPFILTERS(RepeatPurchasing[metric] = "purchasers_with_multiple_single_owner_ids")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: c690f86d-e43a-4c1e-8a47-9aa76f79fe5f
+
+	/// Eligible denominator for purchasers with two or more distinct usable structured transaction IDs after excluding IDs shared across pseudonymous owners. Rates use all observed purchasers.
+	measure 'Repeat Single Owner IDs Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(RepeatPurchasing) = 1, SELECTEDVALUE(RepeatPurchasing[denominator])),
+			        KEEPFILTERS(RepeatPurchasing[section] = "restricted_repeat"),
+			        KEEPFILTERS(RepeatPurchasing[metric] = "purchasers_with_multiple_single_owner_ids")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: b9b4f3fd-0726-4270-8371-6dc2043de705
+
+	/// Purchasers with distinguishable first transaction occurrences and nonoverlapping evidence within the single-owner repeat population.
+	measure 'Reliable Repeat Gap Coverage Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(RepeatPurchasing) = 1, SELECTEDVALUE(RepeatPurchasing[metric_count])),
+			        KEEPFILTERS(RepeatPurchasing[section] = "timing"),
+			        KEEPFILTERS(RepeatPurchasing[metric] = "purchasers_with_reliable_gap")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: bd79cc11-8924-4e7b-b395-5c310adfd3e9
+
+	/// Eligible denominator for purchasers with distinguishable first transaction occurrences and nonoverlapping evidence within the single-owner repeat population.
+	measure 'Reliable Repeat Gap Coverage Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(RepeatPurchasing) = 1, SELECTEDVALUE(RepeatPurchasing[denominator])),
+			        KEEPFILTERS(RepeatPurchasing[section] = "timing"),
+			        KEEPFILTERS(RepeatPurchasing[metric] = "purchasers_with_reliable_gap")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: b7e357cb-0bad-47ae-9643-c819df738db6
+
+	/// Exported mean hours between the first two qualifying single-owner IDs. Uses the qualified timing subset of one cohort.
+	measure 'Mean Repeat Gap Hours' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(RepeatPurchasing) = 1, SELECTEDVALUE(RepeatPurchasing[value])),
+			        KEEPFILTERS(RepeatPurchasing[section] = "timing"),
+			        KEEPFILTERS(RepeatPurchasing[metric] = "mean_gap_hours_first_two_single_owner_ids")
+			    )
+			)
+		formatString: 0.00
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: b5133270-7b52-42ad-b965-414a6032f5a4
+
+	/// Exported approximate median hours between the first two qualifying single-owner IDs. Uses the qualified timing subset of one cohort.
+	measure 'Approximate Median Repeat Gap Hours' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(RepeatPurchasing) = 1, SELECTEDVALUE(RepeatPurchasing[value])),
+			        KEEPFILTERS(RepeatPurchasing[section] = "timing"),
+			        KEEPFILTERS(RepeatPurchasing[metric] = "approx_median_gap_hours_first_two_single_owner_ids")
+			    )
+			)
+		formatString: 0.00
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: d8202f83-375d-43a4-97ca-0fc382f54e02
+
+	/// Purchasers with two or more recorded purchase events. Rates use all observed purchasers. Divided by the eligible denominator.
+	measure 'Repeat Purchase Events Rate' = DIVIDE([Repeat Purchase Events Count], [Repeat Purchase Events Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: 001d339c-2a0d-4167-9216-21bd680444bd
+
+	/// Purchasers with two or more distinct usable structured transaction IDs. Rates use all observed purchasers. Divided by the eligible denominator.
+	measure 'Repeat Usable Transaction IDs Rate' = DIVIDE([Repeat Usable Transaction IDs Count], [Repeat Usable Transaction IDs Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: d4ee0d2a-87df-4ebd-a080-991123597c48
+
+	/// Purchasers with two or more distinct usable structured transaction IDs after excluding IDs shared across pseudonymous owners. Rates use all observed purchasers. Divided by the eligible denominator.
+	measure 'Repeat Single Owner IDs Rate' = DIVIDE([Repeat Single Owner IDs Count], [Repeat Single Owner IDs Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: 9a63d59b-49eb-40d5-a0c1-7d133573d365
+
+	/// Purchasers with distinguishable first transaction occurrences and nonoverlapping evidence within the single-owner repeat population. Divided by the eligible denominator.
+	measure 'Reliable Repeat Gap Coverage Rate' = DIVIDE([Reliable Repeat Gap Coverage Count], [Reliable Repeat Gap Coverage Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: 04f01a0a-0ccb-4aa8-80c1-395e47c888c8
+
+	/// Purchasers with qualified repeat timing divided by all observed purchasers in the selected cohort.
+	measure 'Reliable Repeat Gap Share of Purchasers' = DIVIDE([Reliable Repeat Gap Coverage Count], [Repeat Cohort Observed Purchasers])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Repeat Purchasing
+		lineageTag: ae9c81e7-c30e-44e2-af49-d48d3481a5e3
+
+	column section
+		dataType: string
+		lineageTag: a9c9848f-7387-4662-b39c-dd6badeff704
+		summarizeBy: none
+		sourceColumn: section
+
+	column acquisition_month
+		dataType: string
+		lineageTag: 9253f49a-e040-49d2-92f7-10539bde8696
+		summarizeBy: none
+		sourceColumn: acquisition_month
+
+	column metric
+		dataType: string
+		lineageTag: cbf51598-6f38-4b02-b640-f2130c41740a
+		summarizeBy: none
+		sourceColumn: metric
+
+	column metric_count
+		dataType: int64
+		isHidden
+		lineageTag: c9e26e66-02d8-40fc-a0ec-fac5e632bd59
+		summarizeBy: none
+		sourceColumn: metric_count
+
+	column denominator
+		dataType: int64
+		isHidden
+		lineageTag: c3513e69-7a53-42d3-85a2-e712033b214f
+		summarizeBy: none
+		sourceColumn: denominator
+
+	column denominator_basis
+		dataType: string
+		lineageTag: e572e703-d13d-4fb5-8816-00fdcab1ff92
+		summarizeBy: none
+		sourceColumn: denominator_basis
+
+	column value
+		dataType: double
+		isHidden
+		lineageTag: fd1d8436-58e9-4990-853f-435efd28336f
+		summarizeBy: none
+		sourceColumn: value
+
+	column MonthKey
+		dataType: string
+		lineageTag: c602ba01-7c29-45d1-a6ff-4b7f31794085
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	column CohortScope
+		dataType: string
+		isHidden
+		lineageTag: 2c7db444-628c-43fa-ba66-eb54c5111539
+		summarizeBy: none
+		sourceColumn: CohortScope
+
+	column MetricLabel
+		dataType: string
+		lineageTag: 6ed2db89-4277-4221-a3d5-d4303edebe68
+		summarizeBy: none
+		sourceColumn: MetricLabel
+
+	partition RepeatPurchasing = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage05b, each List.Contains({"cohort", "events", "restricted_repeat", "timing", "transaction_quality", "transaction_repeat"}, [section])),
+				    Projected = Table.SelectColumns(Rows, {"section", "acquisition_month", "metric", "metric_count", "denominator", "denominator_basis", "value"}),
+				    Cohorts = PQCohort(Projected, "acquisition_month"),
+				    ReadableMetrics = Table.AddColumn(Cohorts, "MetricLabel", each if [metric] = null then null else Text.Proper(Text.Replace([metric], "_", " "), "en-US"), type text)
+				in
+				    PQGrain(ReadableMetrics, {"MonthKey", "section", "metric"}, {"MonthKey", "section", "metric"}, "RepeatPurchasing")
+
+	annotation PBI_ResultType = Table
+

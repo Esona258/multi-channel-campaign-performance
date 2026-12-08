@@ -1,0 +1,58 @@
+table Stage1Checks
+	lineageTag: d93033f8-294d-4e1e-aaf6-2aca8781079f
+
+	/// Count of Power Query model checks with the indicated outcome.
+	measure 'Passed Stage 1 Checks' = IF(NOT ISEMPTY(Stage1Checks), COALESCE(CALCULATE(COUNTROWS(Stage1Checks), KEEPFILTERS(Stage1Checks[Passed] = TRUE())), 0))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Audit
+		lineageTag: 4d364036-be0c-4859-b7fa-5dec00c337bf
+
+	/// Count of Power Query model checks with the indicated outcome.
+	measure 'Failed Stage 1 Checks' = IF(NOT ISEMPTY(Stage1Checks), COALESCE(CALCULATE(COUNTROWS(Stage1Checks), KEEPFILTERS(Stage1Checks[Passed] = FALSE())), 0))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Audit
+		lineageTag: ba0ffd29-4106-4ec0-b6e6-83c7651ac7b7
+
+	column CheckName
+		dataType: string
+		lineageTag: 4ad66e35-4722-491b-a32f-5cffc3a0dc41
+		summarizeBy: none
+		sourceColumn: CheckName
+
+	column Passed
+		dataType: boolean
+		lineageTag: 453ecf3d-85af-4042-a38a-f2b575e1468b
+		summarizeBy: none
+		sourceColumn: Passed
+
+	partition Stage1Checks = m
+		mode: import
+		source =
+				let
+				    Daily = Table.Group(Table.SelectRows(Stage02b, each [row_type] = "category"),
+				        {"acquisition_date"}, {{"CategorySum", each List.Sum([newly_acquired_users]), Int64.Type}}),
+				    Matched = PQMatch(PQMatch(Daily, "acquisition_date", QADailyTotals, "acquisition_date", "02b daily categories"),
+				        "acquisition_date", Daily, "acquisition_date", "02b daily controls"),
+				    Joined = Table.NestedJoin(Matched, {"acquisition_date"}, QADailyTotals, {"acquisition_date"}, "Control"),
+				    Counts = Table.ExpandTableColumn(Joined, "Control", {"daily_total_acquisition"}, {"DailyTotal"}),
+				    Comparable = Table.Group(Marketing14, {"approach", "MonthKey"},
+				        {{"IDs", each List.Sum([acquired_ids]), Int64.Type}, {"Purchasers", each List.Sum([observed_purchasers]), Int64.Type},
+				         {"Purchases", each List.Sum([purchase_events]), Int64.Type}, {"USD", each List.Sum([recorded_purchase_event_revenue_usd]), type number}}),
+				    Coverage = Table.NestedJoin(Comparable, {"approach", "MonthKey"}, ComparableCoverage, {"approach", "MonthKey"}, "Control"),
+				    Results = #table(type table [CheckName=text, Passed=logical], {
+				        {"02b daily categories equal daily controls", Table.IsEmpty(Table.SelectRows(Counts, each [CategorySum] <> [DailyTotal]))},
+				        {"02b period categories equal 02a", not Table.IsEmpty(QAPeriodAcquisition)},
+				        {"03d reconciliation contains both approved approaches", Table.RowCount(PQMatch(QAMarketingFullReconciliation, "approach", DimApproachFull, "Approach", "03d reconciliation")) = 2},
+				        {"03e category totals equal controls for all 12 approach/cohort pairs", Table.RowCount(Coverage) = 12 and
+				            Table.RowCount(ComparableCoverage) = 12 and Table.IsEmpty(Table.SelectRows(Coverage, each
+				                let Control = [Control] in
+				                    if Table.RowCount(Control) <> 1 then true else
+				                    let Row = Control{0} in [IDs] <> Row[acquired_ids] or [Purchasers] <> Row[observed_purchasers]
+				                        or [Purchases] <> Row[purchase_events] or Number.Abs([USD] - Row[recorded_purchase_event_revenue_usd]) > 0.000001))},
+				        {"Explicit source validation checks pass", not Table.IsEmpty(ExportValidation) and List.AllTrue(ExportValidation[check_passed])}
+				    })
+				in
+				    Results
+
+	annotation PBI_ResultType = Table
+

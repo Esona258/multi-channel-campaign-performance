@@ -1,0 +1,602 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "6e3cd7e6947bbd172ddf",
+  "position": {
+    "x": 32,
+    "y": 1564,
+    "z": 21000,
+    "height": 228,
+    "width": 1376,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "SourceExport"
+                }
+              },
+              "queryRef": "ExportValidation.SourceExport",
+              "nativeQueryRef": "SourceExport",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "section"
+                }
+              },
+              "queryRef": "ExportValidation.section",
+              "nativeQueryRef": "section",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "CheckName"
+                }
+              },
+              "queryRef": "ExportValidation.CheckName",
+              "nativeQueryRef": "CheckName",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "population"
+                }
+              },
+              "queryRef": "ExportValidation.population",
+              "nativeQueryRef": "population",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "event_name"
+                }
+              },
+              "queryRef": "ExportValidation.event_name",
+              "nativeQueryRef": "event_name",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "stage"
+                }
+              },
+              "queryRef": "ExportValidation.stage",
+              "nativeQueryRef": "stage",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "behaviour_window"
+                }
+              },
+              "queryRef": "ExportValidation.behaviour_window",
+              "nativeQueryRef": "behaviour_window",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "segment"
+                }
+              },
+              "queryRef": "ExportValidation.segment",
+              "nativeQueryRef": "segment",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "acquisition_month"
+                }
+              },
+              "queryRef": "ExportValidation.acquisition_month",
+              "nativeQueryRef": "acquisition_month",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "approach"
+                }
+              },
+              "queryRef": "ExportValidation.approach",
+              "nativeQueryRef": "approach",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "pair_status"
+                }
+              },
+              "queryRef": "ExportValidation.pair_status",
+              "nativeQueryRef": "pair_status",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "source_status"
+                }
+              },
+              "queryRef": "ExportValidation.source_status",
+              "nativeQueryRef": "source_status",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "first_user_source"
+                }
+              },
+              "queryRef": "ExportValidation.first_user_source",
+              "nativeQueryRef": "first_user_source",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "medium_status"
+                }
+              },
+              "queryRef": "ExportValidation.medium_status",
+              "nativeQueryRef": "medium_status",
+              "active": false
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "first_user_medium"
+                }
+              },
+              "queryRef": "ExportValidation.first_user_medium",
+              "nativeQueryRef": "first_user_medium",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "Passed Export Checks"
+                }
+              },
+              "queryRef": "ExportValidation.Passed Export Checks",
+              "nativeQueryRef": "Passed Export Checks",
+              "displayName": "Passed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "Failed Export Checks"
+                }
+              },
+              "queryRef": "ExportValidation.Failed Export Checks",
+              "nativeQueryRef": "Failed Export Checks",
+              "displayName": "Failed"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "Export Check Actual"
+                }
+              },
+              "queryRef": "ExportValidation.Export Check Actual",
+              "nativeQueryRef": "Export Check Actual",
+              "displayName": "Actual"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ExportValidation"
+                    }
+                  },
+                  "Property": "Export Check Expected"
+                }
+              },
+              "queryRef": "ExportValidation.Export Check Expected",
+              "nativeQueryRef": "Export Check Expected",
+              "displayName": "Expected"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "showExpandCollapseButtons": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowTotal": [
+        {
+          "properties": {}
+        }
+      ],
+      "columnTotal": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Inspect individual reconciliation checks'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#172638'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Which export reconciliation checks passed?'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Expand an export and check scope to see actual and expected counts where supplied.'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#45566B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filterc2b7200dba6efcdb74ef",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ExportValidation"
+              }
+            },
+            "Property": "SourceExport"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filter08bd4944d3b3ec730995",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ExportValidation"
+              }
+            },
+            "Property": "section"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      },
+      {
+        "name": "Filteree1d316367762605567c",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "ExportValidation"
+              }
+            },
+            "Property": "CheckName"
+          }
+        },
+        "type": "Categorical",
+        "howCreated": "User"
+      }
+    ]
+  }
+}

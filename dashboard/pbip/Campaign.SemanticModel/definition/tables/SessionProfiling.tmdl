@@ -1,0 +1,88 @@
+table SessionProfiling
+	lineageTag: 5956d3db-bcda-4760-b61a-bb65786122ca
+
+	/// Distinct observed pseudonymous IDs in the historical export.
+	measure 'Observed Pseudonymous IDs' = IF(COUNTROWS(SessionProfiling) = 1, SELECTEDVALUE(SessionProfiling[pseudonymous_user_count]))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Export Coverage
+		lineageTag: 7f875f02-dd86-404d-a8b6-7922eb660d77
+
+	/// Distinct usable pseudonymous ID and session ID pairs.
+	measure 'Observed Sessions' = IF(COUNTROWS(SessionProfiling) = 1, SELECTEDVALUE(SessionProfiling[observed_session_count]))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Export Coverage
+		lineageTag: 17f3276a-f83c-47fd-b36a-b66d08c2ac12
+
+	/// Recorded session-start events.
+	measure 'Session Start Events' = IF(COUNTROWS(SessionProfiling) = 1, SELECTEDVALUE(SessionProfiling[session_start_event_count]))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Export Coverage
+		lineageTag: 0a0cb6e6-99fb-4a86-be17-5f6a0dff15c9
+
+	/// Rows missing a usable pseudonymous ID and session ID pair.
+	measure 'Events Without Usable Session Pair' = IF(COUNTROWS(SessionProfiling) = 1, SELECTEDVALUE(SessionProfiling[events_without_usable_session_pair]))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Export Coverage
+		lineageTag: 889f0274-0cc7-4271-a9c7-94e4e251d0de
+
+	column pseudonymous_user_count
+		dataType: int64
+		isHidden
+		lineageTag: 144bddb7-66d7-42c3-8443-f8646f485bee
+		summarizeBy: none
+		sourceColumn: pseudonymous_user_count
+
+	column observed_session_count
+		dataType: int64
+		isHidden
+		lineageTag: bed86b76-2fc3-46a6-8c12-23270f4e47c7
+		summarizeBy: none
+		sourceColumn: observed_session_count
+
+	column session_start_event_count
+		dataType: int64
+		isHidden
+		lineageTag: eb0b54b7-89fa-49d1-8399-e7a471be69d1
+		summarizeBy: none
+		sourceColumn: session_start_event_count
+
+	column missing_user_id_event_count
+		dataType: int64
+		isHidden
+		lineageTag: e4c4d1aa-bfc9-4955-bc94-5daa9fd6ef7a
+		summarizeBy: none
+		sourceColumn: missing_user_id_event_count
+
+	column missing_session_id_event_count
+		dataType: int64
+		isHidden
+		lineageTag: 09d4dfd7-11db-4690-b7ee-0ab5668c18a2
+		summarizeBy: none
+		sourceColumn: missing_session_id_event_count
+
+	column conflicting_session_id_event_count
+		dataType: int64
+		isHidden
+		lineageTag: dedf6cf1-d22c-4820-a04c-bb1763e777a3
+		summarizeBy: none
+		sourceColumn: conflicting_session_id_event_count
+
+	column events_without_usable_session_pair
+		dataType: int64
+		isHidden
+		lineageTag: 7631799e-d0fb-4fc7-8e15-89a84e122572
+		summarizeBy: none
+		sourceColumn: events_without_usable_session_pair
+
+	partition SessionProfiling = m
+		mode: import
+		source =
+				let
+				    Rows = Stage03_pseudo,
+				    Projected = Table.SelectColumns(Rows, {"pseudonymous_user_count", "observed_session_count", "session_start_event_count", "missing_user_id_event_count", "missing_session_id_event_count", "conflicting_session_id_event_count", "events_without_usable_session_pair"}),
+				    Enriched = if Table.RowCount(Projected) = 1 then Projected else error "Expected one session profiling row."
+				in
+				    PQGrain(Enriched, {"pseudonymous_user_count", "observed_session_count"}, {"pseudonymous_user_count", "observed_session_count"}, "SessionProfiling")
+
+	annotation PBI_ResultType = Table
+

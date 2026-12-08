@@ -1,0 +1,224 @@
+table AttributionConflictTotals
+	lineageTag: 2e0735b3-b6f5-43cf-a169-6f912c0e1660
+
+	/// Originally acquired IDs with either original attribution field conflicting.
+	measure 'Original Attribution Conflicting IDs' = IF(COUNTROWS(AttributionConflictTotals) = 1, SELECTEDVALUE(AttributionConflictTotals[conflicting_ids]))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Attribution
+		lineageTag: d7ede593-0bb2-40d6-82c2-ccac0f7040e3
+
+	/// Originally acquired IDs with either original field conflicting divided by all original acquired IDs.
+	measure 'Original Attribution Conflict Share' = DIVIDE([Original Attribution Conflicting IDs], [Executive Acquired IDs])
+		formatString: 0.00%
+		displayFolder: 05 Data Quality and Reliability\Attribution
+		lineageTag: 722e8f39-d8b7-43e2-99fd-be62a11001cf
+
+	column row_type
+		dataType: string
+		isHidden
+		lineageTag: 1b0f79c8-8dff-4406-bfa1-cf2ef9a766d0
+		summarizeBy: none
+		sourceColumn: row_type
+
+	column pair_status
+		dataType: string
+		lineageTag: 921665c0-7906-4f6e-8ee6-ff78b761bf61
+		summarizeBy: none
+		sourceColumn: pair_status
+
+	column source_status
+		dataType: string
+		lineageTag: fb13ce7a-5d84-4f3d-96cd-0c033a2e8411
+		summarizeBy: none
+		sourceColumn: source_status
+
+	column first_user_source
+		dataType: string
+		lineageTag: 73955996-421f-48c0-a916-080c6f65e154
+		summarizeBy: none
+		sourceColumn: first_user_source
+
+	column medium_status
+		dataType: string
+		lineageTag: d571fff3-03d2-42df-924c-af9d05f5ab05
+		summarizeBy: none
+		sourceColumn: medium_status
+
+	column first_user_medium
+		dataType: string
+		lineageTag: 10dcc1c6-603d-4d97-bb74-5337f5570271
+		summarizeBy: none
+		sourceColumn: first_user_medium
+
+	column conflict_location
+		dataType: string
+		lineageTag: 5b4e9d40-e651-4b05-be12-158857313838
+		summarizeBy: none
+		sourceColumn: conflict_location
+
+	column earliest_session_order
+		dataType: string
+		lineageTag: 6b516c88-cdbf-492d-be0e-12e8b671972a
+		summarizeBy: none
+		sourceColumn: earliest_session_order
+
+	column earliest_session_pair_status
+		dataType: string
+		lineageTag: f71ef4f0-5127-4f18-bcda-0740e87074bd
+		summarizeBy: none
+		sourceColumn: earliest_session_pair_status
+
+	column earliest_complete_pair_status
+		dataType: string
+		lineageTag: 96653d4e-9975-4f0d-b559-26b6a8391878
+		summarizeBy: none
+		sourceColumn: earliest_complete_pair_status
+
+	column earliest_complete_pair_source
+		dataType: string
+		lineageTag: 23d8dcc0-2b85-4854-831c-122e8f9c4880
+		summarizeBy: none
+		sourceColumn: earliest_complete_pair_source
+
+	column earliest_complete_pair_medium
+		dataType: string
+		lineageTag: 199b44f3-2382-4af8-bc48-5945382738cd
+		summarizeBy: none
+		sourceColumn: earliest_complete_pair_medium
+
+	column conflicting_ids
+		dataType: int64
+		isHidden
+		lineageTag: 0533f097-2826-4344-bfc5-20f52e1ec1e3
+		summarizeBy: none
+		sourceColumn: conflicting_ids
+
+	column ids_within_and_across
+		dataType: int64
+		isHidden
+		lineageTag: da9542aa-8c0e-4474-99f0-c259b05458e8
+		summarizeBy: none
+		sourceColumn: ids_within_and_across
+
+	column ids_within_only_observed
+		dataType: int64
+		isHidden
+		lineageTag: 06005c31-1db3-45db-9922-6a0215930628
+		summarizeBy: none
+		sourceColumn: ids_within_only_observed
+
+	column ids_across_only_observed
+		dataType: int64
+		isHidden
+		lineageTag: 8b495343-ca7a-481b-86d8-758697fd8a00
+		summarizeBy: none
+		sourceColumn: ids_across_only_observed
+
+	column ids_not_locatable_in_sessions
+		dataType: int64
+		isHidden
+		lineageTag: 80fcbc65-7bdb-4d16-a810-bd05be38efa3
+		summarizeBy: none
+		sourceColumn: ids_not_locatable_in_sessions
+
+	column ids_with_identifiable_earliest_session_pair
+		dataType: int64
+		isHidden
+		lineageTag: 6a868d2e-2205-4111-8dc6-5c41f4086e02
+		summarizeBy: none
+		sourceColumn: ids_with_identifiable_earliest_session_pair
+
+	column ids_with_tied_earliest_sessions
+		dataType: int64
+		isHidden
+		lineageTag: af6d6b00-e600-440f-86bf-fa0ae25cb8d1
+		summarizeBy: none
+		sourceColumn: ids_with_tied_earliest_sessions
+
+	column ids_with_attribution_without_session
+		dataType: int64
+		isHidden
+		lineageTag: ab5de74b-891e-4f04-bb7f-a882916278b0
+		summarizeBy: none
+		sourceColumn: ids_with_attribution_without_session
+
+	column ids_with_untimed_attribution
+		dataType: int64
+		isHidden
+		lineageTag: eb662677-3c0f-490b-b9ae-656ee897ac96
+		summarizeBy: none
+		sourceColumn: ids_with_untimed_attribution
+
+	column ids_with_untimed_sessions
+		dataType: int64
+		isHidden
+		lineageTag: d41f052e-5db9-4036-baa4-fd9335740ec5
+		summarizeBy: none
+		sourceColumn: ids_with_untimed_sessions
+
+	column ids_with_timed_conflict
+		dataType: int64
+		isHidden
+		lineageTag: e50d3d42-617b-45d2-a5a7-16d65d08f767
+		summarizeBy: none
+		sourceColumn: ids_with_timed_conflict
+
+	column ids_without_timed_conflict
+		dataType: int64
+		isHidden
+		lineageTag: b95fed4f-fd85-4191-9f9f-eb45e2576032
+		summarizeBy: none
+		sourceColumn: ids_without_timed_conflict
+
+	column min_hours_to_observable_conflict
+		dataType: double
+		isHidden
+		lineageTag: 617be7da-9da2-4197-85f6-7d52e7416741
+		summarizeBy: none
+		sourceColumn: min_hours_to_observable_conflict
+
+	column avg_hours_to_observable_conflict
+		dataType: double
+		isHidden
+		lineageTag: 49283d8e-da34-47b2-8a3b-947d49450745
+		summarizeBy: none
+		sourceColumn: avg_hours_to_observable_conflict
+
+	column max_hours_to_observable_conflict
+		dataType: double
+		isHidden
+		lineageTag: 2f3a899c-9aff-4135-af04-7ddcb48d81b1
+		summarizeBy: none
+		sourceColumn: max_hours_to_observable_conflict
+
+	column expected_conflicting_ids
+		dataType: int64
+		isHidden
+		lineageTag: 35ea5599-19a7-4ca7-9918-233ddc3121f6
+		summarizeBy: none
+		sourceColumn: expected_conflicting_ids
+
+	column reconciliation_difference
+		dataType: int64
+		isHidden
+		lineageTag: d39a71d7-0478-4a7e-a203-b2d9a47dca5a
+		summarizeBy: none
+		sourceColumn: reconciliation_difference
+
+	column counts_reconcile
+		dataType: boolean
+		lineageTag: adcd4069-93f4-4b74-816a-500d47591737
+		summarizeBy: none
+		sourceColumn: counts_reconcile
+
+	partition AttributionConflictTotals = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage03c, each List.Contains({"reconciliation"}, [row_type])),
+				    Projected = Table.SelectColumns(Rows, {"row_type", "pair_status", "source_status", "first_user_source", "medium_status", "first_user_medium", "conflict_location", "earliest_session_order", "earliest_session_pair_status", "earliest_complete_pair_status", "earliest_complete_pair_source", "earliest_complete_pair_medium", "conflicting_ids", "ids_within_and_across", "ids_within_only_observed", "ids_across_only_observed", "ids_not_locatable_in_sessions", "ids_with_identifiable_earliest_session_pair", "ids_with_tied_earliest_sessions", "ids_with_attribution_without_session", "ids_with_untimed_attribution", "ids_with_untimed_sessions", "ids_with_timed_conflict", "ids_without_timed_conflict", "min_hours_to_observable_conflict", "avg_hours_to_observable_conflict", "max_hours_to_observable_conflict", "expected_conflicting_ids", "reconciliation_difference", "counts_reconcile"})
+				in
+				    PQGrain(Projected, {"row_type"}, {"row_type"}, "AttributionConflictTotals")
+
+	annotation PBI_ResultType = Table
+

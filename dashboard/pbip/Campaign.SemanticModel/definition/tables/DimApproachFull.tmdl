@@ -1,0 +1,29 @@
+table DimApproachFull
+	lineageTag: 9f11a8ad-8bcc-44a9-9930-414dc1b7e11d
+
+	column Approach
+		dataType: string
+		lineageTag: 84acf5aa-8fe2-40f7-bd28-dfdc9be52570
+		summarizeBy: none
+		sourceColumn: Approach
+
+	column Label
+		dataType: string
+		lineageTag: 23483191-411f-459e-93dd-3e98a41310c8
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		lineageTag: 4594fb32-c462-48ed-8864-8506502347fa
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	partition DimApproachFull = m
+		mode: import
+		source = PQGrain(#table(type table [Approach=text, Label=text, SortOrder=Int64.Type], {{"original", "Original", 1}, {"alternative", "Alternative", 2}}), {"Approach"}, {"Approach"}, "DimApproachFull")
+
+	annotation PBI_ResultType = Table
+

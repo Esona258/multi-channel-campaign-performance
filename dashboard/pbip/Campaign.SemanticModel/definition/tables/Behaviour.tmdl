@@ -1,0 +1,245 @@
+table Behaviour
+	lineageTag: e8c837d8-dd9e-4cac-9304-65ef4f1340d2
+
+	/// IDs with the selected event. First 24 hours. Keep subsequent purchasers and non-purchasers without a first-day purchase comparable and show first-day purchasers separately.
+	measure 'First 24h Behaviour Participation Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(Behaviour) = 1, SELECTEDVALUE(Behaviour[ids_with_metric])),
+			        KEEPFILTERS(Behaviour[behaviour_window] = "first_24h")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: d8e7a03b-8f56-4888-a15f-ed9ef71285b4
+
+	/// Eligible denominator for iDs with the selected event. First 24 hours. Keep subsequent purchasers and non-purchasers without a first-day purchase comparable and show first-day purchasers separately.
+	measure 'First 24h Behaviour Participation Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(Behaviour) = 1, SELECTEDVALUE(Behaviour[eligible_ids])),
+			        KEEPFILTERS(Behaviour[behaviour_window] = "first_24h")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: 8beee652-aeb4-412d-8316-ec2753534c17
+
+	/// Page-view events. First 24 hours. Keep subsequent purchasers and non-purchasers without a first-day purchase comparable and show first-day purchasers separately.
+	measure 'First 24h Page Views' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(Behaviour) = 1, SELECTEDVALUE(Behaviour[metric_total])),
+			        KEEPFILTERS(Behaviour[behaviour_window] = "first_24h"),
+			        KEEPFILTERS(Behaviour[metric] = "page_view_events")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: 4801fab3-82e2-4ff6-87ec-5acbfa369553
+
+	/// IDs in one selected segment and cohort. First 24 hours. Keep subsequent purchasers and non-purchasers without a first-day purchase comparable and show first-day purchasers separately.
+	measure 'First 24h Page View Eligible IDs' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(Behaviour) = 1, SELECTEDVALUE(Behaviour[eligible_ids])),
+			        KEEPFILTERS(Behaviour[behaviour_window] = "first_24h"),
+			        KEEPFILTERS(Behaviour[metric] = "page_view_events")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: ffc3471c-3ba4-4736-b88b-e9d5e7aceb0e
+
+	/// IDs with the selected event. Complete 14-day window by observed purchaser segment. Activity can occur after purchase.
+	measure 'Full 14d Behaviour Participation Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(Behaviour) = 1, SELECTEDVALUE(Behaviour[ids_with_metric])),
+			        KEEPFILTERS(Behaviour[behaviour_window] = "full_14d")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: 2ec78a57-7f89-4e26-9214-9f08cd309c57
+
+	/// Eligible denominator for iDs with the selected event. Complete 14-day window by observed purchaser segment. Activity can occur after purchase.
+	measure 'Full 14d Behaviour Participation Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(Behaviour) = 1, SELECTEDVALUE(Behaviour[eligible_ids])),
+			        KEEPFILTERS(Behaviour[behaviour_window] = "full_14d")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: 352e80e4-6bfd-4b58-a656-88db9242f023
+
+	/// Page-view events. Complete 14-day window by observed purchaser segment. Activity can occur after purchase.
+	measure 'Full 14d Page Views' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(Behaviour) = 1, SELECTEDVALUE(Behaviour[metric_total])),
+			        KEEPFILTERS(Behaviour[behaviour_window] = "full_14d"),
+			        KEEPFILTERS(Behaviour[metric] = "page_view_events")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: e6c82856-4c7a-490d-aec3-b6458f80cfff
+
+	/// IDs in one selected segment and cohort. Complete 14-day window by observed purchaser segment. Activity can occur after purchase.
+	measure 'Full 14d Page View Eligible IDs' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(Behaviour) = 1, SELECTEDVALUE(Behaviour[eligible_ids])),
+			        KEEPFILTERS(Behaviour[behaviour_window] = "full_14d"),
+			        KEEPFILTERS(Behaviour[metric] = "page_view_events")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: c9e9a1b6-a2b3-4e3f-bd5b-6958d6ea2cad
+
+	/// Observed events for one full-window segment, cohort and metric.
+	measure 'Full 14d Behaviour Event Total' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(Behaviour) = 1, SELECTEDVALUE(Behaviour[metric_total])),
+			        KEEPFILTERS(Behaviour[behaviour_window] = "full_14d")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: 7c0236e9-0050-444c-b4d2-8c704d39f104
+
+	/// IDs with the selected event. First 24 hours. Keep subsequent purchasers and non-purchasers without a first-day purchase comparable and show first-day purchasers separately. Divided by the eligible denominator.
+	measure 'First 24h Behaviour Participation Rate' = DIVIDE([First 24h Behaviour Participation Count], [First 24h Behaviour Participation Denominator])
+		formatString: 0.00%
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: 555371d2-80ec-44b5-bd6c-620abbafe8df
+
+	/// Page-view events divided by eligible IDs. First 24 hours. Keep subsequent purchasers and non-purchasers without a first-day purchase comparable and show first-day purchasers separately.
+	measure 'First 24h Mean Page Views per ID' = DIVIDE([First 24h Page Views], [First 24h Page View Eligible IDs])
+		formatString: 0.00
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: 9649e731-44b4-49bb-9774-4737721857cc
+
+	/// IDs with the selected event. Complete 14-day window by observed purchaser segment. Activity can occur after purchase. Divided by the eligible denominator.
+	measure 'Full 14d Behaviour Participation Rate' = DIVIDE([Full 14d Behaviour Participation Count], [Full 14d Behaviour Participation Denominator])
+		formatString: 0.00%
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: ea8d6227-d1bc-4d31-8749-7e01ffbd06ed
+
+	/// Page-view events divided by eligible IDs. Complete 14-day window by observed purchaser segment. Activity can occur after purchase.
+	measure 'Full 14d Mean Page Views per ID' = DIVIDE([Full 14d Page Views], [Full 14d Page View Eligible IDs])
+		formatString: 0.00
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: 7fb737f8-d28d-40d9-bacf-aff13d186e8b
+
+	/// Selected event total divided by eligible IDs for the same full-window cohort, segment and metric.
+	measure 'Full 14d Behaviour Mean per ID' = DIVIDE([Full 14d Behaviour Event Total], [Full 14d Behaviour Participation Denominator])
+		formatString: 0.00
+		displayFolder: 03 Customer Journey\Comparable Behaviour
+		lineageTag: e1ef3b1b-ce6a-421a-90bb-348e0df76d5c
+
+	column behaviour_window
+		dataType: string
+		lineageTag: 91ae06c9-7dee-4308-a463-d86314407186
+		summarizeBy: none
+		sourceColumn: behaviour_window
+
+	column acquisition_month
+		dataType: string
+		lineageTag: 1c6a01db-6b13-4daf-bb50-b0cac3c33ed6
+		summarizeBy: none
+		sourceColumn: acquisition_month
+
+	column segment
+		dataType: string
+		lineageTag: d9be87d7-58c4-4ff4-9f9b-5b4ca3b121a3
+		summarizeBy: none
+		sourceColumn: segment
+
+	column metric
+		dataType: string
+		lineageTag: 2bb9fc12-18ef-4f6b-83a2-fc9cba26cade
+		summarizeBy: none
+		sourceColumn: metric
+
+	column eligible_ids
+		dataType: int64
+		isHidden
+		lineageTag: bd77a4a6-3430-426c-b23a-5939e1eb0975
+		summarizeBy: none
+		sourceColumn: eligible_ids
+
+	column metric_total
+		dataType: int64
+		isHidden
+		lineageTag: 130cdcdc-ebfb-436c-b516-011b2bedaa2b
+		summarizeBy: none
+		sourceColumn: metric_total
+
+	column ids_with_metric
+		dataType: int64
+		isHidden
+		lineageTag: 66661262-3579-43ba-a783-7deac32b49c7
+		summarizeBy: none
+		sourceColumn: ids_with_metric
+
+	column approximate_median_per_id
+		dataType: int64
+		isHidden
+		lineageTag: 870f0f40-e154-4314-91bd-d0ad919c1f84
+		summarizeBy: none
+		sourceColumn: approximate_median_per_id
+
+	column MonthKey
+		dataType: string
+		lineageTag: 2910e1cf-f108-4a64-af3f-c590c90506f2
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	column CohortScope
+		dataType: string
+		isHidden
+		lineageTag: e6508aba-bffd-4b91-8928-d10c8a84b453
+		summarizeBy: none
+		sourceColumn: CohortScope
+
+	column SegmentLabel
+		dataType: string
+		lineageTag: fde921f8-ba81-4383-8d99-bb68256cd150
+		summarizeBy: none
+		sourceColumn: SegmentLabel
+
+	column MetricLabel
+		dataType: string
+		lineageTag: 5e639e8a-6e01-4768-b24e-2bdec0aadf24
+		summarizeBy: none
+		sourceColumn: MetricLabel
+
+	partition Behaviour = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage04c, each List.Contains({"behaviour"}, [section])),
+				    Projected = Table.SelectColumns(Rows, {"behaviour_window", "acquisition_month", "segment", "metric", "eligible_ids", "metric_total", "ids_with_metric", "approximate_median_per_id"}),
+				    Cohorts = PQCohort(Projected, "acquisition_month"),
+				    Enriched = Table.AddColumn(Cohorts, "SegmentLabel", each Record.Field([first_day_purchaser_separate="First-day purchasers", later_purchase_no_first_day_purchase="Subsequent purchasers", no_purchase_no_first_day_purchase="No observed purchase (no first-day purchase)", no_observed_purchase="No observed purchase", observed_purchaser="Observed purchasers"], [segment]), type text),
+				    ReadableMetrics = Table.AddColumn(Enriched, "MetricLabel", each if [metric] = null then null else Text.Proper(Text.Replace([metric], "_", " "), "en-US"), type text)
+				in
+				    PQGrain(ReadableMetrics, {"behaviour_window", "MonthKey", "segment", "metric"}, {"behaviour_window", "MonthKey", "segment", "metric"}, "Behaviour")
+
+	annotation PBI_ResultType = Table
+

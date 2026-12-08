@@ -1,0 +1,138 @@
+table AttributionDiagnostics
+	lineageTag: 71b3b56b-ade3-4150-8d98-0d912590d1ca
+
+	/// IDs in this return-status group whose label changed from the original assignment. The rate describes reassignment sensitivity.
+	measure 'Label Change Among Returners Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        IF(COUNTROWS(AttributionDiagnostics) = 1, SELECTEDVALUE(AttributionDiagnostics[metric_count])),
+			        KEEPFILTERS(AttributionDiagnostics[metric] = "label_changed_among_returners")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Attribution
+		lineageTag: ae669dae-2859-4ffb-b27b-2502705c7c77
+
+	/// Eligible denominator for iDs in this return-status group whose label changed from the original assignment. The rate describes reassignment sensitivity.
+	measure 'Label Change Among Returners Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        IF(COUNTROWS(AttributionDiagnostics) = 1, SELECTEDVALUE(AttributionDiagnostics[denominator])),
+			        KEEPFILTERS(AttributionDiagnostics[metric] = "label_changed_among_returners")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Attribution
+		lineageTag: 94a40ee2-2c5b-4945-b3d0-bae13919b998
+
+	/// IDs in this return-status group whose label changed from the original assignment. The rate describes reassignment sensitivity.
+	measure 'Label Change Among Nonreturners Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        IF(COUNTROWS(AttributionDiagnostics) = 1, SELECTEDVALUE(AttributionDiagnostics[metric_count])),
+			        KEEPFILTERS(AttributionDiagnostics[metric] = "label_changed_among_nonreturners")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Attribution
+		lineageTag: a0c3c163-629d-4ca5-bf68-e70359f94e96
+
+	/// Eligible denominator for iDs in this return-status group whose label changed from the original assignment. The rate describes reassignment sensitivity.
+	measure 'Label Change Among Nonreturners Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        IF(COUNTROWS(AttributionDiagnostics) = 1, SELECTEDVALUE(AttributionDiagnostics[denominator])),
+			        KEEPFILTERS(AttributionDiagnostics[metric] = "label_changed_among_nonreturners")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Attribution
+		lineageTag: f5909b7f-0503-4e79-9759-f94307acebdc
+
+	/// IDs in this return-status group whose label changed from the original assignment. The rate describes reassignment sensitivity. Divided by the eligible denominator.
+	measure 'Label Change Among Returners Rate' = DIVIDE([Label Change Among Returners Count], [Label Change Among Returners Denominator])
+		formatString: 0.00%
+		displayFolder: 05 Data Quality and Reliability\Attribution
+		lineageTag: 6afc77bd-5357-44c9-9f6e-4fa3059290ca
+
+	/// IDs in this return-status group whose label changed from the original assignment. The rate describes reassignment sensitivity. Divided by the eligible denominator.
+	measure 'Label Change Among Nonreturners Rate' = DIVIDE([Label Change Among Nonreturners Count], [Label Change Among Nonreturners Denominator])
+		formatString: 0.00%
+		displayFolder: 05 Data Quality and Reliability\Attribution
+		lineageTag: 1c615ada-54e9-493c-bc01-676cf7f72dc4
+
+	column acquisition_month
+		dataType: string
+		lineageTag: 05180399-f902-47b7-af6e-165cec45724c
+		summarizeBy: none
+		sourceColumn: acquisition_month
+
+	column approach
+		dataType: string
+		lineageTag: 5b613c90-872d-4f40-813d-1a7576ee76f5
+		summarizeBy: none
+		sourceColumn: approach
+
+	column metric
+		dataType: string
+		lineageTag: 2d090283-2255-4d86-a09f-f3c6934cbc81
+		summarizeBy: none
+		sourceColumn: metric
+
+	column metric_count
+		dataType: int64
+		isHidden
+		lineageTag: e809f25b-6938-4c28-b4c8-3e94dd291fe5
+		summarizeBy: none
+		sourceColumn: metric_count
+
+	column denominator
+		dataType: int64
+		isHidden
+		lineageTag: bd47a8d9-f559-41a6-b19a-6e7acd57c502
+		summarizeBy: none
+		sourceColumn: denominator
+
+	column denominator_basis
+		dataType: string
+		lineageTag: eee9ca47-9bb5-4cd4-b3d0-7a03d6a5d0be
+		summarizeBy: none
+		sourceColumn: denominator_basis
+
+	column MonthKey
+		dataType: string
+		lineageTag: c9e9d129-d9ec-4646-a250-935054b67b23
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	column CohortScope
+		dataType: string
+		isHidden
+		lineageTag: 6cbe1150-ed7d-436e-82c1-a0ede848ceba
+		summarizeBy: none
+		sourceColumn: CohortScope
+
+	column MetricLabel
+		dataType: string
+		lineageTag: e8c10419-880d-4ba1-be5d-7c7cd7290b27
+		summarizeBy: none
+		sourceColumn: MetricLabel
+
+	partition AttributionDiagnostics = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage05c, each List.Contains({"approach_total"}, [section])),
+				    Projected = Table.SelectColumns(Rows, {"acquisition_month", "approach", "metric", "metric_count", "denominator", "denominator_basis"}),
+				    Cohorts = PQCohort(Projected, "acquisition_month"),
+				    Approaches = PQMatch(Cohorts, "approach", DimApproach14, "Approach", "AttributionDiagnostics"),
+				    ReadableMetrics = Table.AddColumn(Approaches, "MetricLabel", each if [metric] = null then null else Text.Proper(Text.Replace([metric], "_", " "), "en-US"), type text)
+				in
+				    PQGrain(ReadableMetrics, {"approach", "MonthKey", "metric"}, {"approach", "MonthKey", "metric"}, "AttributionDiagnostics")
+
+	annotation PBI_ResultType = Table
+

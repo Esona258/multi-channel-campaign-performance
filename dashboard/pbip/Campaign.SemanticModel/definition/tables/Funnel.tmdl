@@ -1,0 +1,366 @@
+table Funnel
+	lineageTag: 6c257c8f-4724-4aa1-864f-6f5fb2333189
+
+	/// Sessions with a strictly ordered timed view, cart, checkout and purchase chain.
+	measure 'Executive Strict Funnel Completion Count' =
+			CALCULATE(
+			    IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[count])),
+			    FILTER(ALL(Funnel), Funnel[population] = "all_observed_sessions" && Funnel[section] = "from_timed_view" && Funnel[metric] = "purchase")
+			)
+		formatString: #,0
+		displayFolder: 01 Executive Overview
+		lineageTag: dee59225-59f7-4512-95c8-ea0bd0e2cc22
+
+	/// Eligible denominator for sessions with a strictly ordered timed view, cart, checkout and purchase chain.
+	measure 'Executive Timed View Sessions' =
+			CALCULATE(
+			    IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[denominator])),
+			    FILTER(ALL(Funnel), Funnel[population] = "all_observed_sessions" && Funnel[section] = "from_timed_view" && Funnel[metric] = "purchase")
+			)
+		formatString: #,0
+		displayFolder: 01 Executive Overview
+		lineageTag: 008d402f-e238-4aac-bf85-4e58cec17626
+
+	/// Sessions reaching the selected timestamp-ordered stage.
+	measure 'Strict Sessions Reaching Stage' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[count])),
+			        KEEPFILTERS(Funnel[section] = "ordered_reach")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 11f3a127-cbd4-4805-8413-fa98312584ef
+
+	/// Sessions containing the selected event regardless of order.
+	measure 'Independent Sessions at Stage' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[count])),
+			        KEEPFILTERS(Funnel[section] = "independent_stage")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 4058af82-2db8-4a2b-8cbe-91ce3a417e89
+
+	/// Sessions progressing from the previous strict stage to the selected strict stage.
+	measure 'Strict Stage Progression Count' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[count])),
+			        KEEPFILTERS(Funnel[section] = "stage_progression")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: c1bd2c11-46db-45b5-82ba-8e931b4ae790
+
+	/// Eligible denominator for sessions progressing from the previous strict stage to the selected strict stage.
+	measure 'Strict Stage Progression Denominator' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[denominator])),
+			        KEEPFILTERS(Funnel[section] = "stage_progression")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 4974182f-c2c8-4c0a-a883-ad4e512a19be
+
+	/// Sessions reaching the selected strict stage from a timed product view.
+	measure 'Strict Reach From Timed View Count' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[count])),
+			        KEEPFILTERS(Funnel[section] = "from_timed_view")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 3c5fbca9-e87b-45a4-b10d-0fcf58a852c1
+
+	/// Eligible denominator for sessions reaching the selected strict stage from a timed product view.
+	measure 'Strict Reach From Timed View Denominator' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[denominator])),
+			        KEEPFILTERS(Funnel[section] = "from_timed_view")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: fe2144bc-60fe-403d-88a7-ed2c85a24510
+
+	/// Sessions with a strictly timed view, cart, checkout and purchase chain.
+	measure 'Strict Funnel Completion Count' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[count])),
+			        KEEPFILTERS(Funnel[section] = "from_timed_view"),
+			        KEEPFILTERS(Funnel[metric] = "purchase")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: be98d28c-afd0-4bcb-b6a6-fa3c9af0617a
+
+	/// Eligible denominator for sessions with a strictly timed view, cart, checkout and purchase chain.
+	measure 'Strict Funnel Completion Denominator' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[denominator])),
+			        KEEPFILTERS(Funnel[section] = "from_timed_view"),
+			        KEEPFILTERS(Funnel[metric] = "purchase")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 7d235861-ee83-4267-ba6c-fb274648f672
+
+	/// Observed purchase sessions without a strict complete chain.
+	measure 'Purchase Without Strict Sequence Count' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[count])),
+			        KEEPFILTERS(Funnel[section] = "purchase_path"),
+			        KEEPFILTERS(Funnel[metric] = "without_strict_complete_chain")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: c202a870-794e-4c7c-98aa-f70220c4cabe
+
+	/// Eligible denominator for observed purchase sessions without a strict complete chain.
+	measure 'Purchase Without Strict Sequence Denominator' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[denominator])),
+			        KEEPFILTERS(Funnel[section] = "purchase_path"),
+			        KEEPFILTERS(Funnel[metric] = "without_strict_complete_chain")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 13ea7a18-af9a-410d-97be-18954b36d407
+
+	/// Purchase sessions that could complete if equal timestamps were ordered as required.
+	measure 'Purchase With Tie Possible Sequence Count' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[count])),
+			        KEEPFILTERS(Funnel[section] = "purchase_path"),
+			        KEEPFILTERS(Funnel[metric] = "tie_possible_complete_chain")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: cc9dc76d-fe32-42ae-af93-6eb5632650ac
+
+	/// Eligible denominator for purchase sessions that could complete if equal timestamps were ordered as required.
+	measure 'Purchase With Tie Possible Sequence Denominator' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[denominator])),
+			        KEEPFILTERS(Funnel[section] = "purchase_path"),
+			        KEEPFILTERS(Funnel[metric] = "tie_possible_complete_chain")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: e19fac1f-b000-4668-8d85-a5931663339f
+
+	/// Observed cart sessions without a later observed checkout or purchase.
+	measure 'Cart Without Later Checkout or Purchase Count' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[count])),
+			        KEEPFILTERS(Funnel[section] = "cart_journey"),
+			        KEEPFILTERS(Funnel[metric] = "no_later_checkout_or_purchase_observed")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 09ad85b1-fa93-4846-885e-eef074c69d17
+
+	/// Eligible denominator for observed cart sessions without a later observed checkout or purchase.
+	measure 'Cart Without Later Checkout or Purchase Denominator' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[denominator])),
+			        KEEPFILTERS(Funnel[section] = "cart_journey"),
+			        KEEPFILTERS(Funnel[metric] = "no_later_checkout_or_purchase_observed")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: e7a0a5cd-3ef8-43f6-9735-c8babfadba0c
+
+	/// Observed checkout sessions without a later observed purchase.
+	measure 'Checkout Without Later Purchase Count' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[count])),
+			        KEEPFILTERS(Funnel[section] = "checkout_journey"),
+			        KEEPFILTERS(Funnel[metric] = "no_later_purchase_observed")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: cdf70fdf-3669-4978-a0af-c8591a1044b2
+
+	/// Eligible denominator for observed checkout sessions without a later observed purchase.
+	measure 'Checkout Without Later Purchase Denominator' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[denominator])),
+			        KEEPFILTERS(Funnel[section] = "checkout_journey"),
+			        KEEPFILTERS(Funnel[metric] = "no_later_purchase_observed")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 4a9a8f45-289d-4ce0-b418-cbf116ae9c56
+
+	/// Sessions for the selected timestamp-tie diagnostic. Diagnostics may overlap.
+	measure 'Timestamp Tie Diagnostic Sessions' =
+			IF(
+			    HASONEVALUE(Funnel[population]),
+			    CALCULATE(
+			        IF(COUNTROWS(Funnel) = 1, SELECTEDVALUE(Funnel[count])),
+			        KEEPFILTERS(Funnel[section] = "timestamp_ties")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 35a125b4-c56f-4d12-81e7-8b0a06948465
+
+	/// Sessions with a strictly ordered timed view, cart, checkout and purchase chain. Divided by the eligible denominator.
+	measure 'Executive Strict Funnel Completion Rate' = DIVIDE([Executive Strict Funnel Completion Count], [Executive Timed View Sessions])
+		formatString: 0.00%
+		displayFolder: 01 Executive Overview
+		lineageTag: c931e626-5ba5-449e-929a-5d5be3f6db05
+
+	/// Sessions progressing from the previous strict stage to the selected strict stage. Divided by the eligible denominator.
+	measure 'Strict Stage Progression Rate' = DIVIDE([Strict Stage Progression Count], [Strict Stage Progression Denominator])
+		formatString: 0.00%
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 1b886c00-250e-413f-8577-e376b8231856
+
+	/// Sessions reaching the selected strict stage from a timed product view. Divided by the eligible denominator.
+	measure 'Strict Reach From Timed View Rate' = DIVIDE([Strict Reach From Timed View Count], [Strict Reach From Timed View Denominator])
+		formatString: 0.00%
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: a3e533a5-35b2-49ef-b242-5704fcfdaddd
+
+	/// Sessions with a strictly timed view, cart, checkout and purchase chain. Divided by the eligible denominator.
+	measure 'Strict Funnel Completion Rate' = DIVIDE([Strict Funnel Completion Count], [Strict Funnel Completion Denominator])
+		formatString: 0.00%
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 0f07846a-5aea-4cfa-8bf9-79c4aaa01e8b
+
+	/// Observed purchase sessions without a strict complete chain. Divided by the eligible denominator.
+	measure 'Purchase Without Strict Sequence Rate' = DIVIDE([Purchase Without Strict Sequence Count], [Purchase Without Strict Sequence Denominator])
+		formatString: 0.00%
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 02d7bb82-901d-42ec-8249-0bee9a994dae
+
+	/// Purchase sessions that could complete if equal timestamps were ordered as required. Divided by the eligible denominator.
+	measure 'Purchase With Tie Possible Sequence Rate' = DIVIDE([Purchase With Tie Possible Sequence Count], [Purchase With Tie Possible Sequence Denominator])
+		formatString: 0.00%
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: e7107e65-0234-46b5-adb8-a07d058ce5db
+
+	/// Observed cart sessions without a later observed checkout or purchase. Divided by the eligible denominator.
+	measure 'Cart Without Later Checkout or Purchase Rate' = DIVIDE([Cart Without Later Checkout or Purchase Count], [Cart Without Later Checkout or Purchase Denominator])
+		formatString: 0.00%
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: 44716e02-19c4-42af-8686-cf1c71d36785
+
+	/// Observed checkout sessions without a later observed purchase. Divided by the eligible denominator.
+	measure 'Checkout Without Later Purchase Rate' = DIVIDE([Checkout Without Later Purchase Count], [Checkout Without Later Purchase Denominator])
+		formatString: 0.00%
+		displayFolder: 03 Customer Journey\Session Funnel
+		lineageTag: b8ecc606-8508-43df-8f19-4fbe95c7a85f
+
+	column population
+		dataType: string
+		lineageTag: 17dc9ae4-69cf-45ba-8da4-23a755c8255c
+		summarizeBy: none
+		sourceColumn: population
+
+	column section
+		dataType: string
+		lineageTag: 47b33eae-ca05-4300-ac50-e13dcac66b61
+		summarizeBy: none
+		sourceColumn: section
+
+	column metric
+		dataType: string
+		lineageTag: afff5922-8eef-43af-bbd1-48661bc16c7c
+		summarizeBy: none
+		sourceColumn: metric
+
+	column count
+		dataType: int64
+		isHidden
+		lineageTag: 14c15ffd-cf73-453d-9222-83253bf99983
+		summarizeBy: none
+		sourceColumn: count
+
+	column denominator
+		dataType: int64
+		isHidden
+		lineageTag: 92253ca9-f077-4e41-a602-3bcf313d20bc
+		summarizeBy: none
+		sourceColumn: denominator
+
+	column denominator_basis
+		dataType: string
+		lineageTag: 05df2a5f-1ac5-4563-b30c-73c8411cb170
+		summarizeBy: none
+		sourceColumn: denominator_basis
+
+	column StageOrder
+		dataType: int64
+		isHidden
+		lineageTag: daef4d97-c8a9-42a0-95c5-8cb777477974
+		summarizeBy: none
+		sourceColumn: StageOrder
+
+	column MetricLabel
+		dataType: string
+		lineageTag: 59f30758-a12e-456f-83a3-ead4b4c90283
+		summarizeBy: none
+		sourceColumn: MetricLabel
+
+	partition Funnel = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage04a, each List.Contains({"ordered_reach", "stage_progression", "from_timed_view", "independent_stage", "purchase_path", "cart_journey", "checkout_journey", "timestamp_ties"}, [section])),
+				    Projected = Table.SelectColumns(Rows, {"population", "section", "metric", "count", "denominator", "denominator_basis"}),
+				    Enriched = Table.AddColumn(PQAllowed(Projected, "population", {"all_observed_sessions", "excluding_boundary_sessions"}, "Funnel"), "StageOrder", each Record.FieldOrDefault([view_item=1, add_to_cart=2, begin_checkout=3, purchase=4, view_to_cart=2, cart_to_checkout=3, checkout_to_purchase=4], [metric], null), Int64.Type),
+				    ReadableMetrics = Table.AddColumn(Enriched, "MetricLabel", each if [metric] = null then null else Text.Proper(Text.Replace([metric], "_", " "), "en-US"), type text)
+				in
+				    PQGrain(ReadableMetrics, {"population", "section", "metric"}, {"population", "section", "metric"}, "Funnel")
+
+	annotation PBI_ResultType = Table
+

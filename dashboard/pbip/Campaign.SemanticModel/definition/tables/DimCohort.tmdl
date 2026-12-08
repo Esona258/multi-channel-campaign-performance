@@ -1,0 +1,29 @@
+table DimCohort
+	lineageTag: e1980dfc-b514-463e-8091-d7700c7bce67
+
+	column MonthKey
+		dataType: string
+		lineageTag: df2b6f3d-6589-4457-bd1c-0fdf8e570201
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	column Label
+		dataType: string
+		lineageTag: 789cdcdd-b1ff-4eb5-9cef-00bdc6b58953
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		lineageTag: cf8757c5-6089-48be-91e4-70a6579ab87c
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	partition DimCohort = m
+		mode: import
+		source = PQGrain(#table(type table [MonthKey=text, Label=text, SortOrder=Int64.Type], {{"2020-11", "November 2020", 1}, {"2020-12", "December 2020", 2}, {"2021-01", "January 2021", 3}, {"all_months", "All months (pooled)", 4}}), {"MonthKey"}, {"MonthKey"}, "DimCohort")
+
+	annotation PBI_ResultType = Table
+

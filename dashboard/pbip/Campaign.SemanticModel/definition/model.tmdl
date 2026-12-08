@@ -1,0 +1,43 @@
+model Model
+	culture: en-ZA
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-ZA
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["RepositoryPath","DimCohort","DimApproachFull","DimApproach14","DimAcquisitionDate","DimAcquisitionCategory","AcquisitionDaily","MarketingFull","Marketing14","VariableFollowUpTotals","ComparableCoverage","Funnel","Behaviour","ReturnActivity","RepeatPurchasing","RetentionByGroup","AttributionDiagnostics","ExportCoverage","SessionProfiling","FirstTouchAnomalies","AttributionConflictTotals","TransactionQuality","ItemCoverage","ItemIdentifierEvidence","ExportValidation","Stage1Checks","PQReadCsv","PQAllowed","PQGrain","PQMatch","PQCategoryColumns","PQCategoryKey","PQCohort","Stage01b","Stage02a","Stage02b","Stage03a","Stage03c","Stage03d","Stage03e","Stage03f","Stage04a","Stage04b_01","Stage04b_product","Stage04c","Stage05a","Stage05b","Stage05c","Stage01_date","Stage03_pseudo","PQAuditRows","QADailyTotals","QAPeriodAcquisition","QAMarketingTransitions","QAMarketingFullReconciliation"]
+
+annotation PBI_ProTooling = ["TMDLView_Desktop","DaxQueryView_Desktop","DevMode"]
+
+ref table DimCohort
+ref table DimApproachFull
+ref table DimApproach14
+ref table DimAcquisitionDate
+ref table DimAcquisitionCategory
+ref table AcquisitionDaily
+ref table MarketingFull
+ref table Marketing14
+ref table VariableFollowUpTotals
+ref table ComparableCoverage
+ref table Funnel
+ref table Behaviour
+ref table ReturnActivity
+ref table RepeatPurchasing
+ref table RetentionByGroup
+ref table AttributionDiagnostics
+ref table ExportCoverage
+ref table SessionProfiling
+ref table FirstTouchAnomalies
+ref table AttributionConflictTotals
+ref table TransactionQuality
+ref table ItemCoverage
+ref table ItemIdentifierEvidence
+ref table ExportValidation
+ref table Stage1Checks
+
+ref cultureInfo en-ZA
+

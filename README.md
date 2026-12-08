@@ -17,8 +17,22 @@ The source is the **Google Merchandise Store GA4 Obfuscated Sample E-commerce da
 | --- | --- |
 | Google BigQuery Sandbox | Query environment for the public GA4 sample |
 | GoogleSQL | Reproducible queries for profiling, eligibility validation and acquisition analysis |
-| Power BI | Planned reporting and visualisation |
+| Power BI Desktop | Completed five-page interactive report from approved aggregate CSVs |
 | GitHub | Version control and project documentation |
+
+## Completed Power BI report
+
+The report brings the four analytical phases together in five pages:
+
+| Page | Focus |
+| --- | --- |
+| Executive Overview | Acquisition outcomes, purchaser rates under equal follow-up, and funnel and return context |
+| Marketing Performance | Acquisition mix and observed outcomes under different first-user assignments |
+| Customer Journey | Strict shopping sequences, independent event participation and early browsing |
+| Retention & Repeat Purchasing | Subsequent activity and the sensitivity of repeat rates to the counting rule |
+| Data Quality & Reliability | Attribution and item-linkage limitations, export coverage and reconciliation |
+
+Open the [Power BI project](dashboard/pbip/Campaign.pbip) locally in Power BI Desktop. Set `RepositoryPath` to the root of your checkout and refresh from the tracked aggregate CSVs. The isolated, cache-free Desktop test refreshed successfully, displayed the expected figures, returned five `True` rows in `Stage1Checks`, and showed 784 passed and zero failed export checks. The [setup and acceptance guide](dashboard/README.md) records the confirmed and outstanding tests. The [repository audit](dashboard/repository-audit.md) lists the publication files and exclusions.
 
 ## Research methodology
 
@@ -90,6 +104,8 @@ sql/profiling/    12 profiling queries
 sql/analysis/     First-touch validation and Phase 1–4 analysis queries
 data/profiling/   11 public profiling CSVs, including two summaries
 data/analysis/    Aggregate validation, acquisition, purchase, behaviour and retention CSVs
+dashboard/pbip/   Editable Power BI project with report and semantic model definitions
+dashboard/measures/   DAX Query View checks and measure dependency inventory
 reports/          Profiling, rules, Phase 1–4 reports and analytical reflection journal
 ```
 
@@ -109,4 +125,4 @@ The [Phase 4 report](reports/phase_04_retention_analysis.md) links all three SQL
 
 ## Future work
 
-The extended academic literature review remains deferred. The Power BI dashboard remains planned.
+The extended academic literature review remains deferred.

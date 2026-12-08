@@ -1,0 +1,469 @@
+table TransactionQuality
+	lineageTag: cf620721-39f5-43ee-92e8-ea7d584b8a67
+
+	/// Recorded purchase events.
+	measure '14d Purchase Events' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[purchase_events])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "early_14_day")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\14d
+		lineageTag: 03ab1559-9770-4ca4-816e-db0deb93ab26
+
+	/// Purchase events with usable structured transaction IDs.
+	measure '14d Events With Usable Transaction ID' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[usable_transaction_id_events])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "early_14_day")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\14d
+		lineageTag: 7bfee46c-cf34-4201-b01c-ec89801076e2
+
+	/// Purchase events with usable structured USD.
+	measure '14d Events With Usable USD' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[usable_usd_events])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "early_14_day")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\14d
+		lineageTag: 793e685a-486a-4857-98a1-4c9ba837463c
+
+	/// Distinct usable transaction IDs in this export scope.
+	measure '14d Distinct Usable Transaction IDs' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[distinct_usable_transaction_ids])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "early_14_day")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\14d
+		lineageTag: 8312aec5-3a39-44bf-b1fe-00514ef01ee2
+
+	/// Distinct usable transaction IDs recorded on multiple events in this export scope.
+	measure '14d Repeated Transaction IDs' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[repeated_transaction_ids])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "early_14_day")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\14d
+		lineageTag: ff981584-9468-43eb-9479-21140125948a
+
+	/// Distinct usable transaction IDs appearing across pseudonymous owners.
+	measure '14d Transaction IDs Shared Across Owners' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[repeated_ids_across_owners])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "early_14_day")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\14d
+		lineageTag: 641c34c4-6433-4326-b3fc-7a6a54f463f3
+
+	/// Purchase events with usable structured USD equal to zero.
+	measure '14d Zero USD Events' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[zero_usd_events])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "early_14_day")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\14d
+		lineageTag: 835bcfa2-b978-4c7c-9785-f87b93fadde8
+
+	/// Recorded purchase events.
+	measure 'Variable Follow-up Purchase Events' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[purchase_events])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "original_full_period")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\Variable Follow-up
+		lineageTag: ab3b7646-8c83-4c74-884e-09c3007fe838
+
+	/// Purchase events with usable structured transaction IDs.
+	measure 'Variable Follow-up Events With Usable Transaction ID' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[usable_transaction_id_events])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "original_full_period")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\Variable Follow-up
+		lineageTag: e2ece8f0-c721-4ed0-acc8-623a1abb4658
+
+	/// Purchase events with usable structured USD.
+	measure 'Variable Follow-up Events With Usable USD' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[usable_usd_events])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "original_full_period")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\Variable Follow-up
+		lineageTag: dcad9f1a-64a9-4b8a-ab7a-a187d4d86f89
+
+	/// Distinct usable transaction IDs in this export scope.
+	measure 'Variable Follow-up Distinct Usable Transaction IDs' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[distinct_usable_transaction_ids])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "original_full_period")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\Variable Follow-up
+		lineageTag: 3af2a1c3-e445-4490-b10c-83118a516d43
+
+	/// Distinct usable transaction IDs recorded on multiple events in this export scope.
+	measure 'Variable Follow-up Repeated Transaction IDs' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[repeated_transaction_ids])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "original_full_period")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\Variable Follow-up
+		lineageTag: 963f6396-9936-4685-b640-8e1186887bff
+
+	/// Distinct usable transaction IDs appearing across pseudonymous owners.
+	measure 'Variable Follow-up Transaction IDs Shared Across Owners' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[repeated_ids_across_owners])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "original_full_period")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\Variable Follow-up
+		lineageTag: 64519c99-b586-4542-a17f-c6190b375515
+
+	/// Purchase events with usable structured USD equal to zero.
+	measure 'Variable Follow-up Zero USD Events' =
+			CALCULATE(
+			    IF(COUNTROWS(TransactionQuality) = 1, SELECTEDVALUE(TransactionQuality[zero_usd_events])),
+			    FILTER(ALL(TransactionQuality), TransactionQuality[approach] = "original_full_period")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\Variable Follow-up
+		lineageTag: 9e7f48db-3eee-41e0-b0f4-2b8ad582cd90
+
+	/// Purchase events with usable structured transaction IDs divided by recorded purchase events.
+	measure '14d Transaction ID Coverage' = DIVIDE([14d Events With Usable Transaction ID], [14d Purchase Events])
+		formatString: 0.00%
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\14d
+		lineageTag: 21375ae9-d9e8-4489-b21a-8881d10ece0b
+
+	/// Purchase events with usable structured USD divided by recorded purchase events.
+	measure '14d Structured USD Coverage' = DIVIDE([14d Events With Usable USD], [14d Purchase Events])
+		formatString: 0.00%
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\14d
+		lineageTag: feeb6de4-d5cb-4880-9951-3d626fa9b964
+
+	/// Purchase events with usable structured transaction IDs divided by recorded purchase events.
+	measure 'Variable Follow-up Transaction ID Coverage' = DIVIDE([Variable Follow-up Events With Usable Transaction ID], [Variable Follow-up Purchase Events])
+		formatString: 0.00%
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\Variable Follow-up
+		lineageTag: 78bc05fc-8d66-46b7-88bd-5ce65ad58088
+
+	/// Purchase events with usable structured USD divided by recorded purchase events.
+	measure 'Variable Follow-up Structured USD Coverage' = DIVIDE([Variable Follow-up Events With Usable USD], [Variable Follow-up Purchase Events])
+		formatString: 0.00%
+		displayFolder: 05 Data Quality and Reliability\Transaction Quality\Variable Follow-up
+		lineageTag: f63eb004-4765-4b98-8a2a-47ae296eaf93
+
+	column row_type
+		dataType: string
+		isHidden
+		lineageTag: efd5c564-8dec-407b-b02d-8944dfb5b286
+		summarizeBy: none
+		sourceColumn: row_type
+
+	column approach
+		dataType: string
+		lineageTag: b1b6851c-35e2-4eba-80b3-d586773d3cae
+		summarizeBy: none
+		sourceColumn: approach
+
+	column pair_status
+		dataType: string
+		lineageTag: 1e54b30c-930a-4c2c-9efd-666ac8fa21e3
+		summarizeBy: none
+		sourceColumn: pair_status
+
+	column source_status
+		dataType: string
+		lineageTag: 6b005af4-6995-427a-89dc-f41e92e3e7d9
+		summarizeBy: none
+		sourceColumn: source_status
+
+	column first_user_source
+		dataType: string
+		lineageTag: b137c2f0-2f67-4b90-a9c6-e5cc58c6b374
+		summarizeBy: none
+		sourceColumn: first_user_source
+
+	column medium_status
+		dataType: string
+		lineageTag: 45316bf3-8a94-48ae-90f6-851e8c71ba31
+		summarizeBy: none
+		sourceColumn: medium_status
+
+	column first_user_medium
+		dataType: string
+		lineageTag: b7f7dd47-f0da-494c-ac54-67cf21b809c8
+		summarizeBy: none
+		sourceColumn: first_user_medium
+
+	column acquired_ids
+		dataType: int64
+		isHidden
+		lineageTag: 1b19c80c-82fc-4678-86ba-24e25c5fe5f8
+		summarizeBy: none
+		sourceColumn: acquired_ids
+
+	column observed_purchasers
+		dataType: int64
+		isHidden
+		lineageTag: 5815a33d-5ac8-42dd-9c60-f09d6698bbcb
+		summarizeBy: none
+		sourceColumn: observed_purchasers
+
+	column purchase_events
+		dataType: int64
+		isHidden
+		lineageTag: e6319e7a-6665-4180-832d-315cb9e8e1c3
+		summarizeBy: none
+		sourceColumn: purchase_events
+
+	column usable_transaction_id_events
+		dataType: int64
+		isHidden
+		lineageTag: 44c107a6-47d4-46e4-a337-106918e7763f
+		summarizeBy: none
+		sourceColumn: usable_transaction_id_events
+
+	column missing_transaction_id_events
+		dataType: int64
+		isHidden
+		lineageTag: cb7bb834-aefa-4dd3-a7c8-c743cbcda0ec
+		summarizeBy: none
+		sourceColumn: missing_transaction_id_events
+
+	column blank_transaction_id_events
+		dataType: int64
+		isHidden
+		lineageTag: 91f746c4-d003-4457-9dec-16ca79b8d30a
+		summarizeBy: none
+		sourceColumn: blank_transaction_id_events
+
+	column placeholder_transaction_id_events
+		dataType: int64
+		isHidden
+		lineageTag: bbf6fe20-5b5b-4a69-86d5-5db66c371bf9
+		summarizeBy: none
+		sourceColumn: placeholder_transaction_id_events
+
+	column distinct_usable_transaction_ids
+		dataType: int64
+		isHidden
+		lineageTag: 951b97d1-49d6-4df4-bf3a-41b283bbc965
+		summarizeBy: none
+		sourceColumn: distinct_usable_transaction_ids
+
+	column repeated_transaction_ids
+		dataType: int64
+		isHidden
+		lineageTag: 6de41ec2-9cdf-40d6-983e-3170b610d270
+		summarizeBy: none
+		sourceColumn: repeated_transaction_ids
+
+	column excess_purchase_event_occurrences
+		dataType: int64
+		isHidden
+		lineageTag: 015bed21-1571-46c5-bee5-2cb08ae27411
+		summarizeBy: none
+		sourceColumn: excess_purchase_event_occurrences
+
+	column purchase_events_with_repeated_usable_id
+		dataType: int64
+		isHidden
+		lineageTag: 23da9029-64aa-4004-914c-0b554988c589
+		summarizeBy: none
+		sourceColumn: purchase_events_with_repeated_usable_id
+
+	column repeated_ids_across_owners
+		dataType: int64
+		isHidden
+		lineageTag: 7a00882c-5d8b-4bfd-bfff-4a003c9a676b
+		summarizeBy: none
+		sourceColumn: repeated_ids_across_owners
+
+	column repeated_ids_across_categories
+		dataType: int64
+		isHidden
+		lineageTag: 430388d1-acd8-480c-9443-76c03789a357
+		summarizeBy: none
+		sourceColumn: repeated_ids_across_categories
+
+	column repeated_ids_with_consistent_usable_usd
+		dataType: int64
+		isHidden
+		lineageTag: 63510543-fb05-42ea-b4aa-2becfd7074fe
+		summarizeBy: none
+		sourceColumn: repeated_ids_with_consistent_usable_usd
+
+	column repeated_ids_with_conflicting_usable_usd
+		dataType: int64
+		isHidden
+		lineageTag: 76007623-c5a9-4c3d-a116-b31a6eec3cd5
+		summarizeBy: none
+		sourceColumn: repeated_ids_with_conflicting_usable_usd
+
+	column repeated_ids_with_incomplete_usable_usd
+		dataType: int64
+		isHidden
+		lineageTag: 02cfbf08-2275-4903-ad56-89bbc022e98d
+		summarizeBy: none
+		sourceColumn: repeated_ids_with_incomplete_usable_usd
+
+	column missing_usd_events
+		dataType: int64
+		isHidden
+		lineageTag: 1c4c1694-21d5-4749-aff8-afb755a77000
+		summarizeBy: none
+		sourceColumn: missing_usd_events
+
+	column invalid_usd_events
+		dataType: int64
+		isHidden
+		lineageTag: 11dddb2a-c584-40cd-af96-8fb62ffed995
+		summarizeBy: none
+		sourceColumn: invalid_usd_events
+
+	column zero_usd_events
+		dataType: int64
+		isHidden
+		lineageTag: c0acc158-967a-4b70-84eb-60098222f029
+		summarizeBy: none
+		sourceColumn: zero_usd_events
+
+	column usable_usd_events
+		dataType: int64
+		isHidden
+		lineageTag: b0b6e60c-d496-4e96-8285-b57ddca76c94
+		summarizeBy: none
+		sourceColumn: usable_usd_events
+
+	column recorded_purchase_event_revenue_usd
+		dataType: double
+		isHidden
+		lineageTag: 2b87f7b4-5262-49f9-a7d0-f6fdd2e93925
+		summarizeBy: none
+		sourceColumn: recorded_purchase_event_revenue_usd
+
+	column recorded_usd_with_unusable_transaction_id
+		dataType: double
+		isHidden
+		lineageTag: 8f0d2d2b-19f6-4efc-88b8-b64ed1c8a2cc
+		summarizeBy: none
+		sourceColumn: recorded_usd_with_unusable_transaction_id
+
+	column recorded_usd_with_repeated_transaction_id
+		dataType: double
+		isHidden
+		lineageTag: 2f71c20b-eae4-41d4-b189-c42785b3a3f0
+		summarizeBy: none
+		sourceColumn: recorded_usd_with_repeated_transaction_id
+
+	column recorded_usd_with_ambiguous_usable_transaction_id
+		dataType: double
+		isHidden
+		lineageTag: 6e339c32-09bd-46a7-8874-8a25fbd5bf6b
+		summarizeBy: none
+		sourceColumn: recorded_usd_with_ambiguous_usable_transaction_id
+
+	column recorded_usd_eligible_for_sensitivity
+		dataType: double
+		isHidden
+		lineageTag: e35d6a6a-4e5a-492d-b3a2-0d8538d4e5cd
+		summarizeBy: none
+		sourceColumn: recorded_usd_eligible_for_sensitivity
+
+	column sensitivity_transaction_ids
+		dataType: int64
+		isHidden
+		lineageTag: b0f1d17d-b216-478f-90f7-1b6b9b3336c9
+		summarizeBy: none
+		sourceColumn: sensitivity_transaction_ids
+
+	column exploratory_one_value_per_transaction_usd
+		dataType: double
+		isHidden
+		lineageTag: 7b1d27ef-ec07-410a-beb6-c535fc0867fe
+		summarizeBy: none
+		sourceColumn: exploratory_one_value_per_transaction_usd
+
+	column usable_transaction_id_pct
+		dataType: double
+		isHidden
+		lineageTag: 1c379a2d-a52e-466a-96aa-0a79ce5d4b57
+		summarizeBy: none
+		sourceColumn: usable_transaction_id_pct
+
+	column purchase_events_with_repeated_usable_id_pct
+		dataType: double
+		isHidden
+		lineageTag: f05966d4-6196-4324-b4e2-2245958b14b1
+		summarizeBy: none
+		sourceColumn: purchase_events_with_repeated_usable_id_pct
+
+	column usable_usd_pct
+		dataType: double
+		isHidden
+		lineageTag: 256f8181-5d85-4d6e-8d4c-8e2b37249790
+		summarizeBy: none
+		sourceColumn: usable_usd_pct
+
+	column zero_usd_pct
+		dataType: double
+		isHidden
+		lineageTag: d7b78a6a-0f94-4b46-9672-9184305dfeee
+		summarizeBy: none
+		sourceColumn: zero_usd_pct
+
+	column transaction_counts_reconcile
+		dataType: boolean
+		lineageTag: d8ad0dad-7cdb-4054-9d64-e8703b8e70f4
+		summarizeBy: none
+		sourceColumn: transaction_counts_reconcile
+
+	column revenue_counts_reconcile
+		dataType: boolean
+		lineageTag: 529f11e5-8275-492a-89e2-84dcf33cb9c6
+		summarizeBy: none
+		sourceColumn: revenue_counts_reconcile
+
+	column sensitivity_revenue_partition_reconciles
+		dataType: boolean
+		lineageTag: a9400311-01dc-4099-a406-c3cf93e5c738
+		summarizeBy: none
+		sourceColumn: sensitivity_revenue_partition_reconciles
+
+	column approved_outcome_totals_reconcile
+		dataType: boolean
+		lineageTag: 7d6ba4da-5c96-496e-8627-f08b9c47541f
+		summarizeBy: none
+		sourceColumn: approved_outcome_totals_reconcile
+
+	column full_period_quality_totals_match_03a
+		dataType: boolean
+		lineageTag: 491c6a07-33e9-438c-9123-87f264163afc
+		summarizeBy: none
+		sourceColumn: full_period_quality_totals_match_03a
+
+	partition TransactionQuality = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage03f, each List.Contains({"reconciliation"}, [row_type])),
+				    Projected = Table.SelectColumns(Rows, {"row_type", "approach", "pair_status", "source_status", "first_user_source", "medium_status", "first_user_medium", "acquired_ids", "observed_purchasers", "purchase_events", "usable_transaction_id_events", "missing_transaction_id_events", "blank_transaction_id_events", "placeholder_transaction_id_events", "distinct_usable_transaction_ids", "repeated_transaction_ids", "excess_purchase_event_occurrences", "purchase_events_with_repeated_usable_id", "repeated_ids_across_owners", "repeated_ids_across_categories", "repeated_ids_with_consistent_usable_usd", "repeated_ids_with_conflicting_usable_usd", "repeated_ids_with_incomplete_usable_usd", "missing_usd_events", "invalid_usd_events", "zero_usd_events", "usable_usd_events", "recorded_purchase_event_revenue_usd", "recorded_usd_with_unusable_transaction_id", "recorded_usd_with_repeated_transaction_id", "recorded_usd_with_ambiguous_usable_transaction_id", "recorded_usd_eligible_for_sensitivity", "sensitivity_transaction_ids", "exploratory_one_value_per_transaction_usd", "usable_transaction_id_pct", "purchase_events_with_repeated_usable_id_pct", "usable_usd_pct", "zero_usd_pct", "transaction_counts_reconcile", "revenue_counts_reconcile", "sensitivity_revenue_partition_reconciles", "approved_outcome_totals_reconcile", "full_period_quality_totals_match_03a"}),
+				    Approaches = PQMatch(Projected, "approach", DimApproach14, "Approach", "TransactionQuality")
+				in
+				    PQGrain(Approaches, {"approach"}, {"approach"}, "TransactionQuality")
+
+	annotation PBI_ResultType = Table
+

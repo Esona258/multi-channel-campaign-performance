@@ -1,0 +1,83 @@
+table DimAcquisitionCategory
+	lineageTag: ee9ced95-2782-4f55-b404-4b5c35e4d381
+
+	column pair_status
+		dataType: string
+		lineageTag: 212caeab-d72d-4ec1-a6dd-b35618558365
+		summarizeBy: none
+		sourceColumn: pair_status
+
+	column source_status
+		dataType: string
+		lineageTag: 96722d18-7769-41a6-b799-19a5991177d2
+		summarizeBy: none
+		sourceColumn: source_status
+
+	column first_user_source
+		dataType: string
+		lineageTag: 004ba5f1-bb6a-4b39-b140-d9aa2b155cca
+		summarizeBy: none
+		sourceColumn: first_user_source
+
+	column medium_status
+		dataType: string
+		lineageTag: 36951cc5-4fc7-4679-b666-7afada1dfdca
+		summarizeBy: none
+		sourceColumn: medium_status
+
+	column first_user_medium
+		dataType: string
+		lineageTag: 9208be00-49c0-4f45-8e8f-349be7d5ab49
+		summarizeBy: none
+		sourceColumn: first_user_medium
+
+	column CategoryKey
+		dataType: string
+		isHidden
+		lineageTag: d8c10d47-aa75-4b87-811f-6948118c5c88
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+	column SourceLabel
+		dataType: string
+		lineageTag: 411185da-881a-4c3c-83b5-8013cf70a1da
+		summarizeBy: none
+		sourceColumn: SourceLabel
+
+	column MediumLabel
+		dataType: string
+		lineageTag: c60ff112-e9ef-48ef-8835-57bf6e3ad36d
+		summarizeBy: none
+		sourceColumn: MediumLabel
+
+	column PairLabel
+		dataType: string
+		lineageTag: 07e78e7c-e14f-48ff-968d-1cdeb6620afc
+		summarizeBy: none
+		sourceColumn: PairLabel
+
+	partition DimAcquisitionCategory = m
+		mode: import
+		source =
+				let
+				    Tuples = Table.Combine({
+				        Table.SelectColumns(Table.SelectRows(Stage02b, each List.Contains({"category"}, [row_type])), PQCategoryColumns),
+				        Table.SelectColumns(Table.SelectRows(Stage03d, each List.Contains({"category"}, [row_type])), PQCategoryColumns),
+				        Table.SelectColumns(Table.SelectRows(Stage03e, each List.Contains({"category"}, [row_type])), PQCategoryColumns),
+				        Table.SelectColumns(Table.SelectRows(Stage05c, each List.Contains({"acquisition_group"}, [section])), PQCategoryColumns)
+				    }),
+				    Keyed = Table.Distinct(PQCategoryKey(Tuples), {"CategoryKey"}),
+				    Friendly = (value as nullable text, status as nullable text) as text =>
+				        if status = "recorded" and value <> null then value
+				        else if status = "conflicting" then "Conflicting"
+				        else if status = "unknown" or status = null then "Unknown"
+				        else if value <> null then value else status,
+				    Sources = Table.AddColumn(Keyed, "SourceLabel", each Friendly([first_user_source], [source_status]), type text),
+				    Mediums = Table.AddColumn(Sources, "MediumLabel", each Friendly([first_user_medium], [medium_status]), type text),
+				    Labels = Table.AddColumn(Mediums, "PairLabel", each [SourceLabel] & " / " & [MediumLabel]
+				        & (if [pair_status] = "pair_unresolved" then " (unresolved pair)" else ""), type text)
+				in
+				    PQGrain(Labels, {"CategoryKey"}, {"CategoryKey"}, "DimAcquisitionCategory")
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,139 @@
+table MarketingFull
+	lineageTag: 40ef8973-5e64-40a9-9cdb-dc2ae44bbd82
+
+	/// Eligible IDs. Requires one attribution approach.
+	measure 'Acquired IDs Full Period' =
+			IF(
+			    HASONEVALUE(DimApproachFull[Approach]),
+			    SUM(MarketingFull[acquired_ids])
+			)
+		formatString: #,0
+		displayFolder: 02 Marketing Performance\Full Period
+		lineageTag: 2c209557-d163-4ce9-9dbf-bce2cb39dbf0
+
+	/// Eligible IDs with an observed qualifying purchase. Requires one attribution approach.
+	measure 'Observed Purchasers Full Period' =
+			IF(
+			    HASONEVALUE(DimApproachFull[Approach]),
+			    SUM(MarketingFull[observed_purchasers])
+			)
+		formatString: #,0
+		displayFolder: 02 Marketing Performance\Full Period
+		lineageTag: a557b16b-7109-40a5-b344-95474ce2d25d
+
+	/// Qualifying recorded purchase events. Requires one attribution approach.
+	measure 'Purchase Events Full Period' =
+			IF(
+			    HASONEVALUE(DimApproachFull[Approach]),
+			    SUM(MarketingFull[purchase_events])
+			)
+		formatString: #,0
+		displayFolder: 02 Marketing Performance\Full Period
+		lineageTag: c3c20445-fadc-4773-8e00-6f47f65af757
+
+	/// Usable structured purchase-event USD. Requires one attribution approach.
+	measure 'Recorded Purchase Event USD Full Period' =
+			IF(
+			    HASONEVALUE(DimApproachFull[Approach]),
+			    SUM(MarketingFull[recorded_purchase_event_revenue_usd])
+			)
+		formatString: $#,0.00
+		displayFolder: 02 Marketing Performance\Full Period
+		lineageTag: 7c1eeeed-7a11-4d25-838e-cdcc6e00c08b
+
+	/// Observed purchasers divided by eligible IDs within the selected scope.
+	measure 'Observed Purchaser Rate Full Period' = DIVIDE([Observed Purchasers Full Period], [Acquired IDs Full Period])
+		formatString: 0.00%
+		displayFolder: 02 Marketing Performance\Full Period
+		lineageTag: a1efaa65-b092-4c59-80bc-585a3591d762
+
+	/// Recorded purchase-event USD divided by eligible acquired IDs within the selected scope.
+	measure 'Recorded USD per Acquired ID Full Period' = DIVIDE([Recorded Purchase Event USD Full Period], [Acquired IDs Full Period])
+		formatString: $#,0.00
+		displayFolder: 02 Marketing Performance\Full Period
+		lineageTag: a6134bee-1938-4be2-afea-4c8040d77f1b
+
+	column approach
+		dataType: string
+		lineageTag: cbf265ba-fb77-4072-a850-db7b49257516
+		summarizeBy: none
+		sourceColumn: approach
+
+	column pair_status
+		dataType: string
+		lineageTag: beef5517-fea3-444a-b009-742a351d5b69
+		summarizeBy: none
+		sourceColumn: pair_status
+
+	column source_status
+		dataType: string
+		lineageTag: 0df3ef74-9d33-43d9-9fa5-22158fa58aa2
+		summarizeBy: none
+		sourceColumn: source_status
+
+	column first_user_source
+		dataType: string
+		lineageTag: a500c750-9657-47e0-8e13-05f1ab21340b
+		summarizeBy: none
+		sourceColumn: first_user_source
+
+	column medium_status
+		dataType: string
+		lineageTag: 97826c8c-174e-4e2d-8ba2-2433bf043cb3
+		summarizeBy: none
+		sourceColumn: medium_status
+
+	column first_user_medium
+		dataType: string
+		lineageTag: 4eb62123-9f59-4560-aa42-75ca26bbf758
+		summarizeBy: none
+		sourceColumn: first_user_medium
+
+	column acquired_ids
+		dataType: int64
+		isHidden
+		lineageTag: 50861fae-12eb-4d2b-9184-ee597c4a37ea
+		summarizeBy: none
+		sourceColumn: acquired_ids
+
+	column observed_purchasers
+		dataType: int64
+		isHidden
+		lineageTag: 3da79088-0485-41e4-94f7-51425217d799
+		summarizeBy: none
+		sourceColumn: observed_purchasers
+
+	column purchase_events
+		dataType: int64
+		isHidden
+		lineageTag: 04955546-aa72-4198-bbbb-e0fdc2ee3472
+		summarizeBy: none
+		sourceColumn: purchase_events
+
+	column recorded_purchase_event_revenue_usd
+		dataType: double
+		isHidden
+		lineageTag: e49e1d3e-25c8-432c-91a1-fd15754d8638
+		summarizeBy: none
+		sourceColumn: recorded_purchase_event_revenue_usd
+
+	column CategoryKey
+		dataType: string
+		isHidden
+		lineageTag: 34a08345-c5c4-4772-ab5d-34f8d5808052
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+	partition MarketingFull = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage03d, each List.Contains({"category"}, [row_type])),
+				    Projected = Table.SelectColumns(Rows, {"approach", "pair_status", "source_status", "first_user_source", "medium_status", "first_user_medium", "acquired_ids", "observed_purchasers", "purchase_events", "recorded_purchase_event_revenue_usd"}),
+				    Categories = PQMatch(PQCategoryKey(Projected), "CategoryKey", DimAcquisitionCategory, "CategoryKey", "MarketingFull"),
+				    Approaches = PQMatch(Categories, "approach", DimApproachFull, "Approach", "MarketingFull")
+				in
+				    PQGrain(Approaches, {"approach", "CategoryKey"}, {"approach", "CategoryKey"}, "MarketingFull")
+
+	annotation PBI_ResultType = Table
+

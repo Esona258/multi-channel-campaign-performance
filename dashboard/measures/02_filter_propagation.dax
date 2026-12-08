@@ -1,0 +1,219 @@
+// Read-only validation against the approved CSV baseline.
+// Every row must return TRUE in Pass. Blank expectations are tested explicitly.
+EVALUATE
+UNION(
+    VAR Actual =
+        CALCULATE(
+            [Daily Acquired IDs],
+            TREATAS({DATE(2020, 11, 01)}, DimAcquisitionDate[Date])
+        )
+    VAR Expected = 1948
+    RETURN
+        ROW("Check", "Date dimension filters daily acquisitions", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Daily Acquired IDs],
+            TREATAS({DATE(2020, 11, 01)}, DimAcquisitionDate[Date]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 596
+    RETURN
+        ROW("Check", "Date and category intersect", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Acquisition Share],
+            TREATAS({DATE(2020, 11, 01)}, DimAcquisitionDate[Date]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 0.305954825462012
+    RETURN
+        ROW("Check", "Acquisition share clears category but retains date", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+    VAR Actual =
+        CALCULATE(
+            [Strict Funnel Completion Count],
+            TREATAS({DATE(2020, 11, 01)}, DimAcquisitionDate[Date]),
+            TREATAS({"all_observed_sessions"}, Funnel[population])
+        )
+    VAR Expected = 2778
+    RETURN
+        ROW("Check", "Date slicer leaves historical funnel independent", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Executive Strict Funnel Completion Count],
+            TREATAS({"excluding_boundary_sessions"}, Funnel[population])
+        )
+    VAR Expected = 2778
+    RETURN
+        ROW("Check", "Executive funnel keeps all-session scope", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Executive Acquired IDs],
+            TREATAS({DATE(2020, 11, 01)}, DimAcquisitionDate[Date]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 257301
+    RETURN
+        ROW("Check", "Category and date leave Executive acquisition cards fixed", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Executive Subsequent Activity Count],
+            TREATAS({"2021-01"}, DimCohort[MonthKey])
+        )
+    VAR Expected = 13763
+    RETURN
+        ROW("Check", "Cohort dimension leaves Executive subsequent returns pooled", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Acquired IDs Full Period],
+            TREATAS({"original"}, DimApproachFull[Approach]),
+            TREATAS({DATE(2020, 11, 01)}, DimAcquisitionDate[Date])
+        )
+    VAR Expected = 257301
+    RETURN
+        ROW("Check", "Daily date filter leaves full-period outcome population intact", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Acquired IDs Full Period],
+            TREATAS({"original"}, DimApproachFull[Approach]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 77850
+    RETURN
+        ROW("Check", "Category propagates to original MarketingFull", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Acquired IDs 14d],
+            TREATAS({"original_full_period"}, DimApproach14[Approach]),
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 64462
+    RETURN
+        ROW("Check", "Category propagates to pooled Marketing14", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Daily Acquired IDs],
+            TREATAS({"original"}, DimApproachFull[Approach])
+        )
+    VAR Expected = 257301
+    RETURN
+        ROW("Check", "Full-period approach leaves Daily acquisitions untouched", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Acquired IDs Full Period],
+            TREATAS({"original"}, DimApproachFull[Approach]),
+            TREATAS({"original_full_period"}, DimApproach14[Approach])
+        )
+    VAR Expected = 257301
+    RETURN
+        ROW("Check", "Comparable approach leaves MarketingFull scoped independently", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Mean Repeat Gap Hours],
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 41.641037314025183
+    RETURN
+        ROW("Check", "Category leaves pooled repeat timing unchanged", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+    VAR Actual =
+        CALCULATE(
+            [Label Change Among Returners Rate],
+            TREATAS({"early_14_day"}, DimApproach14[Approach]),
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 0.923345200900966
+    RETURN
+        ROW("Check", "Category leaves diagnostic Returners unchanged", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+    VAR Actual =
+        CALCULATE(
+            [Label Change Among Nonreturners Rate],
+            TREATAS({"early_14_day"}, DimApproach14[Approach]),
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 0.097091400989333
+    RETURN
+        ROW("Check", "Category leaves diagnostic Nonreturners unchanged", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+    VAR Actual =
+        CALCULATE(
+            [Group Subsequent Activity Rate],
+            TREATAS({"early_14_day"}, DimApproach14[Approach]),
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 0.066290700148968
+    RETURN
+        ROW("Check", "Group Subsequent Activity inherits category, approach and cohort", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+    VAR Actual =
+        CALCULATE(
+            [Group Strictly Later Session Rate],
+            TREATAS({"early_14_day"}, DimApproach14[Approach]),
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 0.06591828048521
+    RETURN
+        ROW("Check", "Group Strictly Later Session inherits category, approach and cohort", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+    VAR Actual =
+        CALCULATE(
+            [Group Repeat Events Rate],
+            TREATAS({"early_14_day"}, DimApproach14[Approach]),
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 0.151673640167364
+    RETURN
+        ROW("Check", "Group Repeat Events inherits category, approach and cohort", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+    VAR Actual =
+        CALCULATE(
+            [Group Repeat Usable IDs Rate],
+            TREATAS({"early_14_day"}, DimApproach14[Approach]),
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 0.074267782426778
+    RETURN
+        ROW("Check", "Group Repeat Usable IDs inherits category, approach and cohort", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+    VAR Actual =
+        CALCULATE(
+            [Group Repeat Single Owner IDs Rate],
+            TREATAS({"early_14_day"}, DimApproach14[Approach]),
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"5B22706169725F6F62736572766564222C227265636F72646564222C22676F6F676C65222C227265636F72646564222C226F7267616E6963225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 0.073221757322176
+    RETURN
+        ROW("Check", "Group Repeat Single Owner IDs inherits category, approach and cohort", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+    VAR Actual =
+        CALCULATE(
+            [14d Purchase Events],
+            TREATAS({"original_full_period"}, DimApproach14[Approach]),
+            TREATAS({"2021-01"}, DimCohort[MonthKey])
+        )
+    VAR Expected = 3311
+    RETURN
+        ROW("Check", "Comparable slicers leave fixed quality counts independent", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected)
+)
+ORDER BY [Check]

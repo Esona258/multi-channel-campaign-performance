@@ -1,0 +1,175 @@
+Batch,Home table,Measure,Direct measure dependencies
+1,AcquisitionDaily,Daily Acquired IDs,
+1,AttributionConflictTotals,Original Attribution Conflicting IDs,
+1,AttributionDiagnostics,Label Change Among Nonreturners Count,
+1,AttributionDiagnostics,Label Change Among Nonreturners Denominator,
+1,AttributionDiagnostics,Label Change Among Returners Count,
+1,AttributionDiagnostics,Label Change Among Returners Denominator,
+1,Behaviour,First 24h Behaviour Participation Count,
+1,Behaviour,First 24h Behaviour Participation Denominator,
+1,Behaviour,First 24h Page View Eligible IDs,
+1,Behaviour,First 24h Page Views,
+1,Behaviour,Full 14d Behaviour Event Total,
+1,Behaviour,Full 14d Behaviour Participation Count,
+1,Behaviour,Full 14d Behaviour Participation Denominator,
+1,Behaviour,Full 14d Page View Eligible IDs,
+1,Behaviour,Full 14d Page Views,
+1,ComparableCoverage,Comparable Excluded IDs,
+1,ComparableCoverage,Comparable Follow-up Exclusions,
+1,ComparableCoverage,Comparable Included IDs,
+1,ComparableCoverage,Comparable Leading Buffer Exclusions,
+1,ComparableCoverage,Comparable Phase 1 IDs,
+1,ComparableCoverage,Executive Monthly 14d Acquired IDs,
+1,ComparableCoverage,Executive Monthly 14d Purchasers,
+1,ExportCoverage,Expected Export Dates,
+1,ExportCoverage,Missing Export Dates,
+1,ExportCoverage,Observed Export Dates,
+1,ExportValidation,Checked Export Rows,
+1,ExportValidation,Export Check Actual,
+1,ExportValidation,Export Check Expected,
+1,FirstTouchAnomalies,Chronology Exception IDs by Class,
+1,Funnel,Cart Without Later Checkout or Purchase Count,
+1,Funnel,Cart Without Later Checkout or Purchase Denominator,
+1,Funnel,Checkout Without Later Purchase Count,
+1,Funnel,Checkout Without Later Purchase Denominator,
+1,Funnel,Executive Strict Funnel Completion Count,
+1,Funnel,Executive Timed View Sessions,
+1,Funnel,Independent Sessions at Stage,
+1,Funnel,Purchase With Tie Possible Sequence Count,
+1,Funnel,Purchase With Tie Possible Sequence Denominator,
+1,Funnel,Purchase Without Strict Sequence Count,
+1,Funnel,Purchase Without Strict Sequence Denominator,
+1,Funnel,Strict Funnel Completion Count,
+1,Funnel,Strict Funnel Completion Denominator,
+1,Funnel,Strict Reach From Timed View Count,
+1,Funnel,Strict Reach From Timed View Denominator,
+1,Funnel,Strict Sessions Reaching Stage,
+1,Funnel,Strict Stage Progression Count,
+1,Funnel,Strict Stage Progression Denominator,
+1,Funnel,Timestamp Tie Diagnostic Sessions,
+1,ItemCoverage,Events Without Items Count,
+1,ItemCoverage,Events Without Items Denominator,
+1,ItemCoverage,Purchase Item Rows,
+1,ItemIdentifierEvidence,Eligible Purchase Item Rows for Name Match,
+1,ItemIdentifierEvidence,Item IDs by Format and Stage,
+1,ItemIdentifierEvidence,Raw Item IDs at View and Purchase,
+1,Marketing14,Acquired IDs 14d,
+1,Marketing14,Observed Purchasers 14d,
+1,Marketing14,Purchase Events 14d,
+1,Marketing14,Recorded Purchase Event USD 14d,
+1,MarketingFull,Acquired IDs Full Period,
+1,MarketingFull,Observed Purchasers Full Period,
+1,MarketingFull,Purchase Events Full Period,
+1,MarketingFull,Recorded Purchase Event USD Full Period,
+1,RepeatPurchasing,Approximate Median Repeat Gap Hours,
+1,RepeatPurchasing,Mean Repeat Gap Hours,
+1,RepeatPurchasing,Reliable Repeat Gap Coverage Count,
+1,RepeatPurchasing,Reliable Repeat Gap Coverage Denominator,
+1,RepeatPurchasing,Repeat Cohort Observed Purchasers,
+1,RepeatPurchasing,Repeat Cohort Purchase Events,
+1,RepeatPurchasing,Repeat Purchase Events Count,
+1,RepeatPurchasing,Repeat Purchase Events Denominator,
+1,RepeatPurchasing,Repeat Single Owner IDs Count,
+1,RepeatPurchasing,Repeat Single Owner IDs Denominator,
+1,RepeatPurchasing,Repeat Usable Transaction IDs Count,
+1,RepeatPurchasing,Repeat Usable Transaction IDs Denominator,
+1,RetentionByGroup,Group Repeat Events Count,
+1,RetentionByGroup,Group Repeat Events Denominator,
+1,RetentionByGroup,Group Repeat Single Owner IDs Count,
+1,RetentionByGroup,Group Repeat Single Owner IDs Denominator,
+1,RetentionByGroup,Group Repeat Usable IDs Count,
+1,RetentionByGroup,Group Repeat Usable IDs Denominator,
+1,RetentionByGroup,Group Strictly Later Session Count,
+1,RetentionByGroup,Group Strictly Later Session Denominator,
+1,RetentionByGroup,Group Subsequent Activity Count,
+1,RetentionByGroup,Group Subsequent Activity Denominator,
+1,RetentionByGroup,Small Acquisition Group Flag,
+1,RetentionByGroup,Small Purchaser Group Flag,
+1,ReturnActivity,Activity on Later UTC Date Count,
+1,ReturnActivity,Activity on Later UTC Date Denominator,
+1,ReturnActivity,Cumulative Return Count,
+1,ReturnActivity,Cumulative Return Denominator,
+1,ReturnActivity,Daily Activity Count,
+1,ReturnActivity,Daily Activity Denominator,
+1,ReturnActivity,Executive Subsequent Activity Count,
+1,ReturnActivity,Executive Subsequent Activity Denominator,
+1,ReturnActivity,First Return Timing Count,
+1,ReturnActivity,First Return Timing Denominator,
+1,ReturnActivity,Strictly Later Session Count,
+1,ReturnActivity,Strictly Later Session Denominator,
+1,ReturnActivity,Subsequent Activity Count,
+1,ReturnActivity,Subsequent Activity Denominator,
+1,SessionProfiling,Events Without Usable Session Pair,
+1,SessionProfiling,Observed Pseudonymous IDs,
+1,SessionProfiling,Observed Sessions,
+1,SessionProfiling,Session Start Events,
+1,Stage1Checks,Failed Stage 1 Checks,
+1,Stage1Checks,Passed Stage 1 Checks,
+1,TransactionQuality,14d Distinct Usable Transaction IDs,
+1,TransactionQuality,14d Events With Usable Transaction ID,
+1,TransactionQuality,14d Events With Usable USD,
+1,TransactionQuality,14d Purchase Events,
+1,TransactionQuality,14d Repeated Transaction IDs,
+1,TransactionQuality,14d Transaction IDs Shared Across Owners,
+1,TransactionQuality,14d Zero USD Events,
+1,TransactionQuality,Variable Follow-up Distinct Usable Transaction IDs,
+1,TransactionQuality,Variable Follow-up Events With Usable Transaction ID,
+1,TransactionQuality,Variable Follow-up Events With Usable USD,
+1,TransactionQuality,Variable Follow-up Purchase Events,
+1,TransactionQuality,Variable Follow-up Repeated Transaction IDs,
+1,TransactionQuality,Variable Follow-up Transaction IDs Shared Across Owners,
+1,TransactionQuality,Variable Follow-up Zero USD Events,
+1,VariableFollowUpTotals,Executive Acquired IDs,
+1,VariableFollowUpTotals,Executive Observed Purchasers,
+1,VariableFollowUpTotals,Executive Purchase Events,
+1,VariableFollowUpTotals,Executive Recorded Purchase Event USD,
+2,AcquisitionDaily,Daily Acquired IDs All Categories,Daily Acquired IDs
+2,AttributionConflictTotals,Original Attribution Conflict Share,Executive Acquired IDs | Original Attribution Conflicting IDs
+2,AttributionDiagnostics,Label Change Among Nonreturners Rate,Label Change Among Nonreturners Count | Label Change Among Nonreturners Denominator
+2,AttributionDiagnostics,Label Change Among Returners Rate,Label Change Among Returners Count | Label Change Among Returners Denominator
+2,Behaviour,First 24h Behaviour Participation Rate,First 24h Behaviour Participation Count | First 24h Behaviour Participation Denominator
+2,Behaviour,First 24h Mean Page Views per ID,First 24h Page View Eligible IDs | First 24h Page Views
+2,Behaviour,Full 14d Behaviour Mean per ID,Full 14d Behaviour Event Total | Full 14d Behaviour Participation Denominator
+2,Behaviour,Full 14d Behaviour Participation Rate,Full 14d Behaviour Participation Count | Full 14d Behaviour Participation Denominator
+2,Behaviour,Full 14d Mean Page Views per ID,Full 14d Page View Eligible IDs | Full 14d Page Views
+2,ComparableCoverage,Executive Monthly 14d Purchaser Rate,Executive Monthly 14d Acquired IDs | Executive Monthly 14d Purchasers
+2,ExportValidation,Failed Export Checks,Checked Export Rows
+2,ExportValidation,Passed Export Checks,Checked Export Rows
+2,Funnel,Cart Without Later Checkout or Purchase Rate,Cart Without Later Checkout or Purchase Count | Cart Without Later Checkout or Purchase Denominator
+2,Funnel,Checkout Without Later Purchase Rate,Checkout Without Later Purchase Count | Checkout Without Later Purchase Denominator
+2,Funnel,Executive Strict Funnel Completion Rate,Executive Strict Funnel Completion Count | Executive Timed View Sessions
+2,Funnel,Purchase With Tie Possible Sequence Rate,Purchase With Tie Possible Sequence Count | Purchase With Tie Possible Sequence Denominator
+2,Funnel,Purchase Without Strict Sequence Rate,Purchase Without Strict Sequence Count | Purchase Without Strict Sequence Denominator
+2,Funnel,Strict Funnel Completion Rate,Strict Funnel Completion Count | Strict Funnel Completion Denominator
+2,Funnel,Strict Reach From Timed View Rate,Strict Reach From Timed View Count | Strict Reach From Timed View Denominator
+2,Funnel,Strict Stage Progression Rate,Strict Stage Progression Count | Strict Stage Progression Denominator
+2,ItemCoverage,Empty Item Array Share,Events Without Items Count | Events Without Items Denominator
+2,ItemIdentifierEvidence,Restricted Purchase Item Name Match Coverage,Eligible Purchase Item Rows for Name Match | Purchase Item Rows
+2,Marketing14,Observed Purchaser Rate 14d,Acquired IDs 14d | Observed Purchasers 14d
+2,Marketing14,Recorded USD per Acquired ID 14d,Acquired IDs 14d | Recorded Purchase Event USD 14d
+2,MarketingFull,Observed Purchaser Rate Full Period,Acquired IDs Full Period | Observed Purchasers Full Period
+2,MarketingFull,Recorded USD per Acquired ID Full Period,Acquired IDs Full Period | Recorded Purchase Event USD Full Period
+2,RepeatPurchasing,Reliable Repeat Gap Coverage Rate,Reliable Repeat Gap Coverage Count | Reliable Repeat Gap Coverage Denominator
+2,RepeatPurchasing,Reliable Repeat Gap Share of Purchasers,Reliable Repeat Gap Coverage Count | Repeat Cohort Observed Purchasers
+2,RepeatPurchasing,Repeat Purchase Events Rate,Repeat Purchase Events Count | Repeat Purchase Events Denominator
+2,RepeatPurchasing,Repeat Single Owner IDs Rate,Repeat Single Owner IDs Count | Repeat Single Owner IDs Denominator
+2,RepeatPurchasing,Repeat Usable Transaction IDs Rate,Repeat Usable Transaction IDs Count | Repeat Usable Transaction IDs Denominator
+2,RetentionByGroup,Group Repeat Events Rate,Group Repeat Events Count | Group Repeat Events Denominator
+2,RetentionByGroup,Group Repeat Single Owner IDs Rate,Group Repeat Single Owner IDs Count | Group Repeat Single Owner IDs Denominator
+2,RetentionByGroup,Group Repeat Usable IDs Rate,Group Repeat Usable IDs Count | Group Repeat Usable IDs Denominator
+2,RetentionByGroup,Group Strictly Later Session Rate,Group Strictly Later Session Count | Group Strictly Later Session Denominator
+2,RetentionByGroup,Group Subsequent Activity Rate,Group Subsequent Activity Count | Group Subsequent Activity Denominator
+2,ReturnActivity,Activity on Later UTC Date Rate,Activity on Later UTC Date Count | Activity on Later UTC Date Denominator
+2,ReturnActivity,Cumulative Return Rate,Cumulative Return Count | Cumulative Return Denominator
+2,ReturnActivity,Daily Activity Rate,Daily Activity Count | Daily Activity Denominator
+2,ReturnActivity,Executive Subsequent Activity Rate,Executive Subsequent Activity Count | Executive Subsequent Activity Denominator
+2,ReturnActivity,First Return Timing Rate,First Return Timing Count | First Return Timing Denominator
+2,ReturnActivity,Strictly Later Session Rate,Strictly Later Session Count | Strictly Later Session Denominator
+2,ReturnActivity,Subsequent Activity Rate,Subsequent Activity Count | Subsequent Activity Denominator
+2,TransactionQuality,14d Structured USD Coverage,14d Events With Usable USD | 14d Purchase Events
+2,TransactionQuality,14d Transaction ID Coverage,14d Events With Usable Transaction ID | 14d Purchase Events
+2,TransactionQuality,Variable Follow-up Structured USD Coverage,Variable Follow-up Events With Usable USD | Variable Follow-up Purchase Events
+2,TransactionQuality,Variable Follow-up Transaction ID Coverage,Variable Follow-up Events With Usable Transaction ID | Variable Follow-up Purchase Events
+2,VariableFollowUpTotals,Executive Observed Purchaser Rate,Executive Acquired IDs | Executive Observed Purchasers
+2,VariableFollowUpTotals,Executive Recorded USD per Acquired ID,Executive Acquired IDs | Executive Recorded Purchase Event USD
+3,AcquisitionDaily,Acquisition Share,Daily Acquired IDs | Daily Acquired IDs All Categories

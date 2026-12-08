@@ -1,0 +1,308 @@
+table ReturnActivity
+	lineageTag: 7ca04e78-51e3-4585-ae21-949edcf3117a
+
+	/// Pooled comparable IDs active at least once on elapsed days 1 through 13.
+	measure 'Executive Subsequent Activity Count' =
+			CALCULATE(
+			    IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[metric_count])),
+			    REMOVEFILTERS(DimCohort),
+			    FILTER(ALL(ReturnActivity), ReturnActivity[MonthKey] = "all_months" && ReturnActivity[section] = "summary" && ReturnActivity[metric] = "any_activity_after_24h")
+			)
+		formatString: #,0
+		displayFolder: 01 Executive Overview
+		lineageTag: 716eeee9-f3ef-4a7b-8fef-9728c9c26135
+
+	/// Eligible denominator for pooled comparable IDs active at least once on elapsed days 1 through 13.
+	measure 'Executive Subsequent Activity Denominator' =
+			CALCULATE(
+			    IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[denominator])),
+			    REMOVEFILTERS(DimCohort),
+			    FILTER(ALL(ReturnActivity), ReturnActivity[MonthKey] = "all_months" && ReturnActivity[section] = "summary" && ReturnActivity[metric] = "any_activity_after_24h")
+			)
+		formatString: #,0
+		displayFolder: 01 Executive Overview
+		lineageTag: 93189277-5122-47b9-abde-512cccfe5663
+
+	/// Distinct eligible IDs active on one elapsed day. Day zero is the first 24 hours.
+	measure 'Daily Activity Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(ReturnActivity[elapsed_day]),
+			    CALCULATE(
+			        IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[metric_count])),
+			        KEEPFILTERS(ReturnActivity[section] = "daily_activity")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: 91d054c4-88db-42d9-a2c3-c3ba71d4a978
+
+	/// Eligible denominator for distinct eligible IDs active on one elapsed day. Day zero is the first 24 hours.
+	measure 'Daily Activity Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(ReturnActivity[elapsed_day]),
+			    CALCULATE(
+			        IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[denominator])),
+			        KEEPFILTERS(ReturnActivity[section] = "daily_activity")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: 8ef8e534-96e8-4e28-831c-089e5121cfce
+
+	/// Eligible IDs whose first subsequent activity occurred by one elapsed day.
+	measure 'Cumulative Return Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(ReturnActivity[elapsed_day]),
+			    CALCULATE(
+			        IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[metric_count])),
+			        KEEPFILTERS(ReturnActivity[section] = "cumulative_return")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: ab463197-45a3-4ec9-b58e-6bb20dd31bca
+
+	/// Eligible denominator for eligible IDs whose first subsequent activity occurred by one elapsed day.
+	measure 'Cumulative Return Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(ReturnActivity[elapsed_day]),
+			    CALCULATE(
+			        IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[denominator])),
+			        KEEPFILTERS(ReturnActivity[section] = "cumulative_return")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: 8bb4fcab-0bb1-4fd2-aa32-00e547dc2678
+
+	/// Returning IDs whose first subsequent activity occurred on one elapsed day.
+	measure 'First Return Timing Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(ReturnActivity[elapsed_day]),
+			    CALCULATE(
+			        IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[metric_count])),
+			        KEEPFILTERS(ReturnActivity[section] = "first_return_distribution")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: 39d00bd0-672d-433e-89fe-988322b43269
+
+	/// Eligible denominator for returning IDs whose first subsequent activity occurred on one elapsed day.
+	measure 'First Return Timing Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(ReturnActivity[elapsed_day]),
+			    CALCULATE(
+			        IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[denominator])),
+			        KEEPFILTERS(ReturnActivity[section] = "first_return_distribution")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: d4ecb916-1492-404a-bea4-538d88fdd6ec
+
+	/// Eligible IDs with any observed activity on elapsed days 1 through 13.
+	measure 'Subsequent Activity Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[metric_count])),
+			        KEEPFILTERS(ReturnActivity[section] = "summary"),
+			        KEEPFILTERS(ReturnActivity[metric] = "any_activity_after_24h")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: dcfe057c-7a2a-4075-b3f4-0cae5ea87bac
+
+	/// Eligible denominator for eligible IDs with any observed activity on elapsed days 1 through 13.
+	measure 'Subsequent Activity Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[denominator])),
+			        KEEPFILTERS(ReturnActivity[section] = "summary"),
+			        KEEPFILTERS(ReturnActivity[metric] = "any_activity_after_24h")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: c4ce0d83-9ecc-4917-9cd5-ea90e020e385
+
+	/// Eligible IDs with a distinct strictly later observed session beginning at least 24 hours after acquisition.
+	measure 'Strictly Later Session Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[metric_count])),
+			        KEEPFILTERS(ReturnActivity[section] = "summary"),
+			        KEEPFILTERS(ReturnActivity[metric] = "strictly_later_session_starting_on_days_1_to_13")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: 023b82ff-de51-479e-b75f-37dfdfbc2903
+
+	/// Eligible denominator for eligible IDs with a distinct strictly later observed session beginning at least 24 hours after acquisition.
+	measure 'Strictly Later Session Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[denominator])),
+			        KEEPFILTERS(ReturnActivity[section] = "summary"),
+			        KEEPFILTERS(ReturnActivity[metric] = "strictly_later_session_starting_on_days_1_to_13")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: ec01d86f-0bc1-4182-a6e5-db97523637a0
+
+	/// Eligible IDs with observed activity on a later UTC calendar date.
+	measure 'Activity on Later UTC Date Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[metric_count])),
+			        KEEPFILTERS(ReturnActivity[section] = "summary"),
+			        KEEPFILTERS(ReturnActivity[metric] = "activity_on_later_utc_date")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: c32ebee6-32ea-470e-bce2-408cd3fb07c1
+
+	/// Eligible denominator for eligible IDs with observed activity on a later UTC calendar date.
+	measure 'Activity on Later UTC Date Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(ReturnActivity) = 1, SELECTEDVALUE(ReturnActivity[denominator])),
+			        KEEPFILTERS(ReturnActivity[section] = "summary"),
+			        KEEPFILTERS(ReturnActivity[metric] = "activity_on_later_utc_date")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: 53999008-f7f6-41f3-bd20-37b7e3907146
+
+	/// Pooled comparable IDs active at least once on elapsed days 1 through 13. Divided by the eligible denominator.
+	measure 'Executive Subsequent Activity Rate' = DIVIDE([Executive Subsequent Activity Count], [Executive Subsequent Activity Denominator])
+		formatString: 0.00%
+		displayFolder: 01 Executive Overview
+		lineageTag: 793fe8a0-905e-4102-ab75-8c1ef79e6ed0
+
+	/// Distinct eligible IDs active on one elapsed day. Day zero is the first 24 hours. Divided by the eligible denominator.
+	measure 'Daily Activity Rate' = DIVIDE([Daily Activity Count], [Daily Activity Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: 98d29970-d67e-4100-89c3-17f39fbcefc8
+
+	/// Eligible IDs whose first subsequent activity occurred by one elapsed day. Divided by the eligible denominator.
+	measure 'Cumulative Return Rate' = DIVIDE([Cumulative Return Count], [Cumulative Return Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: 56ac7b52-4b70-4616-b716-e30c5237b5cf
+
+	/// Returning IDs whose first subsequent activity occurred on one elapsed day. Divided by the eligible denominator.
+	measure 'First Return Timing Rate' = DIVIDE([First Return Timing Count], [First Return Timing Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: a46cdc3d-53f6-4348-918d-5451824ec5d5
+
+	/// Eligible IDs with any observed activity on elapsed days 1 through 13. Divided by the eligible denominator.
+	measure 'Subsequent Activity Rate' = DIVIDE([Subsequent Activity Count], [Subsequent Activity Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: 21ad4f12-8d50-451f-b149-f07fdd5b4ec9
+
+	/// Eligible IDs with a distinct strictly later observed session beginning at least 24 hours after acquisition. Divided by the eligible denominator.
+	measure 'Strictly Later Session Rate' = DIVIDE([Strictly Later Session Count], [Strictly Later Session Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: 77a2d9af-552f-467b-896b-bcfc578a11b1
+
+	/// Eligible IDs with observed activity on a later UTC calendar date. Divided by the eligible denominator.
+	measure 'Activity on Later UTC Date Rate' = DIVIDE([Activity on Later UTC Date Count], [Activity on Later UTC Date Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Activity
+		lineageTag: 5c573e5e-9f09-4854-86e5-da2818543d17
+
+	column section
+		dataType: string
+		lineageTag: bc3cac29-40ce-4ee8-bf34-4f59cc5e9547
+		summarizeBy: none
+		sourceColumn: section
+
+	column acquisition_month
+		dataType: string
+		lineageTag: abde2593-fb08-4952-8db2-5f29b4fad5e8
+		summarizeBy: none
+		sourceColumn: acquisition_month
+
+	column metric
+		dataType: string
+		lineageTag: 07982dad-07bf-4147-9c1d-703c51576ddc
+		summarizeBy: none
+		sourceColumn: metric
+
+	column elapsed_day
+		dataType: int64
+		isHidden
+		lineageTag: cd67b191-e90c-4b4a-99ec-199c0cf10d0b
+		summarizeBy: none
+		sourceColumn: elapsed_day
+
+	column metric_count
+		dataType: int64
+		isHidden
+		lineageTag: 94573e90-40bc-4433-a62a-7a16b08505e1
+		summarizeBy: none
+		sourceColumn: metric_count
+
+	column denominator
+		dataType: int64
+		isHidden
+		lineageTag: dbc263dd-410f-4134-8357-0076a01fd3a3
+		summarizeBy: none
+		sourceColumn: denominator
+
+	column value
+		dataType: double
+		isHidden
+		lineageTag: a5dee0bb-bf37-4253-9029-8e92ef47e6f9
+		summarizeBy: none
+		sourceColumn: value
+
+	column MonthKey
+		dataType: string
+		lineageTag: a190c2ee-d8e3-4522-be37-1df0c51a5449
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	column CohortScope
+		dataType: string
+		isHidden
+		lineageTag: dffe7ebc-1d65-4185-9617-7d388d95793b
+		summarizeBy: none
+		sourceColumn: CohortScope
+
+	column MetricLabel
+		dataType: string
+		lineageTag: f04c1526-2b7a-48de-9166-76ae3f7b5faf
+		summarizeBy: none
+		sourceColumn: MetricLabel
+
+	partition ReturnActivity = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage05a, each List.Contains({"daily_activity", "cumulative_return", "first_return_distribution", "summary"}, [section])),
+				    Projected = Table.SelectColumns(Rows, {"section", "acquisition_month", "metric", "elapsed_day", "metric_count", "denominator", "value"}),
+				    Cohorts = PQCohort(Projected, "acquisition_month"),
+				    Enriched = if Table.IsEmpty(Table.SelectRows(Cohorts, each if [section] = "summary" then [elapsed_day] <> null else [elapsed_day] = null or [elapsed_day] < (if [section] = "daily_activity" then 0 else 1) or [elapsed_day] > 13)) then Cohorts else error "Invalid elapsed day for return section.",
+				    ReadableMetrics = Table.AddColumn(Enriched, "MetricLabel", each if [metric] = null then null else Text.Proper(Text.Replace([metric], "_", " "), "en-US"), type text)
+				in
+				    PQGrain(ReadableMetrics, {"MonthKey", "section", "metric", "elapsed_day"}, {"MonthKey", "section", "metric"}, "ReturnActivity")
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,65 @@
+table FirstTouchAnomalies
+	lineageTag: 7534f57b-67f2-4874-8846-e6d695891ff2
+
+	/// IDs with chronology exceptions in one classified first-touch category.
+	measure 'Chronology Exception IDs by Class' =
+			IF(
+			    HASONEVALUE(FirstTouchAnomalies[first_touch_class]),
+			    IF(COUNTROWS(FirstTouchAnomalies) = 1, SELECTEDVALUE(FirstTouchAnomalies[chronology_exception_ids]))
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Export Coverage
+		lineageTag: 5dd66f3c-6017-41af-9077-d07bb07eba23
+
+	column first_touch_class
+		dataType: string
+		lineageTag: bb5ebf25-d998-493c-9ff4-58ddf7871eeb
+		summarizeBy: none
+		sourceColumn: first_touch_class
+
+	column classified_ids
+		dataType: int64
+		isHidden
+		lineageTag: 80c095af-ad09-4ab8-9b2f-1b3315ab9815
+		summarizeBy: none
+		sourceColumn: classified_ids
+
+	column chronology_exception_ids
+		dataType: int64
+		isHidden
+		lineageTag: 1f33a1e8-5d70-40a4-aa5a-f13a1037d7ed
+		summarizeBy: none
+		sourceColumn: chronology_exception_ids
+
+	column min_gap_micros
+		dataType: int64
+		isHidden
+		lineageTag: 1e093754-7c57-45cd-a167-38b334867de1
+		summarizeBy: none
+		sourceColumn: min_gap_micros
+
+	column max_gap_micros
+		dataType: int64
+		isHidden
+		lineageTag: bf905c6a-3f28-4d68-a153-30cbf7d6fc5e
+		summarizeBy: none
+		sourceColumn: max_gap_micros
+
+	column avg_gap_micros
+		dataType: double
+		isHidden
+		lineageTag: 12abf4c1-4f76-41f0-af7b-c54c3235f903
+		summarizeBy: none
+		sourceColumn: avg_gap_micros
+
+	partition FirstTouchAnomalies = m
+		mode: import
+		source =
+				let
+				    Rows = Stage01b,
+				    Projected = Table.SelectColumns(Rows, {"first_touch_class", "classified_ids", "chronology_exception_ids", "min_gap_micros", "max_gap_micros", "avg_gap_micros"})
+				in
+				    PQGrain(Projected, {"first_touch_class"}, {"first_touch_class"}, "FirstTouchAnomalies")
+
+	annotation PBI_ResultType = Table
+

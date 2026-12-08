@@ -1,0 +1,93 @@
+table AcquisitionDaily
+	lineageTag: d708a617-bb2d-400f-b4c5-b3ae4409bfd6
+
+	/// Eligible IDs on the selected UTC first-touch dates under original labels.
+	measure 'Daily Acquired IDs' = SUM(AcquisitionDaily[newly_acquired_users])
+		formatString: #,0
+		displayFolder: 02 Marketing Performance
+		lineageTag: 7506dbe3-305f-45af-bbbf-48456cb82259
+
+	/// Eligible IDs on the same dates across all original-label categories, including unresolved categories.
+	measure 'Daily Acquired IDs All Categories' = CALCULATE([Daily Acquired IDs], REMOVEFILTERS(DimAcquisitionCategory))
+		formatString: #,0
+		displayFolder: 02 Marketing Performance
+		lineageTag: 4dd6c8dd-2aa6-48a9-b6a5-3694afd4e15e
+
+	/// Selected acquisition category IDs divided by all eligible IDs on the same dates.
+	measure 'Acquisition Share' = DIVIDE([Daily Acquired IDs], [Daily Acquired IDs All Categories])
+		formatString: 0.00%
+		displayFolder: 02 Marketing Performance
+		lineageTag: b4424060-bc83-4f87-b23f-5edbfbe4ce94
+
+	column acquisition_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: e9e4b132-23a9-4390-8640-b5b65aa8013b
+		summarizeBy: none
+		sourceColumn: acquisition_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column export_coverage_status
+		dataType: string
+		lineageTag: 7c85ab51-5d53-49d7-8dc8-e540922aed09
+		summarizeBy: none
+		sourceColumn: export_coverage_status
+
+	column pair_status
+		dataType: string
+		lineageTag: 02d9f2f4-d51c-4057-81cd-a07c70000c2b
+		summarizeBy: none
+		sourceColumn: pair_status
+
+	column source_status
+		dataType: string
+		lineageTag: 7d841b86-1b1a-425d-8a76-04a27fa8b87b
+		summarizeBy: none
+		sourceColumn: source_status
+
+	column first_user_source
+		dataType: string
+		lineageTag: b19b64bf-3ffc-4da7-a282-408570d32386
+		summarizeBy: none
+		sourceColumn: first_user_source
+
+	column medium_status
+		dataType: string
+		lineageTag: 625c8808-aa03-4ae0-97d3-654a79e7ec04
+		summarizeBy: none
+		sourceColumn: medium_status
+
+	column first_user_medium
+		dataType: string
+		lineageTag: 81a96a55-4200-43ef-be46-808a0b582292
+		summarizeBy: none
+		sourceColumn: first_user_medium
+
+	column newly_acquired_users
+		dataType: int64
+		isHidden
+		lineageTag: 1e8a67c0-a0a0-4de3-a891-ded22637f9ff
+		summarizeBy: none
+		sourceColumn: newly_acquired_users
+
+	column CategoryKey
+		dataType: string
+		isHidden
+		lineageTag: 31759147-6a2b-4379-97e5-efcae0e20bc5
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+	partition AcquisitionDaily = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage02b, each List.Contains({"category"}, [row_type])),
+				    Projected = Table.SelectColumns(Rows, {"acquisition_date", "export_coverage_status", "pair_status", "source_status", "first_user_source", "medium_status", "first_user_medium", "newly_acquired_users"}),
+				    Categories = PQMatch(PQCategoryKey(Projected), "CategoryKey", DimAcquisitionCategory, "CategoryKey", "AcquisitionDaily"),
+				    Enriched = PQMatch(Categories, "acquisition_date", DimAcquisitionDate, "Date", "AcquisitionDaily")
+				in
+				    PQGrain(Enriched, {"acquisition_date", "CategoryKey"}, {"acquisition_date", "CategoryKey"}, "AcquisitionDaily")
+
+	annotation PBI_ResultType = Table
+

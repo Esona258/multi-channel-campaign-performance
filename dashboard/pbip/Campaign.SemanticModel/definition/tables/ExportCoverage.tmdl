@@ -1,0 +1,77 @@
+table ExportCoverage
+	lineageTag: 51653ea6-fe43-40de-abfc-d2b1889108d7
+
+	/// Observed dated export tables.
+	measure 'Observed Export Dates' = IF(COUNTROWS(ExportCoverage) = 1, SELECTEDVALUE(ExportCoverage[daily_table_count]))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Export Coverage
+		lineageTag: d767db2b-1301-4166-999e-8feddb2e89fe
+
+	/// Calendar days in the export date range.
+	measure 'Expected Export Dates' = IF(COUNTROWS(ExportCoverage) = 1, SELECTEDVALUE(ExportCoverage[calendar_day_count]))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Export Coverage
+		lineageTag: dca9e227-0f5a-4599-af0b-abd54770845c
+
+	/// Calendar dates without an observed daily export table.
+	measure 'Missing Export Dates' = IF(COUNTROWS(ExportCoverage) = 1, SELECTEDVALUE(ExportCoverage[missing_day_count]))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Export Coverage
+		lineageTag: ad493384-bbea-4775-9b2a-577bba2e7b9a
+
+	column first_table_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: eab7db99-8b6e-4f18-9b13-6983e45b925f
+		summarizeBy: none
+		sourceColumn: first_table_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column last_table_date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: ace1db2b-788b-43f8-bcab-fb81027454a9
+		summarizeBy: none
+		sourceColumn: last_table_date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column daily_table_count
+		dataType: int64
+		isHidden
+		lineageTag: 38d5cfaf-b9a4-4211-a4c5-727793755dc6
+		summarizeBy: none
+		sourceColumn: daily_table_count
+
+	column calendar_day_count
+		dataType: int64
+		isHidden
+		lineageTag: b7ebca08-890b-44f4-b4b1-ae603679fbb5
+		summarizeBy: none
+		sourceColumn: calendar_day_count
+
+	column missing_day_count
+		dataType: int64
+		isHidden
+		lineageTag: 7df0b1e7-e2d1-4673-ad6f-7f7e5ca617cd
+		summarizeBy: none
+		sourceColumn: missing_day_count
+
+	column missing_dates
+		dataType: string
+		lineageTag: 66cbde2d-0cdb-463b-8d4d-ee42493caa4c
+		summarizeBy: none
+		sourceColumn: missing_dates
+
+	partition ExportCoverage = m
+		mode: import
+		source =
+				let
+				    Rows = Stage01_date,
+				    Projected = Table.SelectColumns(Rows, {"first_table_date", "last_table_date", "daily_table_count", "calendar_day_count", "missing_day_count", "missing_dates"})
+				in
+				    PQGrain(Projected, {"first_table_date", "last_table_date"}, {"first_table_date", "last_table_date"}, "ExportCoverage")
+
+	annotation PBI_ResultType = Table
+

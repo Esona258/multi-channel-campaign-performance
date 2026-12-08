@@ -1,0 +1,25 @@
+table DimAcquisitionDate
+	lineageTag: 3f221c4d-7a47-4572-9559-324d1c36bf6e
+
+	column Date
+		dataType: dateTime
+		formatString: yyyy-MM-dd
+		lineageTag: 5a5c51d1-767f-41cc-8d48-d2fd1683c2a1
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition DimAcquisitionDate = m
+		mode: import
+		source =
+				let
+				    Dates = List.Sort(List.Distinct(PQGrain(Table.SelectRows(Stage02b, each [row_type] = "daily_total"),
+				        {"acquisition_date"}, {"acquisition_date"}, "02b daily controls")[acquisition_date])),
+				    Calendar = List.Dates(List.Min(Dates), Duration.Days(List.Max(Dates) - List.Min(Dates)) + 1, #duration(1, 0, 0, 0))
+				in
+				    if Dates = Calendar then #table(type table [Date=date], List.Transform(Dates, each {_}))
+				    else error "02b daily control coverage is not contiguous."
+
+	annotation PBI_ResultType = Table
+

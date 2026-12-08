@@ -1,0 +1,159 @@
+table Marketing14
+	lineageTag: dc5f70fc-2701-4b07-8d32-46fd2fac2119
+
+	/// Eligible IDs. Requires one attribution approach and one cohort.
+	measure 'Acquired IDs 14d' =
+			IF(
+			    HASONEVALUE(DimApproach14[Approach]) && HASONEVALUE(DimCohort[MonthKey]),
+			    SUM(Marketing14[acquired_ids])
+			)
+		formatString: #,0
+		displayFolder: 02 Marketing Performance\14d
+		lineageTag: 73fafd26-c9a8-4c9b-ae6b-401b4cb1e667
+
+	/// Eligible IDs with an observed qualifying purchase. Requires one attribution approach and one cohort.
+	measure 'Observed Purchasers 14d' =
+			IF(
+			    HASONEVALUE(DimApproach14[Approach]) && HASONEVALUE(DimCohort[MonthKey]),
+			    SUM(Marketing14[observed_purchasers])
+			)
+		formatString: #,0
+		displayFolder: 02 Marketing Performance\14d
+		lineageTag: b3488338-7c5b-4e9d-8ce3-4a7950a8a8d8
+
+	/// Qualifying recorded purchase events. Requires one attribution approach and one cohort.
+	measure 'Purchase Events 14d' =
+			IF(
+			    HASONEVALUE(DimApproach14[Approach]) && HASONEVALUE(DimCohort[MonthKey]),
+			    SUM(Marketing14[purchase_events])
+			)
+		formatString: #,0
+		displayFolder: 02 Marketing Performance\14d
+		lineageTag: d1010d1d-6863-4844-9156-e47ba6a02a38
+
+	/// Usable structured purchase-event USD. Requires one attribution approach and one cohort.
+	measure 'Recorded Purchase Event USD 14d' =
+			IF(
+			    HASONEVALUE(DimApproach14[Approach]) && HASONEVALUE(DimCohort[MonthKey]),
+			    SUM(Marketing14[recorded_purchase_event_revenue_usd])
+			)
+		formatString: $#,0.00
+		displayFolder: 02 Marketing Performance\14d
+		lineageTag: ca854a97-1e61-40d4-a426-175b396b8546
+
+	/// Observed purchasers divided by eligible IDs within the selected scope.
+	measure 'Observed Purchaser Rate 14d' = DIVIDE([Observed Purchasers 14d], [Acquired IDs 14d])
+		formatString: 0.00%
+		displayFolder: 02 Marketing Performance\14d
+		lineageTag: 5a2b68ef-c243-424e-944d-0b2323164de2
+
+	/// Recorded purchase-event USD divided by eligible acquired IDs within the selected scope.
+	measure 'Recorded USD per Acquired ID 14d' = DIVIDE([Recorded Purchase Event USD 14d], [Acquired IDs 14d])
+		formatString: $#,0.00
+		displayFolder: 02 Marketing Performance\14d
+		lineageTag: de487ad5-4ccd-456e-9dd8-629887b955d1
+
+	column cohort_month
+		dataType: string
+		lineageTag: 99fc507f-12ae-4e7f-9821-172faa260d79
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+	column approach
+		dataType: string
+		lineageTag: b853c10b-0d08-40a2-af86-684f098324e2
+		summarizeBy: none
+		sourceColumn: approach
+
+	column pair_status
+		dataType: string
+		lineageTag: d7451dad-9717-46d5-8fab-3a332fb0001f
+		summarizeBy: none
+		sourceColumn: pair_status
+
+	column source_status
+		dataType: string
+		lineageTag: 7e5380cd-6289-42c6-ab9d-f152e963f37b
+		summarizeBy: none
+		sourceColumn: source_status
+
+	column first_user_source
+		dataType: string
+		lineageTag: ed9eac03-643b-4703-9059-25bc844c13e7
+		summarizeBy: none
+		sourceColumn: first_user_source
+
+	column medium_status
+		dataType: string
+		lineageTag: 7c770a29-746f-4aca-bc8a-e335748d8106
+		summarizeBy: none
+		sourceColumn: medium_status
+
+	column first_user_medium
+		dataType: string
+		lineageTag: e49005f1-afb7-49da-b796-4885c526b9e1
+		summarizeBy: none
+		sourceColumn: first_user_medium
+
+	column acquired_ids
+		dataType: int64
+		isHidden
+		lineageTag: 4db2e4f0-d036-4c84-a098-8fc24694cc56
+		summarizeBy: none
+		sourceColumn: acquired_ids
+
+	column observed_purchasers
+		dataType: int64
+		isHidden
+		lineageTag: cfbd5b61-58e0-47b3-b926-98b11a21f146
+		summarizeBy: none
+		sourceColumn: observed_purchasers
+
+	column purchase_events
+		dataType: int64
+		isHidden
+		lineageTag: 1f4c535a-1043-4eb2-82d3-6063ae074c8d
+		summarizeBy: none
+		sourceColumn: purchase_events
+
+	column recorded_purchase_event_revenue_usd
+		dataType: double
+		isHidden
+		lineageTag: 9e7d8cfb-35a9-4a3c-9043-5e1217cc7e31
+		summarizeBy: none
+		sourceColumn: recorded_purchase_event_revenue_usd
+
+	column CategoryKey
+		dataType: string
+		isHidden
+		lineageTag: 5ff020d6-3133-457c-a741-92877f691aeb
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+	column MonthKey
+		dataType: string
+		lineageTag: 31a52438-903c-483b-b85e-e6b11da0bd76
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	column CohortScope
+		dataType: string
+		isHidden
+		lineageTag: 45a3a5db-4e6e-49ff-bc1d-9c99422318f5
+		summarizeBy: none
+		sourceColumn: CohortScope
+
+	partition Marketing14 = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage03e, each List.Contains({"category"}, [row_type])),
+				    Projected = Table.SelectColumns(Rows, {"cohort_month", "approach", "pair_status", "source_status", "first_user_source", "medium_status", "first_user_medium", "acquired_ids", "observed_purchasers", "purchase_events", "recorded_purchase_event_revenue_usd"}),
+				    Categories = PQMatch(PQCategoryKey(Projected), "CategoryKey", DimAcquisitionCategory, "CategoryKey", "Marketing14"),
+				    Cohorts = PQCohort(Categories, "cohort_month"),
+				    Approaches = PQMatch(Cohorts, "approach", DimApproach14, "Approach", "Marketing14")
+				in
+				    PQGrain(Approaches, {"approach", "MonthKey", "CategoryKey"}, {"approach", "MonthKey", "CategoryKey"}, "Marketing14")
+
+	annotation PBI_ResultType = Table
+

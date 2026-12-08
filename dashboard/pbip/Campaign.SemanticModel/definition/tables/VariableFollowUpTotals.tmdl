@@ -1,0 +1,298 @@
+table VariableFollowUpTotals
+	lineageTag: ae1c4132-d250-430f-9269-1cc995e550b6
+
+	/// Eligible first-touch IDs with variable observed follow-up.
+	measure 'Executive Acquired IDs' =
+			CALCULATE(
+			    IF(COUNTROWS(VariableFollowUpTotals) = 1, SELECTEDVALUE(VariableFollowUpTotals[newly_acquired_ids])),
+			    REMOVEFILTERS(VariableFollowUpTotals)
+			)
+		formatString: #,0
+		displayFolder: 01 Executive Overview
+		lineageTag: 9dffde24-590c-4de5-bf90-6d7893a70972
+
+	/// Eligible IDs with a qualifying observed purchase event.
+	measure 'Executive Observed Purchasers' =
+			CALCULATE(
+			    IF(COUNTROWS(VariableFollowUpTotals) = 1, SELECTEDVALUE(VariableFollowUpTotals[ids_with_purchase_event])),
+			    REMOVEFILTERS(VariableFollowUpTotals)
+			)
+		formatString: #,0
+		displayFolder: 01 Executive Overview
+		lineageTag: 3d2d0de5-20ea-4487-afd3-d1df8ecd2b67
+
+	/// Recorded qualifying purchase events in the variable-follow-up population.
+	measure 'Executive Purchase Events' =
+			CALCULATE(
+			    IF(COUNTROWS(VariableFollowUpTotals) = 1, SELECTEDVALUE(VariableFollowUpTotals[purchase_event_count])),
+			    REMOVEFILTERS(VariableFollowUpTotals)
+			)
+		formatString: #,0
+		displayFolder: 01 Executive Overview
+		lineageTag: ff3735cf-f5d8-430a-89e6-ab73d0527f81
+
+	/// Usable structured purchase-event USD in the variable-follow-up population.
+	measure 'Executive Recorded Purchase Event USD' =
+			CALCULATE(
+			    IF(COUNTROWS(VariableFollowUpTotals) = 1, SELECTEDVALUE(VariableFollowUpTotals[recorded_purchase_event_revenue_usd])),
+			    REMOVEFILTERS(VariableFollowUpTotals)
+			)
+		formatString: $#,0.00
+		displayFolder: 01 Executive Overview
+		lineageTag: e84960aa-7a4a-4760-88a1-ac799cdd1d28
+
+	/// Observed purchasers divided by eligible acquired IDs with variable follow-up.
+	measure 'Executive Observed Purchaser Rate' = DIVIDE([Executive Observed Purchasers], [Executive Acquired IDs])
+		formatString: 0.00%
+		displayFolder: 01 Executive Overview
+		lineageTag: 3d2f46cc-384a-4c74-9e9b-974ee1ad5a59
+
+	/// Usable structured purchase-event USD per eligible acquired ID.
+	measure 'Executive Recorded USD per Acquired ID' = DIVIDE([Executive Recorded Purchase Event USD], [Executive Acquired IDs])
+		formatString: $#,0.00
+		displayFolder: 01 Executive Overview
+		lineageTag: a826881c-ca9b-4c9d-9b87-d52b5faadc8c
+
+	column row_type
+		dataType: string
+		isHidden
+		lineageTag: 18800952-3c48-4084-8fcb-d5e010eef912
+		summarizeBy: none
+		sourceColumn: row_type
+
+	column pair_status
+		dataType: string
+		lineageTag: c3dd9597-82fa-4d53-90c5-467fe7fe96e5
+		summarizeBy: none
+		sourceColumn: pair_status
+
+	column source_status
+		dataType: string
+		lineageTag: cba3cf48-4be0-457d-a8ac-b36823508afb
+		summarizeBy: none
+		sourceColumn: source_status
+
+	column first_user_source
+		dataType: string
+		lineageTag: 95cc7e7b-ea30-45a9-a355-7fda61303373
+		summarizeBy: none
+		sourceColumn: first_user_source
+
+	column medium_status
+		dataType: string
+		lineageTag: 298d56e8-0e1e-4bff-b4ae-54e15a8bc6da
+		summarizeBy: none
+		sourceColumn: medium_status
+
+	column first_user_medium
+		dataType: string
+		lineageTag: e137c3b2-1abc-45d3-9dd4-855af6f10305
+		summarizeBy: none
+		sourceColumn: first_user_medium
+
+	column newly_acquired_ids
+		dataType: int64
+		isHidden
+		lineageTag: 8b2de511-7c19-4277-836b-b5087501cf79
+		summarizeBy: none
+		sourceColumn: newly_acquired_ids
+
+	column ids_with_purchase_event
+		dataType: int64
+		isHidden
+		lineageTag: 220d21cb-9507-44a1-986d-47e92586b63c
+		summarizeBy: none
+		sourceColumn: ids_with_purchase_event
+
+	column purchase_event_count
+		dataType: int64
+		isHidden
+		lineageTag: 6fffaf94-a140-4d0c-b81f-1ca0143f0780
+		summarizeBy: none
+		sourceColumn: purchase_event_count
+
+	column linked_purchase_event_count
+		dataType: int64
+		isHidden
+		lineageTag: 17cae369-24c1-4daf-9d7e-f856645d6092
+		summarizeBy: none
+		sourceColumn: linked_purchase_event_count
+
+	column excluded_pre_first_touch_purchase_events
+		dataType: int64
+		isHidden
+		lineageTag: d4c428a0-0794-473e-a37c-5bccc073f7c6
+		summarizeBy: none
+		sourceColumn: excluded_pre_first_touch_purchase_events
+
+	column excluded_unusable_timestamp_purchase_events
+		dataType: int64
+		isHidden
+		lineageTag: 11214256-5c80-4682-a659-ccbb1e3c1131
+		summarizeBy: none
+		sourceColumn: excluded_unusable_timestamp_purchase_events
+
+	column purchase_events_missing_usable_transaction_id
+		dataType: int64
+		isHidden
+		lineageTag: cc435e21-4f8e-49da-95f8-f5e4fe541c8e
+		summarizeBy: none
+		sourceColumn: purchase_events_missing_usable_transaction_id
+
+	column purchase_events_with_usable_transaction_id
+		dataType: int64
+		isHidden
+		lineageTag: ee2b3f63-9c1d-4c3f-9d21-bac452f5232e
+		summarizeBy: none
+		sourceColumn: purchase_events_with_usable_transaction_id
+
+	column distinct_usable_transaction_ids
+		dataType: int64
+		isHidden
+		lineageTag: 3fd2eed2-c398-4133-a935-cf5f987bf7ef
+		summarizeBy: none
+		sourceColumn: distinct_usable_transaction_ids
+
+	column purchase_events_missing_structured_usd_revenue
+		dataType: int64
+		isHidden
+		lineageTag: 7071a072-d34f-405d-843e-77b31509158b
+		summarizeBy: none
+		sourceColumn: purchase_events_missing_structured_usd_revenue
+
+	column purchase_events_with_invalid_structured_usd_revenue
+		dataType: int64
+		isHidden
+		lineageTag: 190f279e-ef08-4cbc-998b-41f7ec6e54e3
+		summarizeBy: none
+		sourceColumn: purchase_events_with_invalid_structured_usd_revenue
+
+	column purchase_events_with_usable_structured_usd_revenue
+		dataType: int64
+		isHidden
+		lineageTag: 3e1d5aef-5440-4249-bd92-1f37d6757654
+		summarizeBy: none
+		sourceColumn: purchase_events_with_usable_structured_usd_revenue
+
+	column purchase_events_with_zero_structured_usd_revenue
+		dataType: int64
+		isHidden
+		lineageTag: fc35be9f-79e6-4eca-9815-aed471e0fabd
+		summarizeBy: none
+		sourceColumn: purchase_events_with_zero_structured_usd_revenue
+
+	column recorded_purchase_event_revenue_usd
+		dataType: double
+		isHidden
+		lineageTag: d2c7c30d-58c3-41ed-8938-43084d810d07
+		summarizeBy: none
+		sourceColumn: recorded_purchase_event_revenue_usd
+
+	column observed_purchaser_rate_pct
+		dataType: double
+		isHidden
+		lineageTag: 53481cce-4f5a-479d-9397-528247d98d59
+		summarizeBy: none
+		sourceColumn: observed_purchaser_rate_pct
+
+	column purchase_events_per_acquired_id
+		dataType: double
+		isHidden
+		lineageTag: aaaa7cc2-f4e8-423c-8c2c-c5cfc3a6ee63
+		summarizeBy: none
+		sourceColumn: purchase_events_per_acquired_id
+
+	column structured_usd_revenue_coverage
+		dataType: string
+		lineageTag: 14c92222-8119-4ffb-a01e-77882deae19f
+		summarizeBy: none
+		sourceColumn: structured_usd_revenue_coverage
+
+	column purchase_event_counts_reconcile
+		dataType: boolean
+		lineageTag: 808bdc41-1fbb-40cd-86bf-0dcd4acff800
+		summarizeBy: none
+		sourceColumn: purchase_event_counts_reconcile
+
+	column transaction_id_counts_reconcile
+		dataType: boolean
+		lineageTag: 499b671b-0c7b-4506-a948-c9ddedc99fca
+		summarizeBy: none
+		sourceColumn: transaction_id_counts_reconcile
+
+	column usd_revenue_counts_reconcile
+		dataType: boolean
+		lineageTag: 0c2d3343-23ca-4610-ab26-811217098fdb
+		summarizeBy: none
+		sourceColumn: usd_revenue_counts_reconcile
+
+	column expected_acquired_ids
+		dataType: int64
+		isHidden
+		lineageTag: d1a70ca1-5490-41a9-940f-0e10815512f6
+		summarizeBy: none
+		sourceColumn: expected_acquired_ids
+
+	column acquisition_reconciliation_difference
+		dataType: int64
+		isHidden
+		lineageTag: a6db5881-02f8-434a-957a-d0a2da5741de
+		summarizeBy: none
+		sourceColumn: acquisition_reconciliation_difference
+
+	column acquisition_counts_reconcile
+		dataType: boolean
+		lineageTag: 2a15f291-9ddf-42be-ad17-b1836cebe36a
+		summarizeBy: none
+		sourceColumn: acquisition_counts_reconcile
+
+	column observed_acquisition_categories
+		dataType: int64
+		isHidden
+		lineageTag: fdb4d62d-e102-44ba-9005-6626d2650578
+		summarizeBy: none
+		sourceColumn: observed_acquisition_categories
+
+	column acquisition_category_counts_match_02a
+		dataType: boolean
+		lineageTag: ab7eb7e2-7cf0-481e-92d2-2d0924dd902f
+		summarizeBy: none
+		sourceColumn: acquisition_category_counts_match_02a
+
+	column category_purchase_counts_reconcile
+		dataType: boolean
+		lineageTag: be4de853-b697-48cd-9b94-6110e53bc75b
+		summarizeBy: none
+		sourceColumn: category_purchase_counts_reconcile
+
+	column chronology_exception_ids
+		dataType: int64
+		isHidden
+		lineageTag: f28ddd22-db2f-4cc7-8314-e8583224b5d8
+		summarizeBy: none
+		sourceColumn: chronology_exception_ids
+
+	column chronology_exception_count_matches_02a
+		dataType: boolean
+		lineageTag: 6d0f4296-7119-4d68-8e41-e7e035d326ca
+		summarizeBy: none
+		sourceColumn: chronology_exception_count_matches_02a
+
+	column pre_first_touch_purchase_events_for_chronology_exceptions
+		dataType: int64
+		isHidden
+		lineageTag: c437737a-ab6a-4c2a-9401-34c0ad789ede
+		summarizeBy: none
+		sourceColumn: pre_first_touch_purchase_events_for_chronology_exceptions
+
+	partition VariableFollowUpTotals = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage03a, each List.Contains({"reconciliation"}, [row_type])),
+				    Projected = Table.SelectColumns(Rows, {"row_type", "pair_status", "source_status", "first_user_source", "medium_status", "first_user_medium", "newly_acquired_ids", "ids_with_purchase_event", "purchase_event_count", "linked_purchase_event_count", "excluded_pre_first_touch_purchase_events", "excluded_unusable_timestamp_purchase_events", "purchase_events_missing_usable_transaction_id", "purchase_events_with_usable_transaction_id", "distinct_usable_transaction_ids", "purchase_events_missing_structured_usd_revenue", "purchase_events_with_invalid_structured_usd_revenue", "purchase_events_with_usable_structured_usd_revenue", "purchase_events_with_zero_structured_usd_revenue", "recorded_purchase_event_revenue_usd", "observed_purchaser_rate_pct", "purchase_events_per_acquired_id", "structured_usd_revenue_coverage", "purchase_event_counts_reconcile", "transaction_id_counts_reconcile", "usd_revenue_counts_reconcile", "expected_acquired_ids", "acquisition_reconciliation_difference", "acquisition_counts_reconcile", "observed_acquisition_categories", "acquisition_category_counts_match_02a", "category_purchase_counts_reconcile", "chronology_exception_ids", "chronology_exception_count_matches_02a", "pre_first_touch_purchase_events_for_chronology_exceptions"})
+				in
+				    PQGrain(Projected, {"row_type"}, {"row_type"}, "VariableFollowUpTotals")
+
+	annotation PBI_ResultType = Table
+

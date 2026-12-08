@@ -1,0 +1,1405 @@
+// Read-only validation against the approved CSV baseline.
+// Every row must return TRUE in Pass. Blank expectations are tested explicitly.
+EVALUATE
+UNION(
+    UNION(
+        VAR Actual =
+            [Executive Acquired IDs]
+        VAR Expected = 257301
+        RETURN
+            ROW("Check", "Executive Acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Executive Observed Purchasers]
+        VAR Expected = 3509
+        RETURN
+            ROW("Check", "Executive Observed Purchasers", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Executive Purchase Events]
+        VAR Expected = 4407
+        RETURN
+            ROW("Check", "Executive Purchase Events", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Executive Recorded Purchase Event USD]
+        VAR Expected = 274711
+        RETURN
+            ROW("Check", "Executive Recorded Purchase Event USD", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Executive Observed Purchaser Rate]
+        VAR Expected = 0.013637723910906
+        RETURN
+            ROW("Check", "Variable-follow-up purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            [Executive Recorded USD per Acquired ID]
+        VAR Expected = 1.067663942231083
+        RETURN
+            ROW("Check", "Variable-follow-up recorded USD per eligible ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Executive Monthly 14d Acquired IDs],
+                TREATAS({"2020-11"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 69790
+        RETURN
+            ROW("Check", "Executive 2020-11 acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Executive Monthly 14d Purchaser Rate],
+                TREATAS({"2020-11"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.014486316091131
+        RETURN
+            ROW("Check", "Executive 2020-11 purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Executive Monthly 14d Acquired IDs],
+                TREATAS({"2020-12"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 96758
+        RETURN
+            ROW("Check", "Executive 2020-12 acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Executive Monthly 14d Purchaser Rate],
+                TREATAS({"2020-12"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.013993674941607
+        RETURN
+            ROW("Check", "Executive 2020-12 purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Executive Monthly 14d Acquired IDs],
+                TREATAS({"2021-01"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 47552
+        RETURN
+            ROW("Check", "Executive 2021-01 acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Executive Monthly 14d Purchaser Rate],
+                TREATAS({"2021-01"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.006098586810229
+        RETURN
+            ROW("Check", "Executive 2021-01 purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs Full Period],
+                TREATAS({"original"}, DimApproachFull[Approach])
+            )
+        VAR Expected = 257301
+        RETURN
+            ROW("Check", "original full-period Acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchasers Full Period],
+                TREATAS({"original"}, DimApproachFull[Approach])
+            )
+        VAR Expected = 3509
+        RETURN
+            ROW("Check", "original full-period Observed Purchasers", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Purchase Events Full Period],
+                TREATAS({"original"}, DimApproachFull[Approach])
+            )
+        VAR Expected = 4407
+        RETURN
+            ROW("Check", "original full-period Purchase Events", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded Purchase Event USD Full Period],
+                TREATAS({"original"}, DimApproachFull[Approach])
+            )
+        VAR Expected = 274711
+        RETURN
+            ROW("Check", "original full-period Recorded Purchase Event USD", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs Full Period],
+                TREATAS({"alternative"}, DimApproachFull[Approach])
+            )
+        VAR Expected = 257301
+        RETURN
+            ROW("Check", "alternative full-period Acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchasers Full Period],
+                TREATAS({"alternative"}, DimApproachFull[Approach])
+            )
+        VAR Expected = 3509
+        RETURN
+            ROW("Check", "alternative full-period Observed Purchasers", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Purchase Events Full Period],
+                TREATAS({"alternative"}, DimApproachFull[Approach])
+            )
+        VAR Expected = 4407
+        RETURN
+            ROW("Check", "alternative full-period Purchase Events", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded Purchase Event USD Full Period],
+                TREATAS({"alternative"}, DimApproachFull[Approach])
+            )
+        VAR Expected = 274711
+        RETURN
+            ROW("Check", "alternative full-period Recorded Purchase Event USD", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs 14d],
+                TREATAS({"original_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2020-11"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 69790
+        RETURN
+            ROW("Check", "original_full_period 2020-11 acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchaser Rate 14d],
+                TREATAS({"original_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2020-11"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.014486316091131
+        RETURN
+            ROW("Check", "original_full_period 2020-11 purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded USD per Acquired ID 14d],
+                TREATAS({"original_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2020-11"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 1.313425992262502
+        RETURN
+            ROW("Check", "original_full_period 2020-11 USD per ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs 14d],
+                TREATAS({"original_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2020-12"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 96758
+        RETURN
+            ROW("Check", "original_full_period 2020-12 acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected)
+    ),
+
+    UNION(
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchaser Rate 14d],
+                TREATAS({"original_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2020-12"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.013993674941607
+        RETURN
+            ROW("Check", "original_full_period 2020-12 purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded USD per Acquired ID 14d],
+                TREATAS({"original_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2020-12"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 1.074278095868042
+        RETURN
+            ROW("Check", "original_full_period 2020-12 USD per ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs 14d],
+                TREATAS({"original_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2021-01"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 47552
+        RETURN
+            ROW("Check", "original_full_period 2021-01 acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchaser Rate 14d],
+                TREATAS({"original_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2021-01"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.006098586810229
+        RETURN
+            ROW("Check", "original_full_period 2021-01 purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded USD per Acquired ID 14d],
+                TREATAS({"original_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2021-01"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.370373485868102
+        RETURN
+            ROW("Check", "original_full_period 2021-01 USD per ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs 14d],
+                TREATAS({"original_full_period"}, DimApproach14[Approach]),
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 214100
+        RETURN
+            ROW("Check", "original_full_period all_months acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchaser Rate 14d],
+                TREATAS({"original_full_period"}, DimApproach14[Approach]),
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.012400747314339
+        RETURN
+            ROW("Check", "original_full_period all_months purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded USD per Acquired ID 14d],
+                TREATAS({"original_full_period"}, DimApproach14[Approach]),
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.995894441849603
+        RETURN
+            ROW("Check", "original_full_period all_months USD per ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs 14d],
+                TREATAS({"alternative_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2020-11"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 69790
+        RETURN
+            ROW("Check", "alternative_full_period 2020-11 acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchaser Rate 14d],
+                TREATAS({"alternative_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2020-11"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.014486316091131
+        RETURN
+            ROW("Check", "alternative_full_period 2020-11 purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded USD per Acquired ID 14d],
+                TREATAS({"alternative_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2020-11"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 1.313425992262502
+        RETURN
+            ROW("Check", "alternative_full_period 2020-11 USD per ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs 14d],
+                TREATAS({"alternative_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2020-12"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 96758
+        RETURN
+            ROW("Check", "alternative_full_period 2020-12 acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchaser Rate 14d],
+                TREATAS({"alternative_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2020-12"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.013993674941607
+        RETURN
+            ROW("Check", "alternative_full_period 2020-12 purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded USD per Acquired ID 14d],
+                TREATAS({"alternative_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2020-12"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 1.074278095868042
+        RETURN
+            ROW("Check", "alternative_full_period 2020-12 USD per ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs 14d],
+                TREATAS({"alternative_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2021-01"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 47552
+        RETURN
+            ROW("Check", "alternative_full_period 2021-01 acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchaser Rate 14d],
+                TREATAS({"alternative_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2021-01"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.006098586810229
+        RETURN
+            ROW("Check", "alternative_full_period 2021-01 purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded USD per Acquired ID 14d],
+                TREATAS({"alternative_full_period"}, DimApproach14[Approach]),
+                TREATAS({"2021-01"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.370373485868102
+        RETURN
+            ROW("Check", "alternative_full_period 2021-01 USD per ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs 14d],
+                TREATAS({"alternative_full_period"}, DimApproach14[Approach]),
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 214100
+        RETURN
+            ROW("Check", "alternative_full_period all_months acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchaser Rate 14d],
+                TREATAS({"alternative_full_period"}, DimApproach14[Approach]),
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.012400747314339
+        RETURN
+            ROW("Check", "alternative_full_period all_months purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded USD per Acquired ID 14d],
+                TREATAS({"alternative_full_period"}, DimApproach14[Approach]),
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.995894441849603
+        RETURN
+            ROW("Check", "alternative_full_period all_months USD per ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs 14d],
+                TREATAS({"early_14_day"}, DimApproach14[Approach]),
+                TREATAS({"2020-11"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 69790
+        RETURN
+            ROW("Check", "early_14_day 2020-11 acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchaser Rate 14d],
+                TREATAS({"early_14_day"}, DimApproach14[Approach]),
+                TREATAS({"2020-11"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.014486316091131
+        RETURN
+            ROW("Check", "early_14_day 2020-11 purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded USD per Acquired ID 14d],
+                TREATAS({"early_14_day"}, DimApproach14[Approach]),
+                TREATAS({"2020-11"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 1.313425992262502
+        RETURN
+            ROW("Check", "early_14_day 2020-11 USD per ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs 14d],
+                TREATAS({"early_14_day"}, DimApproach14[Approach]),
+                TREATAS({"2020-12"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 96758
+        RETURN
+            ROW("Check", "early_14_day 2020-12 acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected)
+    ),
+
+    UNION(
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchaser Rate 14d],
+                TREATAS({"early_14_day"}, DimApproach14[Approach]),
+                TREATAS({"2020-12"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.013993674941607
+        RETURN
+            ROW("Check", "early_14_day 2020-12 purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded USD per Acquired ID 14d],
+                TREATAS({"early_14_day"}, DimApproach14[Approach]),
+                TREATAS({"2020-12"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 1.074278095868042
+        RETURN
+            ROW("Check", "early_14_day 2020-12 USD per ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs 14d],
+                TREATAS({"early_14_day"}, DimApproach14[Approach]),
+                TREATAS({"2021-01"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 47552
+        RETURN
+            ROW("Check", "early_14_day 2021-01 acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchaser Rate 14d],
+                TREATAS({"early_14_day"}, DimApproach14[Approach]),
+                TREATAS({"2021-01"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.006098586810229
+        RETURN
+            ROW("Check", "early_14_day 2021-01 purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded USD per Acquired ID 14d],
+                TREATAS({"early_14_day"}, DimApproach14[Approach]),
+                TREATAS({"2021-01"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.370373485868102
+        RETURN
+            ROW("Check", "early_14_day 2021-01 USD per ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Acquired IDs 14d],
+                TREATAS({"early_14_day"}, DimApproach14[Approach]),
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 214100
+        RETURN
+            ROW("Check", "early_14_day all_months acquired IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Observed Purchaser Rate 14d],
+                TREATAS({"early_14_day"}, DimApproach14[Approach]),
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.012400747314339
+        RETURN
+            ROW("Check", "early_14_day all_months purchaser rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Recorded USD per Acquired ID 14d],
+                TREATAS({"early_14_day"}, DimApproach14[Approach]),
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.995894441849603
+        RETURN
+            ROW("Check", "early_14_day all_months USD per ID", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            [Executive Strict Funnel Completion Count]
+        VAR Expected = 2778
+        RETURN
+            ROW("Check", "Strict completions", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Executive Strict Funnel Completion Rate]
+        VAR Expected = 0.036068553622436
+        RETURN
+            ROW("Check", "Strict completion rate from timed views", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Strict Stage Progression Rate],
+                TREATAS({"all_observed_sessions"}, Funnel[population]),
+                TREATAS({"checkout_to_purchase"}, Funnel[metric])
+            )
+        VAR Expected = 0.53556969346443
+        RETURN
+            ROW("Check", "Strict Stage Progression (all_observed_sessions)", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Strict Stage Progression Rate],
+                TREATAS({"excluding_boundary_sessions"}, Funnel[population]),
+                TREATAS({"checkout_to_purchase"}, Funnel[metric])
+            )
+        VAR Expected = 0.537040637760062
+        RETURN
+            ROW("Check", "Strict Stage Progression (excluding_boundary_sessions)", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Purchase Without Strict Sequence Rate],
+                TREATAS({"all_observed_sessions"}, Funnel[population]),
+                TREATAS({"without_strict_complete_chain"}, Funnel[metric])
+            )
+        VAR Expected = 0.426980198019802
+        RETURN
+            ROW("Check", "Purchase Without Strict Sequence (all_observed_sessions)", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Purchase Without Strict Sequence Rate],
+                TREATAS({"excluding_boundary_sessions"}, Funnel[population]),
+                TREATAS({"without_strict_complete_chain"}, Funnel[metric])
+            )
+        VAR Expected = 0.426614075150509
+        RETURN
+            ROW("Check", "Purchase Without Strict Sequence (excluding_boundary_sessions)", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Purchase With Tie Possible Sequence Rate],
+                TREATAS({"all_observed_sessions"}, Funnel[population]),
+                TREATAS({"tie_possible_complete_chain"}, Funnel[metric])
+            )
+        VAR Expected = 0.011551155115512
+        RETURN
+            ROW("Check", "Purchase With Tie Possible Sequence (all_observed_sessions)", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Purchase With Tie Possible Sequence Rate],
+                TREATAS({"excluding_boundary_sessions"}, Funnel[population]),
+                TREATAS({"tie_possible_complete_chain"}, Funnel[metric])
+            )
+        VAR Expected = 0.011625493045464
+        RETURN
+            ROW("Check", "Purchase With Tie Possible Sequence (excluding_boundary_sessions)", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Cart Without Later Checkout or Purchase Rate],
+                TREATAS({"all_observed_sessions"}, Funnel[population]),
+                TREATAS({"no_later_checkout_or_purchase_observed"}, Funnel[metric])
+            )
+        VAR Expected = 0.643073479062418
+        RETURN
+            ROW("Check", "Cart Without Later Checkout or Purchase (all_observed_sessions)", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Cart Without Later Checkout or Purchase Rate],
+                TREATAS({"excluding_boundary_sessions"}, Funnel[population]),
+                TREATAS({"no_later_checkout_or_purchase_observed"}, Funnel[metric])
+            )
+        VAR Expected = 0.643572233640522
+        RETURN
+            ROW("Check", "Cart Without Later Checkout or Purchase (excluding_boundary_sessions)", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Checkout Without Later Purchase Rate],
+                TREATAS({"all_observed_sessions"}, Funnel[population]),
+                TREATAS({"no_later_purchase_observed"}, Funnel[metric])
+            )
+        VAR Expected = 0.563749324689357
+        RETURN
+            ROW("Check", "Checkout Without Later Purchase (all_observed_sessions)", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Checkout Without Later Purchase Rate],
+                TREATAS({"excluding_boundary_sessions"}, Funnel[population]),
+                TREATAS({"no_later_purchase_observed"}, Funnel[metric])
+            )
+        VAR Expected = 0.560565951620265
+        RETURN
+            ROW("Check", "Checkout Without Later Purchase (excluding_boundary_sessions)", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Strict Sessions Reaching Stage],
+                TREATAS({"all_observed_sessions"}, Funnel[population]),
+                TREATAS({"purchase"}, Funnel[metric])
+            )
+        VAR Expected = 2778
+        RETURN
+            ROW("Check", "Strict Sessions Reaching Stage", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Independent Sessions at Stage],
+                TREATAS({"all_observed_sessions"}, Funnel[population]),
+                TREATAS({"purchase"}, Funnel[metric])
+            )
+        VAR Expected = 4848
+        RETURN
+            ROW("Check", "Independent Sessions at Stage", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [First 24h Behaviour Participation Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"later_purchase_no_first_day_purchase"}, Behaviour[segment]),
+                TREATAS({"view_item_events"}, Behaviour[metric])
+            )
+        VAR Expected = 0.763826606875934
+        RETURN
+            ROW("Check", "First 24h later_purchase_no_first_day_purchase view_item_events participation", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [First 24h Behaviour Participation Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"later_purchase_no_first_day_purchase"}, Behaviour[segment]),
+                TREATAS({"page_view_events"}, Behaviour[metric])
+            )
+        VAR Expected = 0.994020926756353
+        RETURN
+            ROW("Check", "First 24h later_purchase_no_first_day_purchase page_view_events participation", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001)
+    ),
+
+    UNION(
+        VAR Actual =
+            CALCULATE(
+                [First 24h Mean Page Views per ID],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"later_purchase_no_first_day_purchase"}, Behaviour[segment])
+            )
+        VAR Expected = 16.48729446935725
+        RETURN
+            ROW("Check", "First 24h later_purchase_no_first_day_purchase page views mean", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [First 24h Behaviour Participation Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"no_purchase_no_first_day_purchase"}, Behaviour[segment]),
+                TREATAS({"view_item_events"}, Behaviour[metric])
+            )
+        VAR Expected = 0.193033649412377
+        RETURN
+            ROW("Check", "First 24h no_purchase_no_first_day_purchase view_item_events participation", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [First 24h Behaviour Participation Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"no_purchase_no_first_day_purchase"}, Behaviour[segment]),
+                TREATAS({"page_view_events"}, Behaviour[metric])
+            )
+        VAR Expected = 0.999347348010121
+        RETURN
+            ROW("Check", "First 24h no_purchase_no_first_day_purchase page_view_events participation", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [First 24h Mean Page Views per ID],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"no_purchase_no_first_day_purchase"}, Behaviour[segment])
+            )
+        VAR Expected = 3.602492373903379
+        RETURN
+            ROW("Check", "First 24h no_purchase_no_first_day_purchase page views mean", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [First 24h Behaviour Participation Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"first_day_purchaser_separate"}, Behaviour[segment]),
+                TREATAS({"view_item_events"}, Behaviour[metric])
+            )
+        VAR Expected = 0.991440080563948
+        RETURN
+            ROW("Check", "First 24h first_day_purchaser_separate view_item_events participation", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [First 24h Behaviour Participation Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"first_day_purchaser_separate"}, Behaviour[segment]),
+                TREATAS({"page_view_events"}, Behaviour[metric])
+            )
+        VAR Expected = 1
+        RETURN
+            ROW("Check", "First 24h first_day_purchaser_separate page_view_events participation", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [First 24h Mean Page Views per ID],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"first_day_purchaser_separate"}, Behaviour[segment])
+            )
+        VAR Expected = 36.462235649546828
+        RETURN
+            ROW("Check", "First 24h first_day_purchaser_separate page views mean", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Full 14d Behaviour Participation Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"observed_purchaser"}, Behaviour[segment]),
+                TREATAS({"view_item_events"}, Behaviour[metric])
+            )
+        VAR Expected = 0.993220338983051
+        RETURN
+            ROW("Check", "Full 14d observed_purchaser view_item_events participation", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Full 14d Behaviour Participation Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"observed_purchaser"}, Behaviour[segment]),
+                TREATAS({"page_view_events"}, Behaviour[metric])
+            )
+        VAR Expected = 1
+        RETURN
+            ROW("Check", "Full 14d observed_purchaser page_view_events participation", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Full 14d Mean Page Views per ID],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"observed_purchaser"}, Behaviour[segment])
+            )
+        VAR Expected = 45.739359698681733
+        RETURN
+            ROW("Check", "Full 14d observed_purchaser page views mean", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Full 14d Behaviour Participation Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"no_observed_purchase"}, Behaviour[segment]),
+                TREATAS({"view_item_events"}, Behaviour[metric])
+            )
+        VAR Expected = 0.199791908061198
+        RETURN
+            ROW("Check", "Full 14d no_observed_purchase view_item_events participation", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Full 14d Behaviour Participation Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"no_observed_purchase"}, Behaviour[segment]),
+                TREATAS({"page_view_events"}, Behaviour[metric])
+            )
+        VAR Expected = 0.999858119132635
+        RETURN
+            ROW("Check", "Full 14d no_observed_purchase page_view_events participation", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Full 14d Mean Page Views per ID],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({"no_observed_purchase"}, Behaviour[segment])
+            )
+        VAR Expected = 3.941389013691504
+        RETURN
+            ROW("Check", "Full 14d no_observed_purchase page views mean", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            [Executive Subsequent Activity Count]
+        VAR Expected = 13763
+        RETURN
+            ROW("Check", "Pooled subsequent returns", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Executive Subsequent Activity Rate]
+        VAR Expected = 0.064283045305932
+        RETURN
+            ROW("Check", "Pooled subsequent return rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Daily Activity Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({0}, ReturnActivity[elapsed_day])
+            )
+        VAR Expected = 0.999467538533396
+        RETURN
+            ROW("Check", "Daily Activity all_months day 0", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Daily Activity Rate],
+                TREATAS({"2021-01"}, DimCohort[MonthKey]),
+                TREATAS({0}, ReturnActivity[elapsed_day])
+            )
+        VAR Expected = 0.999495289367429
+        RETURN
+            ROW("Check", "Daily Activity 2021-01 day 0", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Daily Activity Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({1}, ReturnActivity[elapsed_day])
+            )
+        VAR Expected = 0.021686127977581
+        RETURN
+            ROW("Check", "Daily Activity all_months day 1", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Daily Activity Rate],
+                TREATAS({"2021-01"}, DimCohort[MonthKey]),
+                TREATAS({1}, ReturnActivity[elapsed_day])
+            )
+        VAR Expected = 0.017706931359354
+        RETURN
+            ROW("Check", "Daily Activity 2021-01 day 1", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Cumulative Return Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({13}, ReturnActivity[elapsed_day])
+            )
+        VAR Expected = 0.064283045305932
+        RETURN
+            ROW("Check", "Cumulative Return all_months day 13", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Cumulative Return Rate],
+                TREATAS({"2021-01"}, DimCohort[MonthKey]),
+                TREATAS({13}, ReturnActivity[elapsed_day])
+            )
+        VAR Expected = 0.053436238223419
+        RETURN
+            ROW("Check", "Cumulative Return 2021-01 day 13", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [First Return Timing Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey]),
+                TREATAS({1}, ReturnActivity[elapsed_day])
+            )
+        VAR Expected = 0.337353774613093
+        RETURN
+            ROW("Check", "First Return Timing all_months day 1", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [First Return Timing Rate],
+                TREATAS({"2021-01"}, DimCohort[MonthKey]),
+                TREATAS({1}, ReturnActivity[elapsed_day])
+            )
+        VAR Expected = 0.331365604092877
+        RETURN
+            ROW("Check", "First Return Timing 2021-01 day 1", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Strictly Later Session Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.063914058851004
+        RETURN
+            ROW("Check", "Strictly Later Session", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001)
+    ),
+
+    UNION(
+        VAR Actual =
+            CALCULATE(
+                [Activity on Later UTC Date Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.089135917795423
+        RETURN
+            ROW("Check", "Activity on Later UTC Date", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Repeat Purchase Events Count],
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 409
+        RETURN
+            ROW("Check", "Repeat Purchase Events count", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Repeat Purchase Events Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.154048964218456
+        RETURN
+            ROW("Check", "Repeat Purchase Events rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Repeat Usable Transaction IDs Count],
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 216
+        RETURN
+            ROW("Check", "Repeat Usable Transaction IDs count", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Repeat Usable Transaction IDs Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.08135593220339
+        RETURN
+            ROW("Check", "Repeat Usable Transaction IDs rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Repeat Single Owner IDs Count],
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 214
+        RETURN
+            ROW("Check", "Repeat Single Owner IDs count", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Repeat Single Owner IDs Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.08060263653484
+        RETURN
+            ROW("Check", "Repeat Single Owner IDs rate", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Reliable Repeat Gap Coverage Count],
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 214
+        RETURN
+            ROW("Check", "Reliable Repeat Gap Coverage count", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Reliable Repeat Gap Coverage Rate],
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 1
+        RETURN
+            ROW("Check", "Reliable Repeat Gap Coverage rate", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Mean Repeat Gap Hours],
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 41.641037314025183
+        RETURN
+            ROW("Check", "Mean Repeat Gap Hours", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Approximate Median Repeat Gap Hours],
+                TREATAS({"all_months"}, DimCohort[MonthKey])
+            )
+        VAR Expected = 0.312053805
+        RETURN
+            ROW("Check", "Approximate Median Repeat Gap Hours", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            [Observed Export Dates]
+        VAR Expected = 92
+        RETURN
+            ROW("Check", "Observed Export Dates", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Expected Export Dates]
+        VAR Expected = 92
+        RETURN
+            ROW("Check", "Expected Export Dates", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Missing Export Dates]
+        VAR Expected = 0
+        RETURN
+            ROW("Check", "Missing Export Dates", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Observed Pseudonymous IDs]
+        VAR Expected = 270154
+        RETURN
+            ROW("Check", "Observed Pseudonymous IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Observed Sessions]
+        VAR Expected = 360129
+        RETURN
+            ROW("Check", "Observed Sessions", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Session Start Events]
+        VAR Expected = 354970
+        RETURN
+            ROW("Check", "Session Start Events", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Events Without Usable Session Pair]
+        VAR Expected = 0
+        RETURN
+            ROW("Check", "Events Without Usable Session Pair", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Chronology Exception IDs by Class],
+                TREATAS({"before"}, FirstTouchAnomalies[first_touch_class])
+            )
+        VAR Expected = 0
+        RETURN
+            ROW("Check", "Chronology before", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Chronology Exception IDs by Class],
+                TREATAS({"within"}, FirstTouchAnomalies[first_touch_class])
+            )
+        VAR Expected = 3
+        RETURN
+            ROW("Check", "Chronology within", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Chronology Exception IDs by Class],
+                TREATAS({"after"}, FirstTouchAnomalies[first_touch_class])
+            )
+        VAR Expected = 0
+        RETURN
+            ROW("Check", "Chronology after", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Chronology Exception IDs by Class],
+                TREATAS({"no_usable_timestamp"}, FirstTouchAnomalies[first_touch_class])
+            )
+        VAR Expected = 0
+        RETURN
+            ROW("Check", "Chronology no_usable_timestamp", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Chronology Exception IDs by Class],
+                TREATAS({"conflicting_usable_timestamps"}, FirstTouchAnomalies[first_touch_class])
+            )
+        VAR Expected = 0
+        RETURN
+            ROW("Check", "Chronology conflicting_usable_timestamps", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Original Attribution Conflict Share]
+        VAR Expected = 0.144799281775042
+        RETURN
+            ROW("Check", "Original attribution conflict share", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001)
+    ),
+
+    UNION(
+        VAR Actual =
+            [14d Transaction ID Coverage]
+        VAR Expected = 0.888553307157958
+        RETURN
+            ROW("Check", "14d Transaction ID Coverage", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            [14d Structured USD Coverage]
+        VAR Expected = 1
+        RETURN
+            ROW("Check", "14d Structured USD Coverage", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [14d Distinct Usable Transaction IDs]
+        VAR Expected = 2714
+        RETURN
+            ROW("Check", "14d Distinct Usable Transaction IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [14d Repeated Transaction IDs]
+        VAR Expected = 222
+        RETURN
+            ROW("Check", "14d Repeated Transaction IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [14d Transaction IDs Shared Across Owners]
+        VAR Expected = 6
+        RETURN
+            ROW("Check", "14d Transaction IDs Shared Across Owners", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [14d Zero USD Events]
+        VAR Expected = 138
+        RETURN
+            ROW("Check", "14d Zero USD Events", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Variable Follow-up Transaction ID Coverage]
+        VAR Expected = 0.858860903108691
+        RETURN
+            ROW("Check", "Variable Follow-up Transaction ID Coverage", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            [Variable Follow-up Structured USD Coverage]
+        VAR Expected = 1
+        RETURN
+            ROW("Check", "Variable Follow-up Structured USD Coverage", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Variable Follow-up Distinct Usable Transaction IDs]
+        VAR Expected = 3529
+        RETURN
+            ROW("Check", "Variable Follow-up Distinct Usable Transaction IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Variable Follow-up Repeated Transaction IDs]
+        VAR Expected = 250
+        RETURN
+            ROW("Check", "Variable Follow-up Repeated Transaction IDs", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Variable Follow-up Transaction IDs Shared Across Owners]
+        VAR Expected = 11
+        RETURN
+            ROW("Check", "Variable Follow-up Transaction IDs Shared Across Owners", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Variable Follow-up Zero USD Events]
+        VAR Expected = 380
+        RETURN
+            ROW("Check", "Variable Follow-up Zero USD Events", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Empty Item Array Share],
+                TREATAS({"add_to_cart"}, ItemCoverage[event_name])
+            )
+        VAR Expected = 0
+        RETURN
+            ROW("Check", "Empty item arrays add_to_cart", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Empty Item Array Share],
+                TREATAS({"begin_checkout"}, ItemCoverage[event_name])
+            )
+        VAR Expected = 0.174574915499136
+        RETURN
+            ROW("Check", "Empty item arrays begin_checkout", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Empty Item Array Share],
+                TREATAS({"purchase"}, ItemCoverage[event_name])
+            )
+        VAR Expected = 0.000351370344343
+        RETURN
+            ROW("Check", "Empty item arrays purchase", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Empty Item Array Share],
+                TREATAS({"view_item"}, ItemCoverage[event_name])
+            )
+        VAR Expected = 0.373488608224458
+        RETURN
+            ROW("Check", "Empty item arrays view_item", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            CALCULATE(
+                [Item IDs by Format and Stage],
+                TREATAS({"add_to_cart"}, ItemIdentifierEvidence[stage]),
+                TREATAS({"digits_only"}, ItemIdentifierEvidence[category])
+            )
+        VAR Expected = 395
+        RETURN
+            ROW("Check", "Item ID format add_to_cart digits_only", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Item IDs by Format and Stage],
+                TREATAS({"add_to_cart"}, ItemIdentifierEvidence[stage]),
+                TREATAS({"letters_and_digits"}, ItemIdentifierEvidence[category])
+            )
+        VAR Expected = 410
+        RETURN
+            ROW("Check", "Item ID format add_to_cart letters_and_digits", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Item IDs by Format and Stage],
+                TREATAS({"begin_checkout"}, ItemIdentifierEvidence[stage]),
+                TREATAS({"digits_only"}, ItemIdentifierEvidence[category])
+            )
+        VAR Expected = 796
+        RETURN
+            ROW("Check", "Item ID format begin_checkout digits_only", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Item IDs by Format and Stage],
+                TREATAS({"purchase"}, ItemIdentifierEvidence[stage]),
+                TREATAS({"digits_only"}, ItemIdentifierEvidence[category])
+            )
+        VAR Expected = 809
+        RETURN
+            ROW("Check", "Item ID format purchase digits_only", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Item IDs by Format and Stage],
+                TREATAS({"view_item"}, ItemIdentifierEvidence[stage]),
+                TREATAS({"digits_only"}, ItemIdentifierEvidence[category])
+            )
+        VAR Expected = 5
+        RETURN
+            ROW("Check", "Item ID format view_item digits_only", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Item IDs by Format and Stage],
+                TREATAS({"view_item"}, ItemIdentifierEvidence[stage]),
+                TREATAS({"letters_and_digits"}, ItemIdentifierEvidence[category])
+            )
+        VAR Expected = 421
+        RETURN
+            ROW("Check", "Item ID format view_item letters_and_digits", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Eligible Purchase Item Rows for Name Match]
+        VAR Expected = 77
+        RETURN
+            ROW("Check", "Name linkage numerator", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Purchase Item Rows]
+        VAR Expected = 16003
+        RETURN
+            ROW("Check", "Name linkage denominator", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected)
+    ),
+
+    UNION(
+        VAR Actual =
+            [Restricted Purchase Item Name Match Coverage]
+        VAR Expected = 0.004811597825408
+        RETURN
+            ROW("Check", "Name linkage coverage", "Expected", Expected, "Actual", Actual, "Pass", NOT ISBLANK(Actual) && ABS(Actual - Expected) <= 0.000001),
+
+        VAR Actual =
+            [Raw Item IDs at View and Purchase]
+        VAR Expected = 4
+        RETURN
+            ROW("Check", "Raw item ID view and purchase overlap", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Passed Export Checks],
+                TREATAS({"data/analysis/04a_ordered_shopping_funnel.csv"}, ExportValidation[SourceExport])
+            )
+        VAR Expected = 18
+        RETURN
+            ROW("Check", "Passing export checks 04a", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Passed Export Checks],
+                TREATAS({"data/analysis/04b_product_interest_vs_purchasing.csv"}, ExportValidation[SourceExport])
+            )
+        VAR Expected = 22
+        RETURN
+            ROW("Check", "Passing export checks 04b_product", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Passed Export Checks],
+                TREATAS({"data/analysis/04b_01_product_identifier_validation.csv"}, ExportValidation[SourceExport])
+            )
+        VAR Expected = 5
+        RETURN
+            ROW("Check", "Passing export checks 04b_01", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Passed Export Checks],
+                TREATAS({"data/analysis/04c_purchaser_vs_non_purchaser_behaviour.csv"}, ExportValidation[SourceExport])
+            )
+        VAR Expected = 28
+        RETURN
+            ROW("Check", "Passing export checks 04c", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Passed Export Checks],
+                TREATAS({"data/analysis/05a_return_behaviour.csv"}, ExportValidation[SourceExport])
+            )
+        VAR Expected = 76
+        RETURN
+            ROW("Check", "Passing export checks 05a", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Passed Export Checks],
+                TREATAS({"data/analysis/05b_repeat_purchasing.csv"}, ExportValidation[SourceExport])
+            )
+        VAR Expected = 44
+        RETURN
+            ROW("Check", "Passing export checks 05b", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            CALCULATE(
+                [Passed Export Checks],
+                TREATAS({"data/analysis/05c_retention_by_acquisition_source.csv"}, ExportValidation[SourceExport])
+            )
+        VAR Expected = 591
+        RETURN
+            ROW("Check", "Passing export checks 05c", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Checked Export Rows]
+        VAR Expected = 784
+        RETURN
+            ROW("Check", "All explicit export checks", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Failed Export Checks]
+        VAR Expected = 0
+        RETURN
+            ROW("Check", "Failed export checks", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Passed Stage 1 Checks]
+        VAR Expected = 5
+        RETURN
+            ROW("Check", "Passing Stage 1 checks", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+        VAR Actual =
+            [Failed Stage 1 Checks]
+        VAR Expected = 0
+        RETURN
+            ROW("Check", "Failed Stage 1 checks", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected)
+    )
+)
+ORDER BY [Check]

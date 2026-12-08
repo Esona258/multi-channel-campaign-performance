@@ -1,0 +1,29 @@
+table DimApproach14
+	lineageTag: 89d9c980-0d85-49a2-b454-fab0b40802d2
+
+	column Approach
+		dataType: string
+		lineageTag: 6f90eda3-1168-45a8-a037-1315a22f8b31
+		summarizeBy: none
+		sourceColumn: Approach
+
+	column Label
+		dataType: string
+		lineageTag: 2bb2fca9-5f23-4e83-9456-552c5ab9ad41
+		summarizeBy: none
+		sourceColumn: Label
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		lineageTag: efc1186b-fec3-4483-b7ed-c0c3512a3b42
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	partition DimApproach14 = m
+		mode: import
+		source = PQGrain(#table(type table [Approach=text, Label=text, SortOrder=Int64.Type], {{"original_full_period", "Original full period", 1}, {"alternative_full_period", "Alternative full period", 2}, {"early_14_day", "Early 14-day labels", 3}}), {"Approach"}, {"Approach"}, "DimApproach14")
+
+	annotation PBI_ResultType = Table
+

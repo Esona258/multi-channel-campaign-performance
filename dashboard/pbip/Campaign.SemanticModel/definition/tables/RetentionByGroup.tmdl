@@ -1,0 +1,310 @@
+table RetentionByGroup
+	lineageTag: 3e4fdfdf-e16c-4a9a-97f2-39711bae47e0
+
+	/// Subsequently active IDs.
+	measure 'Group Subsequent Activity Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        SUM(RetentionByGroup[metric_count]),
+			        KEEPFILTERS(RetentionByGroup[metric] = "subsequent_activity")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: 0d86924a-2ed4-4878-b925-2efa2d5cba43
+
+	/// Eligible denominator for this metric in the selected acquisition scope.
+	measure 'Group Subsequent Activity Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        SUM(RetentionByGroup[denominator]),
+			        KEEPFILTERS(RetentionByGroup[metric] = "subsequent_activity")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: 0e9834c6-9fcb-442c-acc0-8da36dd69fa9
+
+	/// IDs with a strictly later session.
+	measure 'Group Strictly Later Session Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        SUM(RetentionByGroup[metric_count]),
+			        KEEPFILTERS(RetentionByGroup[metric] = "strictly_later_sessions")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: 5a790df0-51e3-4378-96bd-956b77b0ba0c
+
+	/// Eligible denominator for this metric in the selected acquisition scope.
+	measure 'Group Strictly Later Session Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        SUM(RetentionByGroup[denominator]),
+			        KEEPFILTERS(RetentionByGroup[metric] = "strictly_later_sessions")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: cbec527d-8f5e-44f2-91f0-548d82b512e6
+
+	/// Purchasers with multiple recorded events.
+	measure 'Group Repeat Events Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        SUM(RetentionByGroup[metric_count]),
+			        KEEPFILTERS(RetentionByGroup[metric] = "purchasers_with_multiple_events")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: 24e695e3-47a1-4adb-8fde-1f83f8e1b6a7
+
+	/// Eligible denominator for this metric in the selected acquisition scope.
+	measure 'Group Repeat Events Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        SUM(RetentionByGroup[denominator]),
+			        KEEPFILTERS(RetentionByGroup[metric] = "purchasers_with_multiple_events")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: ae4e6f46-04cc-45e6-93c8-4075c996a02f
+
+	/// Purchasers with multiple usable transaction IDs.
+	measure 'Group Repeat Usable IDs Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        SUM(RetentionByGroup[metric_count]),
+			        KEEPFILTERS(RetentionByGroup[metric] = "purchasers_with_multiple_usable_ids")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: a085304e-3991-410d-ac28-a673d25a7177
+
+	/// Eligible denominator for this metric in the selected acquisition scope.
+	measure 'Group Repeat Usable IDs Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        SUM(RetentionByGroup[denominator]),
+			        KEEPFILTERS(RetentionByGroup[metric] = "purchasers_with_multiple_usable_ids")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: 99bbda7e-a6b1-4883-94ac-48c8782f054c
+
+	/// Purchasers with multiple single-owner transaction IDs.
+	measure 'Group Repeat Single Owner IDs Count' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        SUM(RetentionByGroup[metric_count]),
+			        KEEPFILTERS(RetentionByGroup[metric] = "purchasers_with_multiple_single_owner_ids")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: e6ddba11-8cb1-4f82-9080-9c4179e3ed85
+
+	/// Eligible denominator for this metric in the selected acquisition scope.
+	measure 'Group Repeat Single Owner IDs Denominator' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]),
+			    CALCULATE(
+			        SUM(RetentionByGroup[denominator]),
+			        KEEPFILTERS(RetentionByGroup[metric] = "purchasers_with_multiple_single_owner_ids")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: f6cdafc0-aca0-41a4-8458-cbf2ddc7afed
+
+	/// Shows the exported small acquisition group flag for one category.
+	measure 'Small Acquisition Group Flag' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]) && HASONEVALUE(DimAcquisitionCategory[CategoryKey]),
+			    CALCULATE(
+			        VAR Flag = SELECTEDVALUE(RetentionByGroup[small_acquisition_group])
+			    RETURN IF(NOT ISBLANK(Flag), IF(Flag, "Small group", "Passes sample-size threshold")),
+			        KEEPFILTERS(RetentionByGroup[metric] = "subsequent_activity")
+			    )
+			)
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: ef4bbc4a-3b41-4593-96bb-1fa6e9bf691c
+
+	/// Shows the exported small purchaser group flag for one category.
+	measure 'Small Purchaser Group Flag' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]) && HASONEVALUE(DimApproach14[Approach]) && HASONEVALUE(DimAcquisitionCategory[CategoryKey]),
+			    CALCULATE(
+			        VAR Flag = SELECTEDVALUE(RetentionByGroup[small_purchaser_group])
+			    RETURN IF(NOT ISBLANK(Flag), IF(Flag, "Small group", "Passes sample-size threshold")),
+			        KEEPFILTERS(RetentionByGroup[metric] = "purchasers_with_multiple_events")
+			    )
+			)
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: 2077fd5a-3923-4565-bc63-a20312d4a6c7
+
+	/// Subsequently active IDs divided by eligible IDs in the selected acquisition scope.
+	measure 'Group Subsequent Activity Rate' = DIVIDE([Group Subsequent Activity Count], [Group Subsequent Activity Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: 2bc0534d-7fec-485a-ad39-7473eaa2e627
+
+	/// IDs with a strictly later session divided by eligible IDs in the selected acquisition scope.
+	measure 'Group Strictly Later Session Rate' = DIVIDE([Group Strictly Later Session Count], [Group Strictly Later Session Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: fd113c48-b277-45dd-bff1-16672c49b510
+
+	/// Purchasers with multiple recorded events divided by group purchasers.
+	measure 'Group Repeat Events Rate' = DIVIDE([Group Repeat Events Count], [Group Repeat Events Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: 276a4054-e926-4d9c-96e0-0d14f49b51cc
+
+	/// Purchasers with multiple usable transaction IDs divided by group purchasers.
+	measure 'Group Repeat Usable IDs Rate' = DIVIDE([Group Repeat Usable IDs Count], [Group Repeat Usable IDs Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: e7657164-b90d-4136-81aa-6928a4a15ff7
+
+	/// Purchasers with multiple single-owner transaction IDs divided by group purchasers.
+	measure 'Group Repeat Single Owner IDs Rate' = DIVIDE([Group Repeat Single Owner IDs Count], [Group Repeat Single Owner IDs Denominator])
+		formatString: 0.00%
+		displayFolder: 04 Retention and Repeat Purchasing\Acquisition Groups
+		lineageTag: 4a0ac48a-eb9c-4863-a558-875f403b83c2
+
+	column acquisition_month
+		dataType: string
+		lineageTag: 3ed51eb4-f577-4812-b9d8-8b2d85ffb3a7
+		summarizeBy: none
+		sourceColumn: acquisition_month
+
+	column approach
+		dataType: string
+		lineageTag: 027ddb23-4b53-4870-8973-84b972e0479e
+		summarizeBy: none
+		sourceColumn: approach
+
+	column pair_status
+		dataType: string
+		lineageTag: 6a27d5c4-14b8-4c4d-afbf-e9f92b7459ee
+		summarizeBy: none
+		sourceColumn: pair_status
+
+	column source_status
+		dataType: string
+		lineageTag: 78640515-f351-455e-8fa1-ea97efcdb7c7
+		summarizeBy: none
+		sourceColumn: source_status
+
+	column first_user_source
+		dataType: string
+		lineageTag: adf4f626-52e5-41fd-85a6-aef20034d787
+		summarizeBy: none
+		sourceColumn: first_user_source
+
+	column medium_status
+		dataType: string
+		lineageTag: 02f2c2ff-dbee-469e-8bd6-4fe69be03058
+		summarizeBy: none
+		sourceColumn: medium_status
+
+	column first_user_medium
+		dataType: string
+		lineageTag: fb72aa21-0823-4e5b-bc2a-e834e6cd9563
+		summarizeBy: none
+		sourceColumn: first_user_medium
+
+	column small_acquisition_group
+		dataType: boolean
+		lineageTag: 7982006b-8900-49a1-9387-c1fc90a1c22d
+		summarizeBy: none
+		sourceColumn: small_acquisition_group
+
+	column small_purchaser_group
+		dataType: boolean
+		lineageTag: 74569ba4-e9f2-4358-aad4-87f1dd272074
+		summarizeBy: none
+		sourceColumn: small_purchaser_group
+
+	column metric
+		dataType: string
+		lineageTag: de55c6fb-e503-412b-9b5b-36106f5a2fc7
+		summarizeBy: none
+		sourceColumn: metric
+
+	column metric_count
+		dataType: int64
+		isHidden
+		lineageTag: 42105428-4fa9-4673-b7e4-b0f0fdc02957
+		summarizeBy: none
+		sourceColumn: metric_count
+
+	column denominator
+		dataType: int64
+		isHidden
+		lineageTag: 96fe36fa-039a-41d6-8c60-d7a067be3c6a
+		summarizeBy: none
+		sourceColumn: denominator
+
+	column denominator_basis
+		dataType: string
+		lineageTag: bff9254d-e36f-4284-8bbe-17f80015d9ba
+		summarizeBy: none
+		sourceColumn: denominator_basis
+
+	column CategoryKey
+		dataType: string
+		isHidden
+		lineageTag: 39b7c640-0c50-4dd5-87d5-403b828b0c31
+		summarizeBy: none
+		sourceColumn: CategoryKey
+
+	column MonthKey
+		dataType: string
+		lineageTag: b3028c78-589c-40ec-83b4-59fae1b72443
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	column CohortScope
+		dataType: string
+		isHidden
+		lineageTag: 57909d4a-f3f6-4068-8958-4fac0187f9ba
+		summarizeBy: none
+		sourceColumn: CohortScope
+
+	column MetricLabel
+		dataType: string
+		lineageTag: 41bbd219-c6a1-4ebb-bf01-30ed4650e518
+		summarizeBy: none
+		sourceColumn: MetricLabel
+
+	partition RetentionByGroup = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage05c, each List.Contains({"acquisition_group"}, [section])),
+				    Projected = Table.SelectColumns(Rows, {"acquisition_month", "approach", "pair_status", "source_status", "first_user_source", "medium_status", "first_user_medium", "small_acquisition_group", "small_purchaser_group", "metric", "metric_count", "denominator", "denominator_basis"}),
+				    Categories = PQMatch(PQCategoryKey(Projected), "CategoryKey", DimAcquisitionCategory, "CategoryKey", "RetentionByGroup"),
+				    Cohorts = PQCohort(Categories, "acquisition_month"),
+				    Approaches = PQMatch(Cohorts, "approach", DimApproach14, "Approach", "RetentionByGroup"),
+				    ReadableMetrics = Table.AddColumn(Approaches, "MetricLabel", each if [metric] = null then null else Text.Proper(Text.Replace([metric], "_", " "), "en-US"), type text)
+				in
+				    PQGrain(ReadableMetrics, {"approach", "MonthKey", "CategoryKey", "metric"}, {"approach", "MonthKey", "CategoryKey", "metric"}, "RetentionByGroup")
+
+	annotation PBI_ResultType = Table
+

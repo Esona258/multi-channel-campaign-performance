@@ -1,0 +1,166 @@
+table ExportValidation
+	lineageTag: c0b74a04-7fb2-48a2-a13e-aa253bf32c9c
+
+	/// Explicit export validation results in the visible audit scope.
+	measure 'Checked Export Rows' = COUNTROWS(ExportValidation)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Audit
+		lineageTag: ea3a61c9-ecbf-482a-a9ac-9242e54accba
+
+	/// Source value when exactly one explicit validation row is in scope and the source supplies the value.
+	measure 'Export Check Actual' = IF(COUNTROWS(ExportValidation) = 1, SELECTEDVALUE(ExportValidation[ActualCount]))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Audit
+		lineageTag: b62c00f1-5183-4442-9792-1720101ddde0
+
+	/// Source value when exactly one explicit validation row is in scope and the source supplies the value.
+	measure 'Export Check Expected' = IF(COUNTROWS(ExportValidation) = 1, SELECTEDVALUE(ExportValidation[expected_count]))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Audit
+		lineageTag: b9227111-b028-45fb-8e90-870258503ff5
+
+	/// Count of visible explicit checks with the indicated outcome. A present audit scope with none of this outcome returns zero.
+	measure 'Passed Export Checks' = IF(NOT ISBLANK([Checked Export Rows]), COALESCE(CALCULATE(COUNTROWS(ExportValidation), KEEPFILTERS(ExportValidation[check_passed] = TRUE())), 0))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Audit
+		lineageTag: 75ee72fa-537e-4ea7-bdbc-d37910de0ff8
+
+	/// Count of visible explicit checks with the indicated outcome. A present audit scope with none of this outcome returns zero.
+	measure 'Failed Export Checks' = IF(NOT ISBLANK([Checked Export Rows]), COALESCE(CALCULATE(COUNTROWS(ExportValidation), KEEPFILTERS(ExportValidation[check_passed] = FALSE())), 0))
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Audit
+		lineageTag: 6971ed02-d8b0-4242-8984-e8cdd58c8e68
+
+	column SourceExport
+		dataType: string
+		lineageTag: c2fced74-adea-43c0-b440-36f5e2b80f53
+		summarizeBy: none
+		sourceColumn: SourceExport
+
+	column section
+		dataType: string
+		lineageTag: e97f8cbb-b817-478d-ac0a-b645f0cf28aa
+		summarizeBy: none
+		sourceColumn: section
+
+	column CheckName
+		dataType: string
+		lineageTag: 3fb98f72-f3c1-457c-8884-e6ffed4e1e4c
+		summarizeBy: none
+		sourceColumn: CheckName
+
+	column check_passed
+		dataType: boolean
+		lineageTag: 8be747f3-7ce5-4f87-b2b7-2e438f8a4851
+		summarizeBy: none
+		sourceColumn: check_passed
+
+	column population
+		dataType: string
+		lineageTag: 6243be93-843c-42fa-8c8d-d127617fdc2b
+		summarizeBy: none
+		sourceColumn: population
+
+	column event_name
+		dataType: string
+		lineageTag: 94af265c-3bda-4e60-a9bb-353f98485431
+		summarizeBy: none
+		sourceColumn: event_name
+
+	column stage
+		dataType: string
+		lineageTag: 45bb8296-9bf8-4396-802f-ce3626153de1
+		summarizeBy: none
+		sourceColumn: stage
+
+	column behaviour_window
+		dataType: string
+		lineageTag: 45939347-28c5-4be2-a64a-a0a6783577ad
+		summarizeBy: none
+		sourceColumn: behaviour_window
+
+	column segment
+		dataType: string
+		lineageTag: ea4d73aa-4a79-422f-aa35-809e6dd48f59
+		summarizeBy: none
+		sourceColumn: segment
+
+	column acquisition_month
+		dataType: string
+		lineageTag: 48fa2dd0-9209-42c6-8cf7-61554dbfaff0
+		summarizeBy: none
+		sourceColumn: acquisition_month
+
+	column approach
+		dataType: string
+		lineageTag: e960c19c-f31c-42f0-903c-3e1daacf53a0
+		summarizeBy: none
+		sourceColumn: approach
+
+	column pair_status
+		dataType: string
+		lineageTag: 2052fafa-a3f7-4f32-830d-13b5c198c08a
+		summarizeBy: none
+		sourceColumn: pair_status
+
+	column source_status
+		dataType: string
+		lineageTag: 0a5fa651-61f2-4ba0-915b-15cd59bb2d5b
+		summarizeBy: none
+		sourceColumn: source_status
+
+	column first_user_source
+		dataType: string
+		lineageTag: 97951eb2-d948-4288-b5ce-6c61a1e7024e
+		summarizeBy: none
+		sourceColumn: first_user_source
+
+	column medium_status
+		dataType: string
+		lineageTag: 37e481f2-adf7-4249-9f8d-b85e4f671aee
+		summarizeBy: none
+		sourceColumn: medium_status
+
+	column first_user_medium
+		dataType: string
+		lineageTag: 2cdca8f4-93a4-4b64-832f-65036040f810
+		summarizeBy: none
+		sourceColumn: first_user_medium
+
+	column ActualCount
+		dataType: int64
+		lineageTag: 58151979-977f-4248-81db-597b55da5a2d
+		summarizeBy: none
+		sourceColumn: ActualCount
+
+	column expected_count
+		dataType: int64
+		lineageTag: 8c9282af-523a-469a-878f-a4070f22531f
+		summarizeBy: none
+		sourceColumn: expected_count
+
+	column denominator
+		dataType: int64
+		lineageTag: 3eeac467-3252-4393-922b-551a60788dc6
+		summarizeBy: none
+		sourceColumn: denominator
+
+	partition ExportValidation = m
+		mode: import
+		source =
+				let
+				    Combined = Table.Combine({
+				        PQAuditRows(Table.SelectRows(Stage04a, each List.Contains({"validation"}, [section])), "data/analysis/04a_ordered_shopping_funnel.csv", "metric", "count"),
+				        PQAuditRows(Table.SelectRows(Stage04b_product, each List.Contains({"validation"}, [section])), "data/analysis/04b_product_interest_vs_purchasing.csv", "metric", "metric_count"),
+				        PQAuditRows(Table.SelectRows(Stage04b_01, each List.Contains({"validation"}, [section])), "data/analysis/04b_01_product_identifier_validation.csv", "category", "metric_count"),
+				        PQAuditRows(Table.SelectRows(Stage04c, each List.Contains({"validation"}, [section])), "data/analysis/04c_purchaser_vs_non_purchaser_behaviour.csv", "metric", "metric_total"),
+				        PQAuditRows(Table.SelectRows(Stage05a, each List.Contains({"validation"}, [section])), "data/analysis/05a_return_behaviour.csv", "metric", "metric_count"),
+				        PQAuditRows(Table.SelectRows(Stage05b, each List.Contains({"validation"}, [section])), "data/analysis/05b_repeat_purchasing.csv", "metric", "metric_count"),
+				        PQAuditRows(Table.SelectRows(Stage05c, each List.Contains({"validation", "group_validation"}, [section])), "data/analysis/05c_retention_by_acquisition_source.csv", "metric", "metric_count")
+				    }),
+				    Typed = Table.TransformColumnTypes(Combined, {{"SourceExport", type text}, {"section", type text}, {"CheckName", type text}, {"check_passed", type logical}, {"population", type text}, {"event_name", type text}, {"stage", type text}, {"behaviour_window", type text}, {"segment", type text}, {"acquisition_month", type text}, {"approach", type text}, {"pair_status", type text}, {"source_status", type text}, {"first_user_source", type text}, {"medium_status", type text}, {"first_user_medium", type text}, {"ActualCount", Int64.Type}, {"expected_count", Int64.Type}, {"denominator", Int64.Type}}, "en-US")
+				in
+				    PQGrain(Typed, {"SourceExport", "section", "CheckName", "population", "event_name", "stage", "behaviour_window", "segment", "acquisition_month", "approach", "pair_status", "source_status", "first_user_source", "medium_status", "first_user_medium"}, {"SourceExport", "section", "CheckName"}, "ExportValidation")
+
+	annotation PBI_ResultType = Table
+

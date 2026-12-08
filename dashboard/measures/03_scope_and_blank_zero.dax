@@ -1,0 +1,204 @@
+// Read-only validation against the approved CSV baseline.
+// Every row must return TRUE in Pass. Blank expectations are tested explicitly.
+EVALUATE
+UNION(
+    VAR Actual =
+        [Acquired IDs Full Period]
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Full period without an approach", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Observed Purchaser Rate Full Period],
+            TREATAS({"original", "alternative"}, DimApproachFull[Approach])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Full period with both approaches", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Acquired IDs 14d],
+            TREATAS({"all_months"}, DimCohort[MonthKey])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Comparable total without an approach", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Acquired IDs 14d],
+            TREATAS({"original_full_period"}, DimApproach14[Approach])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Comparable total with all monthly and pooled cohorts", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Observed Purchaser Rate 14d],
+            TREATAS({"original_full_period"}, DimApproach14[Approach]),
+            TREATAS({"2021-01", "all_months"}, DimCohort[MonthKey])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Comparable total with monthly plus pooled members", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Executive Monthly 14d Purchaser Rate],
+            TREATAS({"all_months"}, DimCohort[MonthKey])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Executive monthly excludes the pooled member", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Daily Activity Rate],
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({0, 1}, ReturnActivity[elapsed_day])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Return curve with two elapsed days", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Cumulative Return Rate],
+            TREATAS({"all_months"}, DimCohort[MonthKey])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Cumulative curve without one elapsed day", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Subsequent Activity Rate],
+            TREATAS({"2021-01", "all_months"}, DimCohort[MonthKey])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Retention summary with two cohorts", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Group Subsequent Activity Rate],
+            TREATAS({"all_months"}, DimCohort[MonthKey])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Group return rate without one approach", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        [Strict Funnel Completion Rate]
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Funnel with both overlapping populations", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Strict Sessions Reaching Stage],
+            TREATAS({"all_observed_sessions"}, Funnel[population])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Funnel stage strip with multiple stages", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [First 24h Behaviour Participation Rate],
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"later_purchase_no_first_day_purchase"}, Behaviour[segment]),
+            TREATAS({"add_to_cart_events", "view_item_events"}, Behaviour[metric])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Behaviour participation with two metric denominators", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [First 24h Mean Page Views per ID],
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"later_purchase_no_first_day_purchase", "no_purchase_no_first_day_purchase"}, Behaviour[segment])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Behaviour page view average with two segments", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Approximate Median Repeat Gap Hours],
+            TREATAS({"2021-01", "all_months"}, DimCohort[MonthKey])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Repeat timing with pooled plus monthly", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Acquired IDs 14d],
+            TREATAS({"original_full_period"}, DimApproach14[Approach]),
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"nonexistent"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Category selection with no matching row", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Failed Export Checks],
+            TREATAS({"nonexistent"}, ExportValidation[SourceExport])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Audit outside any source scope", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        [Export Check Actual]
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Audit actual across many validation rows", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        CALCULATE(
+            [Observed Purchasers 14d],
+            TREATAS({"original_full_period"}, DimApproach14[Approach]),
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"5B22706169725F6F62736572766564222C22756E6B6E6F776E222C2228646174612064656C6574656429222C22756E6B6E6F776E222C2228646174612064656C6574656429225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 0
+    RETURN
+        ROW("Check", "Observed purchaser zero is retained", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Observed Purchaser Rate 14d],
+            TREATAS({"original_full_period"}, DimApproach14[Approach]),
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"5B22706169725F6F62736572766564222C22756E6B6E6F776E222C2228646174612064656C6574656429222C22756E6B6E6F776E222C2228646174612064656C6574656429225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = 0
+    RETURN
+        ROW("Check", "Zero numerator with eligible denominator remains zero", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected),
+
+    VAR Actual =
+        CALCULATE(
+            [Group Repeat Events Rate],
+            TREATAS({"original_full_period"}, DimApproach14[Approach]),
+            TREATAS({"all_months"}, DimCohort[MonthKey]),
+            TREATAS({"5B22706169725F6F62736572766564222C22756E6B6E6F776E222C2228646174612064656C6574656429222C22756E6B6E6F776E222C2228646174612064656C6574656429225D"}, DimAcquisitionCategory[CategoryKey])
+        )
+    VAR Expected = BLANK()
+    RETURN
+        ROW("Check", "Group repeat rate with zero purchasers is blank", "Expected", Expected, "Actual", Actual, "Pass", ISBLANK(Actual)),
+
+    VAR Actual =
+        [Failed Export Checks]
+    VAR Expected = 0
+    RETURN
+        ROW("Check", "Existing audit scope with no failed rows is zero", "Expected", Expected, "Actual", Actual, "Pass", Actual == Expected)
+)
+ORDER BY [Check]

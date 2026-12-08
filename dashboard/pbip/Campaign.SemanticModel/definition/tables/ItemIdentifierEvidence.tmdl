@@ -1,0 +1,96 @@
+table ItemIdentifierEvidence
+	lineageTag: a98035b9-a85b-49a5-afd6-b14a6e90d670
+
+	/// Timed and untimed eligible purchase item rows under the restrictive exact-name rule.
+	measure 'Eligible Purchase Item Rows for Name Match' =
+			CALCULATE(
+			    SUM(ItemIdentifierEvidence[metric_count]),
+			    FILTER(ALL(ItemIdentifierEvidence), ItemIdentifierEvidence[section] = "coverage" && ItemIdentifierEvidence[stage] = "purchase" && ItemIdentifierEvidence[category] IN {"timed_eligible_item_row", "untimed_eligible_item_row"})
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Item Coverage
+		lineageTag: 7bceaef1-57d3-4148-b079-3a56e840bfe1
+
+	/// Distinct item IDs in one selected stage and format category.
+	measure 'Item IDs by Format and Stage' =
+			CALCULATE(
+			    IF(COUNTROWS(ItemIdentifierEvidence) = 1, SELECTEDVALUE(ItemIdentifierEvidence[metric_count])),
+			    KEEPFILTERS(ItemIdentifierEvidence[section] = "id_format")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Item Coverage
+		lineageTag: b9ddab6f-1b34-4c81-a532-9251aacc67f8
+
+	/// Distinct raw IDs in exact overlap buckets that contain both view_item and purchase.
+	measure 'Raw Item IDs at View and Purchase' =
+			CALCULATE(
+			    SUM(ItemIdentifierEvidence[metric_count]),
+			    FILTER(ALL(ItemIdentifierEvidence), ItemIdentifierEvidence[section] = "id_overlap" && ItemIdentifierEvidence[IsViewAndPurchaseOverlap] = TRUE())
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Item Coverage
+		lineageTag: fea3a499-e8a1-431a-8be3-82e5f50d1fcd
+
+	/// Restrictively matched eligible purchase item rows divided by all purchase item rows. SKU and variant identity remain unverified.
+	measure 'Restricted Purchase Item Name Match Coverage' = DIVIDE([Eligible Purchase Item Rows for Name Match], [Purchase Item Rows])
+		formatString: 0.00%
+		displayFolder: 05 Data Quality and Reliability\Item Coverage
+		lineageTag: 8cac34c4-ea49-4dca-bc5f-d4f278608c01
+
+	column section
+		dataType: string
+		lineageTag: cd640ab3-bc9f-4890-849b-a98396fb459d
+		summarizeBy: none
+		sourceColumn: section
+
+	column stage
+		dataType: string
+		lineageTag: 12bcb404-379b-4b21-a739-af857ed718ec
+		summarizeBy: none
+		sourceColumn: stage
+
+	column category
+		dataType: string
+		lineageTag: b65062c1-775f-42f4-b28e-671a4bc23314
+		summarizeBy: none
+		sourceColumn: category
+
+	column metric_count
+		dataType: int64
+		isHidden
+		lineageTag: ef7ff2a5-fb78-4897-b561-cd33a7d559c5
+		summarizeBy: none
+		sourceColumn: metric_count
+
+	column denominator
+		dataType: int64
+		isHidden
+		lineageTag: edf96a61-a57f-4aa3-9680-3b4a52340ef2
+		summarizeBy: none
+		sourceColumn: denominator
+
+	column rate
+		dataType: double
+		isHidden
+		lineageTag: da226bbd-6e72-4fe1-99b4-35402341f824
+		summarizeBy: none
+		sourceColumn: rate
+
+	column IsViewAndPurchaseOverlap
+		dataType: boolean
+		lineageTag: 213adca6-2222-488b-a28e-7af53b4c50fa
+		summarizeBy: none
+		sourceColumn: IsViewAndPurchaseOverlap
+
+	partition ItemIdentifierEvidence = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage04b_01, each List.Contains({"coverage", "id_format", "id_overlap"}, [section])),
+				    Projected = Table.SelectColumns(Rows, {"section", "stage", "category", "metric_count", "denominator", "rate"}),
+				    Enriched = Table.AddColumn(Projected, "IsViewAndPurchaseOverlap", each [section] = "id_overlap" and List.ContainsAll(Text.Split([category], "|"), {"view_item", "purchase"}), type logical)
+				in
+				    PQGrain(Enriched, {"section", "stage", "category"}, {"section", "category"}, "ItemIdentifierEvidence")
+
+	annotation PBI_ResultType = Table
+

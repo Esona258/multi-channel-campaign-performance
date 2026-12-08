@@ -1,0 +1,307 @@
+table ComparableCoverage
+	lineageTag: d708c76c-4cb5-48e7-955f-6c87d0a4db27
+
+	/// Comparable acquired IDs in one monthly original-label cohort.
+	measure 'Executive Monthly 14d Acquired IDs' =
+			VAR SelectedMonth = SELECTEDVALUE ( DimCohort[MonthKey] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( SelectedMonth ) && SelectedMonth <> "all_months",
+			        CALCULATE (
+			            SELECTEDVALUE ( ComparableCoverage[acquired_ids] ),
+			            FILTER (
+			                ALL ( ComparableCoverage ),
+			                ComparableCoverage[MonthKey] = SelectedMonth && ComparableCoverage[approach] = "original_full_period"
+			            )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 01 Executive Overview
+		lineageTag: 7871c6d9-1011-41c0-9979-913dc907e05e
+
+	/// Observed purchasers in one monthly original-label cohort.
+	measure 'Executive Monthly 14d Purchasers' =
+			VAR SelectedMonth = SELECTEDVALUE ( DimCohort[MonthKey] )
+			RETURN
+			    IF (
+			        NOT ISBLANK ( SelectedMonth ) && SelectedMonth <> "all_months",
+			        CALCULATE (
+			            SELECTEDVALUE ( ComparableCoverage[observed_purchasers] ),
+			            FILTER (
+			                ALL ( ComparableCoverage ),
+			                ComparableCoverage[MonthKey] = SelectedMonth && ComparableCoverage[approach] = "original_full_period"
+			            )
+			        )
+			    )
+		formatString: #,0
+		displayFolder: 01 Executive Overview
+		lineageTag: b0a5d485-c1b0-4867-8967-f4cf70673789
+
+	/// Original Phase 1 IDs before complete-follow-up exclusions.
+	measure 'Comparable Phase 1 IDs' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(ComparableCoverage) = 1, SELECTEDVALUE(ComparableCoverage[phase_1_acquired_ids])),
+			        KEEPFILTERS(ComparableCoverage[approach] = "original_full_period"),
+			        TREATAS(VALUES(DimCohort[MonthKey]), ComparableCoverage[MonthKey])
+			    )
+			)
+		formatString: #,0
+		displayFolder: 02 Marketing Performance\Coverage
+		lineageTag: 39a285ce-dd75-4c4f-9dd0-8fa8593eb8c4
+
+	/// IDs included in the comparable cohort.
+	measure 'Comparable Included IDs' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(ComparableCoverage) = 1, SELECTEDVALUE(ComparableCoverage[included_acquired_ids])),
+			        KEEPFILTERS(ComparableCoverage[approach] = "original_full_period"),
+			        TREATAS(VALUES(DimCohort[MonthKey]), ComparableCoverage[MonthKey])
+			    )
+			)
+		formatString: #,0
+		displayFolder: 02 Marketing Performance\Coverage
+		lineageTag: ef40a6cc-bb18-4e27-922c-b02f00eed7d1
+
+	/// IDs excluded by the UTC coverage and follow-up constraints.
+	measure 'Comparable Excluded IDs' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(ComparableCoverage) = 1, SELECTEDVALUE(ComparableCoverage[excluded_acquired_ids])),
+			        KEEPFILTERS(ComparableCoverage[approach] = "original_full_period"),
+			        TREATAS(VALUES(DimCohort[MonthKey]), ComparableCoverage[MonthKey])
+			    )
+			)
+		formatString: #,0
+		displayFolder: 02 Marketing Performance\Coverage
+		lineageTag: 8f371224-cf0a-4eb2-996c-ba7786e1da0d
+
+	/// IDs excluded by the leading UTC buffer.
+	measure 'Comparable Leading Buffer Exclusions' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(ComparableCoverage) = 1, SELECTEDVALUE(ComparableCoverage[excluded_leading_utc_buffer_ids])),
+			        KEEPFILTERS(ComparableCoverage[approach] = "original_full_period"),
+			        TREATAS(VALUES(DimCohort[MonthKey]), ComparableCoverage[MonthKey])
+			    )
+			)
+		formatString: #,0
+		displayFolder: 02 Marketing Performance\Coverage
+		lineageTag: 6d028ed4-731d-434a-87be-a524a19976bb
+
+	/// IDs excluded for insufficient follow-up.
+	measure 'Comparable Follow-up Exclusions' =
+			IF(
+			    HASONEVALUE(DimCohort[MonthKey]),
+			    CALCULATE(
+			        IF(COUNTROWS(ComparableCoverage) = 1, SELECTEDVALUE(ComparableCoverage[excluded_insufficient_follow_up_ids])),
+			        KEEPFILTERS(ComparableCoverage[approach] = "original_full_period"),
+			        TREATAS(VALUES(DimCohort[MonthKey]), ComparableCoverage[MonthKey])
+			    )
+			)
+		formatString: #,0
+		displayFolder: 02 Marketing Performance\Coverage
+		lineageTag: 979c70da-aef0-495d-8cdd-ad87f5b889c3
+
+	/// Original-label comparable observed purchasers divided by acquired IDs in the one monthly cohort.
+	measure 'Executive Monthly 14d Purchaser Rate' = DIVIDE([Executive Monthly 14d Purchasers], [Executive Monthly 14d Acquired IDs])
+		formatString: 0.00%
+		displayFolder: 01 Executive Overview
+		lineageTag: 23c12d42-b105-4c0d-862d-a4ba5ce18307
+
+	column row_type
+		dataType: string
+		isHidden
+		lineageTag: 6d5e8238-f249-4c36-bc8f-50d86dbd0a16
+		summarizeBy: none
+		sourceColumn: row_type
+
+	column cohort_month
+		dataType: string
+		lineageTag: 4fdffa38-3d3a-40d7-b301-9db090c98e5f
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+	column approach
+		dataType: string
+		lineageTag: 28512637-795e-4bd0-bc1e-07890da6ec3e
+		summarizeBy: none
+		sourceColumn: approach
+
+	column pair_status
+		dataType: string
+		lineageTag: 2ebc5b2a-34ff-4226-a8e7-f43cc03af45f
+		summarizeBy: none
+		sourceColumn: pair_status
+
+	column source_status
+		dataType: string
+		lineageTag: a1a4e2bd-4404-4749-b87a-82f287974669
+		summarizeBy: none
+		sourceColumn: source_status
+
+	column first_user_source
+		dataType: string
+		lineageTag: 5eb46e81-7bb5-4e5d-97a0-d2bbf4762f44
+		summarizeBy: none
+		sourceColumn: first_user_source
+
+	column medium_status
+		dataType: string
+		lineageTag: 8858978a-9c71-4d95-b0ce-8146ab620543
+		summarizeBy: none
+		sourceColumn: medium_status
+
+	column first_user_medium
+		dataType: string
+		lineageTag: 0e1bb49a-af21-43a6-be9a-052ba4b5d431
+		summarizeBy: none
+		sourceColumn: first_user_medium
+
+	column acquired_ids
+		dataType: int64
+		isHidden
+		lineageTag: 06e1c840-7031-4767-bb4d-86af9e8aeb00
+		summarizeBy: none
+		sourceColumn: acquired_ids
+
+	column observed_purchasers
+		dataType: int64
+		isHidden
+		lineageTag: 9c35621b-ee5a-48f9-9ae5-148ffb414858
+		summarizeBy: none
+		sourceColumn: observed_purchasers
+
+	column observed_14_day_purchaser_rate_pct
+		dataType: double
+		isHidden
+		lineageTag: 99eea8c1-7439-4f42-8dcf-6eef4e711e7b
+		summarizeBy: none
+		sourceColumn: observed_14_day_purchaser_rate_pct
+
+	column purchase_events
+		dataType: int64
+		isHidden
+		lineageTag: cb2175ad-a30a-4e81-9ae6-85c739329a9e
+		summarizeBy: none
+		sourceColumn: purchase_events
+
+	column recorded_purchase_event_revenue_usd
+		dataType: double
+		isHidden
+		lineageTag: 98416b8c-5259-4725-a176-a4890c44b9c5
+		summarizeBy: none
+		sourceColumn: recorded_purchase_event_revenue_usd
+
+	column recorded_usd_per_acquired_id
+		dataType: double
+		isHidden
+		lineageTag: 4e4e36b7-afde-473c-b713-d6e50fc95cee
+		summarizeBy: none
+		sourceColumn: recorded_usd_per_acquired_id
+
+	column recorded_usd_per_observed_purchaser
+		dataType: double
+		isHidden
+		lineageTag: eff44a0e-7119-412e-b05b-3e1b4e8b3993
+		summarizeBy: none
+		sourceColumn: recorded_usd_per_observed_purchaser
+
+	column phase_1_acquired_ids
+		dataType: int64
+		isHidden
+		lineageTag: bdf7b62b-aecc-4d0d-9ee6-22636870c79a
+		summarizeBy: none
+		sourceColumn: phase_1_acquired_ids
+
+	column included_acquired_ids
+		dataType: int64
+		isHidden
+		lineageTag: b3bb7e8a-a6bf-4b36-9c8e-1783ac943e50
+		summarizeBy: none
+		sourceColumn: included_acquired_ids
+
+	column excluded_acquired_ids
+		dataType: int64
+		isHidden
+		lineageTag: cc28a5f9-3e98-408d-ad65-b7b5dd8368ce
+		summarizeBy: none
+		sourceColumn: excluded_acquired_ids
+
+	column excluded_leading_utc_buffer_ids
+		dataType: int64
+		isHidden
+		lineageTag: c2af84e7-949b-4bdf-83fb-0d2ef7e06839
+		summarizeBy: none
+		sourceColumn: excluded_leading_utc_buffer_ids
+
+	column excluded_insufficient_follow_up_ids
+		dataType: int64
+		isHidden
+		lineageTag: 456e4947-56e4-4fa9-ad43-7c3374a158e8
+		summarizeBy: none
+		sourceColumn: excluded_insufficient_follow_up_ids
+
+	column expected_14_day_purchasers
+		dataType: int64
+		isHidden
+		lineageTag: 7ff4fb27-13d3-472d-b867-7c737b02435e
+		summarizeBy: none
+		sourceColumn: expected_14_day_purchasers
+
+	column expected_14_day_purchase_events
+		dataType: int64
+		isHidden
+		lineageTag: 2d03a5fa-e37c-43d7-b8a7-b4a14c2bd5cf
+		summarizeBy: none
+		sourceColumn: expected_14_day_purchase_events
+
+	column expected_14_day_recorded_usd
+		dataType: double
+		isHidden
+		lineageTag: af5346a2-cbb6-42fb-b4f8-4c30b25d7887
+		summarizeBy: none
+		sourceColumn: expected_14_day_recorded_usd
+
+	column coverage_counts_reconcile
+		dataType: boolean
+		lineageTag: 67a8d044-18c5-4896-8ee5-031b8487c9d1
+		summarizeBy: none
+		sourceColumn: coverage_counts_reconcile
+
+	column all_approaches_reconcile
+		dataType: boolean
+		lineageTag: 3b1471e6-95da-4ce9-8111-686b4a6a9739
+		summarizeBy: none
+		sourceColumn: all_approaches_reconcile
+
+	column MonthKey
+		dataType: string
+		lineageTag: 0978a325-53e2-4936-856f-100fc06d9649
+		summarizeBy: none
+		sourceColumn: MonthKey
+
+	column CohortScope
+		dataType: string
+		isHidden
+		lineageTag: 1f100ebf-3e52-4bdc-bb41-85910b2487ee
+		summarizeBy: none
+		sourceColumn: CohortScope
+
+	partition ComparableCoverage = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage03e, each List.Contains({"reconciliation"}, [row_type])),
+				    Projected = Table.SelectColumns(Rows, {"row_type", "cohort_month", "approach", "pair_status", "source_status", "first_user_source", "medium_status", "first_user_medium", "acquired_ids", "observed_purchasers", "observed_14_day_purchaser_rate_pct", "purchase_events", "recorded_purchase_event_revenue_usd", "recorded_usd_per_acquired_id", "recorded_usd_per_observed_purchaser", "phase_1_acquired_ids", "included_acquired_ids", "excluded_acquired_ids", "excluded_leading_utc_buffer_ids", "excluded_insufficient_follow_up_ids", "expected_14_day_purchasers", "expected_14_day_purchase_events", "expected_14_day_recorded_usd", "coverage_counts_reconcile", "all_approaches_reconcile"}),
+				    Cohorts = PQCohort(Projected, "cohort_month"),
+				    Approaches = PQMatch(Cohorts, "approach", DimApproach14, "Approach", "ComparableCoverage")
+				in
+				    PQGrain(Approaches, {"approach", "MonthKey"}, {"approach", "MonthKey"}, "ComparableCoverage")
+
+	annotation PBI_ResultType = Table
+

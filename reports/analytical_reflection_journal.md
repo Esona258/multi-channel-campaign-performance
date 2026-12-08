@@ -63,3 +63,43 @@ This journal records how the questions and interpretations developed across Phas
 **Documented discovery.** Early-window attribution labels changed for 92.33% of returning IDs and 9.71% of non-returning IDs compared with the original labels.
 
 **Reflection.** Comparing channel rates without checking who moved between groups could mistake a measurement pattern for a difference in consumer behaviour. The attribution methods help show where the interpretation depends on the recorded evidence.
+
+## Power BI Stage 1 · Diagnosing a bulk TMDL import
+
+**Problem.** The batch script for the Power Query import blocked Preview. The Problems panel showed 29 instances of “Finished parsing but more tokens remain,” each at a `PBI_ResultType` annotation after a named M expression.
+
+**Diagnosis and fix.** The undelimited M bodies and their annotations used the same indentation. The parser read the annotation as part of the M body and encountered extra tokens after the expression was complete. I checked Microsoft's TMDL syntax and applied explicit triple-backtick boundaries to all 29 named expressions and 25 partition sources. The annotations sat outside the M blocks. A text comparison confirmed that all 54 M bodies and the table definitions retained their original content. [Microsoft TMDL expression syntax](https://learn.microsoft.com/en-us/analysis-services/tmdl/tmdl-overview#expressions)
+
+**Evidence.** The independent CSV rerun checked 53,069 rows and reproduced all 784 passing export checks. In Power BI Desktop, the corrected script cleared all 29 errors, Preview reported zero problems, and Apply created all 25 tables. Refresh completed and all five rows in `Stage1Checks` returned True.
+
+**Interview takeaway.** Explain how the repeated line pattern isolated a single failure at the boundary between TMDL metadata and embedded M. Then describe what each check established. Preview checked the script in Desktop, Apply created the model objects, and Refresh exercised both the M queries and their reconciliation checks against the approved files.
+
+## Power BI Stage 3 · Applying measures in dependency order
+
+**Problem.** Power BI Desktop reported 97 unresolved names when validating the Stage 3 script against a model with 25 tables, 15 relationships, 30 expressions and zero measures. The errors pointed to references such as the numerator and denominator in the executive purchaser rate.
+
+**Diagnosis and fix.** I matched all 97 diagnostics to exact declarations and built a dependency graph of all 174 measures. It had 97 direct dependencies, with no missing targets or cycles. The single batch exposed references before their targets were available to Desktop validation. The longest chain ran from daily acquired IDs through the all-category denominator to acquisition share. Applying the measures in three batches of 124, 49 and one resolved that chain and kept every calculation and definition intact. [Measure dependency graph](../dashboard/measures/measure_dependencies.csv)
+
+**Evidence.** Desktop applied all 174 measures and cleared all 97 reference errors. DAX Query View passed 157 of 157 totals and rates checks, 21 of 21 filter propagation and isolation checks, and 22 of 22 ambiguous selection, blank and zero checks.
+
+**Interview takeaway.** Describe how matching errors to a dependency graph distinguished a deployment-order issue from an error in the business calculation. The filter and blank checks mattered alongside total reconciliation because an apparently correct number can still be wrong for the selected cohort or approach.
+
+## Power BI Stage 4 · Recovering the project and constructing the report
+
+**Problem.** The PBIP Save As left a complete semantic model export with the report folder nested inside it and no project entry point. The report's relative model reference therefore resolved to a missing directory. The longest observed path was below the Windows default limit. The export was in OneDrive, but the evidence did not establish why the save produced that layout.
+
+**Recovery.** I copied the exported files into sibling report and semantic model folders in a separate local working directory, preserved the relative reference, and created the project shortcut against Microsoft's PBIP schema. All 54 copied files matched the partial export byte for byte. The recovered project retained 25 tables, 15 relationships, 174 measures and 30 expressions, including the original repository parameter. Power BI Desktop opened the recovered project and loaded the canvas and model. [Microsoft project format](https://learn.microsoft.com/en-us/power-bi/developer/projects/projects-overview)
+
+**Programmatic authoring.** I backed up the report, then used enhanced PBIR to build one Executive Overview pilot with native visuals and the approved theme. Desktop rendered the pilot, and its displayed rates and USD matched the analytical results. The full build reused the same report patterns for the four remaining pages. It added explicit visual bindings and local filter interactions while preserving the semantic model. The pilot feedback also exposed a presentation dependency: a correct count measure can still be abbreviated by a card's visual display units.
+
+**Interview takeaway.** Explain the difference between recovering a broken project reference, validating the model, and checking what users actually see. File and schema checks establish structure and bindings. Desktop checks establish rendering, selection behaviour, navigation and readability. The staged pilot made it possible to validate each layer before extending the report.
+
+## Power BI Stage 4 · Resolving visual rendering issues and closing acceptance
+
+**Desktop feedback.** The first full review exposed clipped labels, excessive horizontal scrolling, apparently empty journey and item-format visuals, and totals in contexts that called for separate denominators. The approved Executive Overview provided a readability benchmark.
+
+**Diagnosis and targeted corrections.** The page-view tables had the intended fields and cohort route, and the approved exports supplied one valid row per segment for each selectable cohort. The exact cause of the blank appearance was not confirmed in Desktop. I replaced those tables with native bar charts using the validated measures and explicit page-view filters. I also put the three monthly repeat comparisons in one chart, surfaced the chronology exceptions in a card, fitted all six item-format combinations in one table, and removed the redundant acquisition denominator column from the visible ranking. Desktop had discarded the earlier table-total property. Using the native `total.totals` setting addressed that formatting mismatch. The edits preserved cohort boundaries, navigation and both retention bookmark definitions.
+
+**Acceptance.** Final Desktop visual acceptance passed and all five pages were approved. The isolated, cache-free PBIP refreshed successfully after configuring `RepositoryPath`. The dashboard displayed the expected figures, all five `Stage1Checks` returned `True`, and Data Quality showed 784 passed and zero failed. The published definition retains a portable parameter placeholder. Separately recorded visual-interaction, bookmark and accessibility checks remain outstanding. [Desktop acceptance and refresh guide](../dashboard/README.md)
+
+**Interview takeaway.** A validated measure, a valid visual file and a readable report answer different questions. Use source rows and filter context to diagnose a blank display, then test the corrected visual in Desktop. Preserve analytical definitions while changing the presentation.

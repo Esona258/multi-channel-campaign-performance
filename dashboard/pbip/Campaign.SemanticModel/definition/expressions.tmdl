@@ -1,0 +1,619 @@
+/// Root folder of the campaign analytics repository
+expression RepositoryPath = "C:\ReplaceWithRepositoryRoot" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: fbcf9e3b-b233-47d3-a450-d777847ca765
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression PQReadCsv =
+		(relativePath as text, schema as list) as table =>
+		let
+		    FilePath = Text.TrimEnd(RepositoryPath, {"\", "/"}) & "\" & Text.Replace(relativePath, "/", "\"),
+		    Raw = Csv.Document(File.Contents(FilePath), [Delimiter=",", Columns=List.Count(schema), Encoding=65001, QuoteStyle=QuoteStyle.Csv, ExtraValues=ExtraValues.Error]),
+		    Headers = Table.PromoteHeaders(Raw, [PromoteAllScalars=true, Culture="en-US"]),
+		    Expected = List.Transform(schema, each _{0}),
+		    Checked = if Table.ColumnNames(Headers) = Expected then Headers
+		              else error Error.Record("CSV schema", relativePath, [Expected=Expected, Actual=Table.ColumnNames(Headers)]),
+		    Nulls = Table.ReplaceValue(Checked, "", null, Replacer.ReplaceValue, Expected),
+		    // Reject fractional values before Int64 conversion can round them.
+		    Integers = List.Select(schema, each List.Count(_) = 3),
+		    StrictIntegers = Table.TransformColumns(Nulls, List.Transform(Integers, (spec) =>
+		        {spec{0}, (value) =>
+		            if value = null then null
+		            else let Digits = if Text.StartsWith(value, "-") then Text.Range(value, 1) else value
+		                 in if Digits <> "" and Text.Select(Digits, {"0".."9"}) = Digits
+		                    then Int64.From(value, "en-US")
+		                    else error Error.Record("Expected integer", spec{0}, value),
+		         Int64.Type})),
+		    Typed = Table.TransformColumnTypes(StrictIntegers, List.Transform(schema, each List.FirstN(_, 2)), "en-US"),
+		    Bad = Table.FirstN(Table.SelectRowsWithErrors(Typed, Expected), 1)
+		in
+		    if Table.IsEmpty(Bad) then Typed else error Error.Record("CSV types", relativePath, "Invalid value for an explicit column type.")
+	lineageTag: 54cf1348-f5f2-430d-b756-90faf0e12b94
+
+	annotation PBI_ResultType = Function
+
+expression PQAllowed =
+		(input as table, column as text, allowed as list, label as text) as table =>
+		let
+		    Unexpected = List.Difference(List.Distinct(Table.Column(input, column)), allowed)
+		in
+		    if List.IsEmpty(Unexpected) then input
+		    else error Error.Record("Unexpected scope", label, [Column=column, Values=Unexpected])
+	lineageTag: aeefa51f-aea8-44dd-b395-342a193ee9aa
+
+	annotation PBI_ResultType = Function
+
+expression PQGrain =
+		(input as table, keys as list, requiredKeys as list, label as text) as table =>
+		let
+		    KeyRows = Table.SelectColumns(input, keys),
+		    Missing = Table.FirstN(Table.SelectRows(KeyRows, (row) =>
+		        List.AnyTrue(List.Transform(requiredKeys, each Record.Field(row, _) = null))), 1),
+		    Duplicates = Table.SelectRows(
+		        Table.Group(KeyRows, keys, {{"RowsAtGrain", each Table.RowCount(_), Int64.Type}}),
+		        each [RowsAtGrain] > 1)
+		in
+		    if Table.IsEmpty(input) then error Error.Record("Empty table", label, keys)
+		    else if not Table.IsEmpty(Missing) then error Error.Record("Null key", label, Missing)
+		    else if not Table.IsEmpty(Duplicates) then error Error.Record("Duplicate grain", label, Duplicates)
+		    else input
+	lineageTag: ced6806c-a2a4-4c22-b9ee-164537c77569
+
+	annotation PBI_ResultType = Function
+
+expression PQMatch =
+		(input as table, key as text, dimension as table, dimensionKey as text, label as text) as table =>
+		let
+		    Unmatched = List.Difference(List.Distinct(Table.Column(input, key)), Table.Column(dimension, dimensionKey))
+		in
+		    if List.IsEmpty(Unmatched) then input
+		    else error Error.Record("Unmatched dimension key", label, [Column=key, Values=Unmatched])
+	lineageTag: b77f6ac5-f6fa-4eef-a854-369cbb6a1287
+
+	annotation PBI_ResultType = Function
+
+expression PQCategoryColumns = {"pair_status", "source_status", "first_user_source", "medium_status", "first_user_medium"}
+	lineageTag: 322c6fb5-1d0d-48a6-aaa2-94bd5fa8b69a
+
+	annotation PBI_ResultType = List
+
+expression PQCategoryKey =
+		(input as table) as table =>
+		    Table.AddColumn(input, "CategoryKey", (row) =>
+		        Binary.ToText(Json.FromValue(List.Transform(PQCategoryColumns, each Record.Field(row, _))),
+		                      BinaryEncoding.Hex), type text)
+	lineageTag: 5b9baa55-d5d4-430a-a2a1-054215309d9a
+
+	annotation PBI_ResultType = Function
+
+expression PQCohort =
+		(input as table, column as text) as table =>
+		let
+		    Key = Table.AddColumn(input, "MonthKey", each Record.Field(_, column), type text),
+		    Scope = Table.AddColumn(Key, "CohortScope", each if [MonthKey] = "all_months" then "Pooled" else "Monthly", type text)
+		in
+		    PQMatch(Scope, "MonthKey", DimCohort, "MonthKey", column)
+	lineageTag: 98b96b6b-f408-49e0-9de5-47daa269c63a
+
+	annotation PBI_ResultType = Function
+
+expression Stage01b =
+		PQReadCsv("data/analysis/01b_first_touch_anomaly_validation.csv", {
+		    {"first_touch_class", type text},
+		        {"classified_ids", Int64.Type, true},
+		        {"chronology_exception_ids", Int64.Type, true},
+		        {"min_gap_micros", Int64.Type, true},
+		        {"max_gap_micros", Int64.Type, true},
+		        {"avg_gap_micros", type number}
+		})
+	lineageTag: c9c3b015-0e9e-459c-b2df-871dc369771b
+
+	annotation PBI_ResultType = Table
+
+expression Stage02a =
+		let
+		    Source = PQReadCsv("data/analysis/02a_acquisition_by_source_medium.csv", {
+		        {"row_type", type text},
+		        {"pair_status", type text},
+		        {"source_status", type text},
+		        {"first_user_source", type text},
+		        {"medium_status", type text},
+		        {"first_user_medium", type text},
+		        {"newly_acquired_users", Int64.Type, true},
+		        {"acquisition_share_pct", type number},
+		        {"acquisition_rank", Int64.Type, true},
+		        {"eligible_users", Int64.Type, true},
+		        {"grouped_users", Int64.Type, true},
+		        {"expected_eligible_users", Int64.Type, true},
+		        {"reconciliation_difference", Int64.Type, true},
+		        {"counts_reconcile", type logical}
+		    }),
+		    Checked = PQAllowed(Source, "row_type", {"category", "reconciliation"}, "Stage02a")
+		in
+		    Checked
+	lineageTag: a881db8b-c1ab-4aaa-93ba-4252505c66ae
+
+	annotation PBI_ResultType = Table
+
+expression Stage02b =
+		let
+		    Source = PQReadCsv("data/analysis/02b_daily_acquisition_trends.csv", {
+		        {"acquisition_date", type date},
+		        {"row_type", type text},
+		        {"export_coverage_status", type text},
+		        {"pair_status", type text},
+		        {"source_status", type text},
+		        {"first_user_source", type text},
+		        {"medium_status", type text},
+		        {"first_user_medium", type text},
+		        {"newly_acquired_users", Int64.Type, true},
+		        {"daily_total_acquisition", Int64.Type, true},
+		        {"daily_acquisition_share_pct", type number},
+		        {"period_distinct_users", Int64.Type, true},
+		        {"period_daily_users", Int64.Type, true},
+		        {"period_category_users", Int64.Type, true},
+		        {"expected_period_users", Int64.Type, true},
+		        {"categories_match_02a", type logical},
+		        {"reconciliation_difference", Int64.Type, true},
+		        {"counts_reconcile", type logical}
+		    }),
+		    Checked = PQAllowed(Source, "row_type", {"category", "daily_total"}, "Stage02b")
+		in
+		    Checked
+	lineageTag: 52f14df6-50c5-48ae-8a46-87f1f554856e
+
+	annotation PBI_ResultType = Table
+
+expression Stage03a =
+		let
+		    Source = PQReadCsv("data/analysis/03a_acquisition_group_purchase_outcomes.csv", {
+		        {"row_type", type text},
+		        {"pair_status", type text},
+		        {"source_status", type text},
+		        {"first_user_source", type text},
+		        {"medium_status", type text},
+		        {"first_user_medium", type text},
+		        {"newly_acquired_ids", Int64.Type, true},
+		        {"ids_with_purchase_event", Int64.Type, true},
+		        {"purchase_event_count", Int64.Type, true},
+		        {"linked_purchase_event_count", Int64.Type, true},
+		        {"excluded_pre_first_touch_purchase_events", Int64.Type, true},
+		        {"excluded_unusable_timestamp_purchase_events", Int64.Type, true},
+		        {"purchase_events_missing_usable_transaction_id", Int64.Type, true},
+		        {"purchase_events_with_usable_transaction_id", Int64.Type, true},
+		        {"distinct_usable_transaction_ids", Int64.Type, true},
+		        {"purchase_events_missing_structured_usd_revenue", Int64.Type, true},
+		        {"purchase_events_with_invalid_structured_usd_revenue", Int64.Type, true},
+		        {"purchase_events_with_usable_structured_usd_revenue", Int64.Type, true},
+		        {"purchase_events_with_zero_structured_usd_revenue", Int64.Type, true},
+		        {"recorded_purchase_event_revenue_usd", type number},
+		        {"observed_purchaser_rate_pct", type number},
+		        {"purchase_events_per_acquired_id", type number},
+		        {"structured_usd_revenue_coverage", type text},
+		        {"purchase_event_counts_reconcile", type logical},
+		        {"transaction_id_counts_reconcile", type logical},
+		        {"usd_revenue_counts_reconcile", type logical},
+		        {"expected_acquired_ids", Int64.Type, true},
+		        {"acquisition_reconciliation_difference", Int64.Type, true},
+		        {"acquisition_counts_reconcile", type logical},
+		        {"observed_acquisition_categories", Int64.Type, true},
+		        {"acquisition_category_counts_match_02a", type logical},
+		        {"category_purchase_counts_reconcile", type logical},
+		        {"chronology_exception_ids", Int64.Type, true},
+		        {"chronology_exception_count_matches_02a", type logical},
+		        {"pre_first_touch_purchase_events_for_chronology_exceptions", Int64.Type, true}
+		    }),
+		    Checked = PQAllowed(Source, "row_type", {"category", "reconciliation"}, "Stage03a")
+		in
+		    Checked
+	lineageTag: f657f99b-e3a9-495b-b6d1-beaabfb51df5
+
+	annotation PBI_ResultType = Table
+
+expression Stage03c =
+		let
+		    Source = PQReadCsv("data/analysis/03c_attribution_conflict_timing.csv", {
+		        {"row_type", type text},
+		        {"pair_status", type text},
+		        {"source_status", type text},
+		        {"first_user_source", type text},
+		        {"medium_status", type text},
+		        {"first_user_medium", type text},
+		        {"conflict_location", type text},
+		        {"earliest_session_order", type text},
+		        {"earliest_session_pair_status", type text},
+		        {"earliest_complete_pair_status", type text},
+		        {"earliest_complete_pair_source", type text},
+		        {"earliest_complete_pair_medium", type text},
+		        {"conflicting_ids", Int64.Type, true},
+		        {"ids_within_and_across", Int64.Type, true},
+		        {"ids_within_only_observed", Int64.Type, true},
+		        {"ids_across_only_observed", Int64.Type, true},
+		        {"ids_not_locatable_in_sessions", Int64.Type, true},
+		        {"ids_with_identifiable_earliest_session_pair", Int64.Type, true},
+		        {"ids_with_tied_earliest_sessions", Int64.Type, true},
+		        {"ids_with_attribution_without_session", Int64.Type, true},
+		        {"ids_with_untimed_attribution", Int64.Type, true},
+		        {"ids_with_untimed_sessions", Int64.Type, true},
+		        {"ids_with_timed_conflict", Int64.Type, true},
+		        {"ids_without_timed_conflict", Int64.Type, true},
+		        {"min_hours_to_observable_conflict", type number},
+		        {"avg_hours_to_observable_conflict", type number},
+		        {"max_hours_to_observable_conflict", type number},
+		        {"expected_conflicting_ids", Int64.Type, true},
+		        {"reconciliation_difference", Int64.Type, true},
+		        {"counts_reconcile", type logical}
+		    }),
+		    Checked = PQAllowed(Source, "row_type", {"category", "diagnostic_breakdown", "reconciliation"}, "Stage03c")
+		in
+		    Checked
+	lineageTag: 43a44a37-97a2-495a-85cc-30e6eca01705
+
+	annotation PBI_ResultType = Table
+
+expression Stage03d =
+		let
+		    Source = PQReadCsv("data/analysis/03d_attribution_sensitivity_analysis.csv", {
+		        {"row_type", type text},
+		        {"approach", type text},
+		        {"pair_status", type text},
+		        {"source_status", type text},
+		        {"first_user_source", type text},
+		        {"medium_status", type text},
+		        {"first_user_medium", type text},
+		        {"original_pair_status", type text},
+		        {"original_source_status", type text},
+		        {"original_first_user_source", type text},
+		        {"original_medium_status", type text},
+		        {"original_first_user_medium", type text},
+		        {"transition_reason", type text},
+		        {"acquired_ids", Int64.Type, true},
+		        {"observed_purchasers", Int64.Type, true},
+		        {"observed_purchaser_rate_pct", type number},
+		        {"purchase_events", Int64.Type, true},
+		        {"recorded_purchase_event_revenue_usd", type number},
+		        {"recorded_usd_per_acquired_id", type number},
+		        {"recorded_usd_per_observed_purchaser", type number},
+		        {"reassigned_ids", Int64.Type, true},
+		        {"approach_totals_reconcile", type logical},
+		        {"original_categories_match_02a_and_03a", type logical},
+		        {"diagnostic_conflicting_ids", Int64.Type, true},
+		        {"identifiable_earliest_session_ids", Int64.Type, true},
+		        {"agreement_reassignments", Int64.Type, true},
+		        {"discrepant_pair_ids", Int64.Type, true},
+		        {"identifiable_session_ids_without_comparable_complete_pair", Int64.Type, true},
+		        {"ordering_unverifiable_ids", Int64.Type, true},
+		        {"unresolved_conflicting_ids", Int64.Type, true},
+		        {"earliest_complete_recorded_ids", Int64.Type, true},
+		        {"earliest_complete_google_organic_ids", Int64.Type, true},
+		        {"earliest_complete_direct_none_ids", Int64.Type, true},
+		        {"earliest_complete_google_cpc_ids", Int64.Type, true},
+		        {"earliest_complete_store_referral_ids", Int64.Type, true},
+		        {"alternative_evidence_reconciles_to_03c", type logical}
+		    }),
+		    Checked = PQAllowed(Source, "row_type", {"category", "reconciliation", "transition"}, "Stage03d")
+		in
+		    Checked
+	lineageTag: 2a3e6dc3-6625-42fc-a94f-121b3957b985
+
+	annotation PBI_ResultType = Table
+
+expression Stage03e =
+		let
+		    Source = PQReadCsv("data/analysis/03e_equal_follow_up_purchase_outcomes.csv", {
+		        {"row_type", type text},
+		        {"cohort_month", type text},
+		        {"approach", type text},
+		        {"pair_status", type text},
+		        {"source_status", type text},
+		        {"first_user_source", type text},
+		        {"medium_status", type text},
+		        {"first_user_medium", type text},
+		        {"acquired_ids", Int64.Type, true},
+		        {"observed_purchasers", Int64.Type, true},
+		        {"observed_14_day_purchaser_rate_pct", type number},
+		        {"purchase_events", Int64.Type, true},
+		        {"recorded_purchase_event_revenue_usd", type number},
+		        {"recorded_usd_per_acquired_id", type number},
+		        {"recorded_usd_per_observed_purchaser", type number},
+		        {"phase_1_acquired_ids", Int64.Type, true},
+		        {"included_acquired_ids", Int64.Type, true},
+		        {"excluded_acquired_ids", Int64.Type, true},
+		        {"excluded_leading_utc_buffer_ids", Int64.Type, true},
+		        {"excluded_insufficient_follow_up_ids", Int64.Type, true},
+		        {"expected_14_day_purchasers", Int64.Type, true},
+		        {"expected_14_day_purchase_events", Int64.Type, true},
+		        {"expected_14_day_recorded_usd", type number},
+		        {"coverage_counts_reconcile", type logical},
+		        {"all_approaches_reconcile", type logical}
+		    }),
+		    Checked = PQAllowed(Source, "row_type", {"category", "reconciliation"}, "Stage03e")
+		in
+		    Checked
+	lineageTag: 2e640f9f-f210-467a-9a20-12d2dfc0cfa8
+
+	annotation PBI_ResultType = Table
+
+expression Stage03f =
+		let
+		    Source = PQReadCsv("data/analysis/03f_transaction_and_revenue_quality.csv", {
+		        {"row_type", type text},
+		        {"approach", type text},
+		        {"pair_status", type text},
+		        {"source_status", type text},
+		        {"first_user_source", type text},
+		        {"medium_status", type text},
+		        {"first_user_medium", type text},
+		        {"acquired_ids", Int64.Type, true},
+		        {"observed_purchasers", Int64.Type, true},
+		        {"purchase_events", Int64.Type, true},
+		        {"usable_transaction_id_events", Int64.Type, true},
+		        {"missing_transaction_id_events", Int64.Type, true},
+		        {"blank_transaction_id_events", Int64.Type, true},
+		        {"placeholder_transaction_id_events", Int64.Type, true},
+		        {"distinct_usable_transaction_ids", Int64.Type, true},
+		        {"repeated_transaction_ids", Int64.Type, true},
+		        {"excess_purchase_event_occurrences", Int64.Type, true},
+		        {"purchase_events_with_repeated_usable_id", Int64.Type, true},
+		        {"repeated_ids_across_owners", Int64.Type, true},
+		        {"repeated_ids_across_categories", Int64.Type, true},
+		        {"repeated_ids_with_consistent_usable_usd", Int64.Type, true},
+		        {"repeated_ids_with_conflicting_usable_usd", Int64.Type, true},
+		        {"repeated_ids_with_incomplete_usable_usd", Int64.Type, true},
+		        {"missing_usd_events", Int64.Type, true},
+		        {"invalid_usd_events", Int64.Type, true},
+		        {"zero_usd_events", Int64.Type, true},
+		        {"usable_usd_events", Int64.Type, true},
+		        {"recorded_purchase_event_revenue_usd", type number},
+		        {"recorded_usd_with_unusable_transaction_id", type number},
+		        {"recorded_usd_with_repeated_transaction_id", type number},
+		        {"recorded_usd_with_ambiguous_usable_transaction_id", type number},
+		        {"recorded_usd_eligible_for_sensitivity", type number},
+		        {"sensitivity_transaction_ids", Int64.Type, true},
+		        {"exploratory_one_value_per_transaction_usd", type number},
+		        {"usable_transaction_id_pct", type number},
+		        {"purchase_events_with_repeated_usable_id_pct", type number},
+		        {"usable_usd_pct", type number},
+		        {"zero_usd_pct", type number},
+		        {"transaction_counts_reconcile", type logical},
+		        {"revenue_counts_reconcile", type logical},
+		        {"sensitivity_revenue_partition_reconciles", type logical},
+		        {"approved_outcome_totals_reconcile", type logical},
+		        {"full_period_quality_totals_match_03a", type logical}
+		    }),
+		    Checked = PQAllowed(Source, "row_type", {"category", "reconciliation"}, "Stage03f")
+		in
+		    Checked
+	lineageTag: 16f36e4f-d559-405b-83dc-69dbc5fef7b5
+
+	annotation PBI_ResultType = Table
+
+expression Stage04a =
+		let
+		    Source = PQReadCsv("data/analysis/04a_ordered_shopping_funnel.csv", {
+		        {"population", type text},
+		        {"section", type text},
+		        {"metric", type text},
+		        {"count", Int64.Type, true},
+		        {"denominator", Int64.Type, true},
+		        {"denominator_basis", type text},
+		        {"rate", type number},
+		        {"check_passed", type logical}
+		    }),
+		    Checked = PQAllowed(Source, "section", {"cart_journey", "checkout_diagnostic", "checkout_journey", "coverage", "deepest_strict_stage", "from_timed_view", "independent_stage", "ordered_reach", "population", "purchase_path", "stage_progression", "timestamp_ties", "validation"}, "Stage04a")
+		in
+		    Checked
+	lineageTag: dd8906a2-eb0d-44c5-8a7b-c2c28873ea12
+
+	annotation PBI_ResultType = Table
+
+expression Stage04b_01 =
+		let
+		    Source = PQReadCsv("data/analysis/04b_01_product_identifier_validation.csv", {
+		        {"section", type text},
+		        {"stage", type text},
+		        {"category", type text},
+		        {"item_name", type text},
+		        {"item_id", type text},
+		        {"metric_count", Int64.Type, true},
+		        {"denominator", Int64.Type, true},
+		        {"check_passed", type logical},
+		        {"rate", type number}
+		    }),
+		    Checked = PQAllowed(Source, "section", {"coverage", "exploratory_name_progression", "id_format", "id_overlap", "name_overlap", "name_stage_mapping", "validation"}, "Stage04b_01")
+		in
+		    Checked
+	lineageTag: a397be7e-e209-422b-ac64-8eb4d23b8ef4
+
+	annotation PBI_ResultType = Table
+
+expression Stage04b_product =
+		let
+		    Source = PQReadCsv("data/analysis/04b_product_interest_vs_purchasing.csv", {
+		        {"section", type text},
+		        {"event_name", type text},
+		        {"item_id", type text},
+		        {"item_name", type text},
+		        {"name_status", type text},
+		        {"progression_screen", type text},
+		        {"metric", type text},
+		        {"metric_count", Int64.Type, true},
+		        {"denominator", Int64.Type, true},
+		        {"denominator_basis", type text},
+		        {"rate", type number},
+		        {"statistic", type number},
+		        {"check_passed", type logical}
+		    }),
+		    Checked = PQAllowed(Source, "section", {"coverage", "product", "validation"}, "Stage04b_product")
+		in
+		    Checked
+	lineageTag: 24ab3dfc-f38a-47ef-a344-f3e8e8899cc8
+
+	annotation PBI_ResultType = Table
+
+expression Stage04c =
+		let
+		    Source = PQReadCsv("data/analysis/04c_purchaser_vs_non_purchaser_behaviour.csv", {
+		        {"section", type text},
+		        {"behaviour_window", type text},
+		        {"acquisition_month", type text},
+		        {"segment", type text},
+		        {"metric", type text},
+		        {"eligible_ids", Int64.Type, true},
+		        {"metric_total", Int64.Type, true},
+		        {"ids_with_metric", Int64.Type, true},
+		        {"mean_per_id", type number},
+		        {"approximate_median_per_id", Int64.Type, true},
+		        {"share_of_ids_with_metric", type number},
+		        {"expected_count", Int64.Type, true},
+		        {"check_passed", type logical}
+		    }),
+		    Checked = PQAllowed(Source, "section", {"behaviour", "coverage", "validation"}, "Stage04c")
+		in
+		    Checked
+	lineageTag: 7f6e944e-348d-409b-b584-d8058789800e
+
+	annotation PBI_ResultType = Table
+
+expression Stage05a =
+		let
+		    Source = PQReadCsv("data/analysis/05a_return_behaviour.csv", {
+		        {"section", type text},
+		        {"acquisition_month", type text},
+		        {"metric", type text},
+		        {"elapsed_day", Int64.Type, true},
+		        {"metric_count", Int64.Type, true},
+		        {"denominator", Int64.Type, true},
+		        {"value", type number},
+		        {"expected_count", Int64.Type, true},
+		        {"check_passed", type logical}
+		    }),
+		    Checked = PQAllowed(Source, "section", {"coverage", "cumulative_return", "daily_activity", "first_return_distribution", "summary", "validation"}, "Stage05a")
+		in
+		    Checked
+	lineageTag: 0c207d49-0220-4060-b845-9ca7200e92e3
+
+	annotation PBI_ResultType = Table
+
+expression Stage05b =
+		let
+		    Source = PQReadCsv("data/analysis/05b_repeat_purchasing.csv", {
+		        {"section", type text},
+		        {"acquisition_month", type text},
+		        {"metric", type text},
+		        {"metric_count", Int64.Type, true},
+		        {"denominator", Int64.Type, true},
+		        {"denominator_basis", type text},
+		        {"value", type number},
+		        {"expected_count", Int64.Type, true},
+		        {"check_passed", type logical}
+		    }),
+		    Checked = PQAllowed(Source, "section", {"cohort", "events", "restricted_repeat", "timing", "transaction_quality", "transaction_repeat", "validation"}, "Stage05b")
+		in
+		    Checked
+	lineageTag: 474aa363-0ace-4d39-bacf-0e41ac1488a7
+
+	annotation PBI_ResultType = Table
+
+expression Stage05c =
+		let
+		    Source = PQReadCsv("data/analysis/05c_retention_by_acquisition_source.csv", {
+		        {"section", type text},
+		        {"acquisition_month", type text},
+		        {"approach", type text},
+		        {"pair_status", type text},
+		        {"source_status", type text},
+		        {"first_user_source", type text},
+		        {"medium_status", type text},
+		        {"first_user_medium", type text},
+		        {"small_acquisition_group", type logical},
+		        {"small_purchaser_group", type logical},
+		        {"metric", type text},
+		        {"metric_count", Int64.Type, true},
+		        {"denominator", Int64.Type, true},
+		        {"denominator_basis", type text},
+		        {"rate", type number},
+		        {"expected_count", Int64.Type, true},
+		        {"check_passed", type logical}
+		    }),
+		    Checked = PQAllowed(Source, "section", {"acquisition_group", "approach_total", "group_validation", "validation"}, "Stage05c")
+		in
+		    Checked
+	lineageTag: 52b77508-8989-4bdb-b2b8-d8a7faefd4ea
+
+	annotation PBI_ResultType = Table
+
+expression Stage01_date =
+		PQReadCsv("data/profiling/01_date_coverage.csv", {
+		    {"first_table_date", type date},
+		        {"last_table_date", type date},
+		        {"daily_table_count", Int64.Type, true},
+		        {"calendar_day_count", Int64.Type, true},
+		        {"missing_day_count", Int64.Type, true},
+		        {"missing_dates", type text}
+		})
+	lineageTag: 50b4431a-f6e3-41f0-bd53-80a64044b2c0
+
+	annotation PBI_ResultType = Table
+
+expression Stage03_pseudo =
+		PQReadCsv("data/profiling/03_pseudonymous_users_and_sessions.csv", {
+		    {"pseudonymous_user_count", Int64.Type, true},
+		        {"observed_session_count", Int64.Type, true},
+		        {"session_start_event_count", Int64.Type, true},
+		        {"missing_user_id_event_count", Int64.Type, true},
+		        {"missing_session_id_event_count", Int64.Type, true},
+		        {"conflicting_session_id_event_count", Int64.Type, true},
+		        {"events_without_usable_session_pair", Int64.Type, true}
+		})
+	lineageTag: f51a061f-6de4-4586-b824-cb7f99f22148
+
+	annotation PBI_ResultType = Table
+
+expression PQAuditRows =
+		(input as table, export as text, metricColumn as text, actualColumn as text) as table =>
+		let
+		    Named = Table.RenameColumns(input, {{metricColumn, "CheckName"}, {actualColumn, "ActualCount"}}),
+		    WithSource = Table.AddColumn(Named, "SourceExport", each export, type text),
+		    Projected = Table.SelectColumns(WithSource, {"SourceExport", "section", "CheckName", "check_passed", "population", "event_name", "stage", "behaviour_window", "segment", "acquisition_month", "approach", "pair_status", "source_status", "first_user_source", "medium_status", "first_user_medium", "ActualCount", "expected_count", "denominator"}, MissingField.UseNull)
+		in
+		    if Table.IsEmpty(Table.SelectRows(Projected, each [check_passed] = null)) then Projected
+		    else error Error.Record("Missing explicit audit result", export, null)
+	lineageTag: 22d47f48-8703-42fb-aad5-c7b0abb40eda
+
+	annotation PBI_ResultType = Function
+
+expression QADailyTotals = PQGrain(Table.SelectRows(Stage02b, each List.Contains({"daily_total"}, [row_type])), {"acquisition_date"}, {"acquisition_date"}, "02b daily totals")
+	lineageTag: b95ff31e-9a08-4adc-9383-623dc4aa8482
+
+	annotation PBI_ResultType = Table
+
+expression QAPeriodAcquisition =
+		let
+		    Daily = Table.Group(PQCategoryKey(Table.SelectRows(Stage02b, each [row_type] = "category")),
+		        {"CategoryKey"}, {{"DailySum", each List.Sum([newly_acquired_users]), Int64.Type}}),
+		    Approved = PQGrain(PQCategoryKey(Table.SelectRows(Stage02a, each [row_type] = "category")),
+		        {"CategoryKey"}, {"CategoryKey"}, "02a categories"),
+		    Matched = PQMatch(PQMatch(Daily, "CategoryKey", Approved, "CategoryKey", "02b to 02a"),
+		        "CategoryKey", Daily, "CategoryKey", "02a to 02b"),
+		    Joined = Table.NestedJoin(Matched, {"CategoryKey"}, Approved, {"CategoryKey"}, "Approved"),
+		    Counts = Table.ExpandTableColumn(Joined, "Approved", {"newly_acquired_users"}, {"ApprovedCount"})
+		in
+		    if Table.IsEmpty(Table.SelectRows(Counts, each [DailySum] <> [ApprovedCount])) then Counts
+		    else error "02b category sums differ from 02a."
+	lineageTag: 7c8f64d5-d25a-4558-9d66-7329615ff87a
+
+	annotation PBI_ResultType = Table
+
+expression QAMarketingTransitions = Table.SelectRows(Stage03d, each List.Contains({"transition"}, [row_type]))
+	lineageTag: 4f328fad-fc43-4407-af49-484227c53b6a
+
+	annotation PBI_ResultType = Table
+
+expression QAMarketingFullReconciliation = PQGrain(Table.SelectRows(Stage03d, each List.Contains({"reconciliation"}, [row_type])), {"approach"}, {"approach"}, "03d reconciliation")
+	lineageTag: 4d7db0d0-0d8e-46b5-be58-43e19cd1ac8f
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,617 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "50a90657eea821db984c",
+  "position": {
+    "x": 32,
+    "y": 1146,
+    "z": 21000,
+    "height": 259,
+    "width": 1376,
+    "tabOrder": 21000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAcquisitionCategory"
+                    }
+                  },
+                  "Property": "first_user_source"
+                }
+              },
+              "queryRef": "DimAcquisitionCategory.first_user_source",
+              "nativeQueryRef": "first_user_source",
+              "active": true,
+              "displayName": "Source"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAcquisitionCategory"
+                    }
+                  },
+                  "Property": "first_user_medium"
+                }
+              },
+              "queryRef": "DimAcquisitionCategory.first_user_medium",
+              "nativeQueryRef": "first_user_medium",
+              "active": true,
+              "displayName": "Medium"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RetentionByGroup"
+                    }
+                  },
+                  "Property": "Group Subsequent Activity Rate"
+                }
+              },
+              "queryRef": "RetentionByGroup.Group Subsequent Activity Rate",
+              "nativeQueryRef": "Group Subsequent Activity Rate",
+              "active": true,
+              "displayName": "Returned"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RetentionByGroup"
+                    }
+                  },
+                  "Property": "Group Strictly Later Session Rate"
+                }
+              },
+              "queryRef": "RetentionByGroup.Group Strictly Later Session Rate",
+              "nativeQueryRef": "Group Strictly Later Session Rate",
+              "active": true,
+              "displayName": "Later session"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RetentionByGroup"
+                    }
+                  },
+                  "Property": "Group Repeat Single Owner IDs Rate"
+                }
+              },
+              "queryRef": "RetentionByGroup.Group Repeat Single Owner IDs Rate",
+              "nativeQueryRef": "Group Repeat Single Owner IDs Rate",
+              "active": true,
+              "displayName": "Repeat share"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RetentionByGroup"
+                    }
+                  },
+                  "Property": "Group Subsequent Activity Denominator"
+                }
+              },
+              "queryRef": "RetentionByGroup.Group Subsequent Activity Denominator",
+              "nativeQueryRef": "Group Subsequent Activity Denominator",
+              "active": true,
+              "displayName": "Eligible IDs"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RetentionByGroup"
+                    }
+                  },
+                  "Property": "Group Repeat Single Owner IDs Denominator"
+                }
+              },
+              "queryRef": "RetentionByGroup.Group Repeat Single Owner IDs Denominator",
+              "nativeQueryRef": "Group Repeat Single Owner IDs Denominator",
+              "active": true,
+              "displayName": "Purchasers"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RetentionByGroup"
+                    }
+                  },
+                  "Property": "Small Acquisition Group Flag"
+                }
+              },
+              "queryRef": "RetentionByGroup.Small Acquisition Group Flag",
+              "nativeQueryRef": "Small Acquisition Group Flag",
+              "active": true,
+              "displayName": "ID group flag"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "RetentionByGroup"
+                    }
+                  },
+                  "Property": "Small Purchaser Group Flag"
+                }
+              },
+              "queryRef": "RetentionByGroup.Small Purchaser Group Flag",
+              "nativeQueryRef": "Small Purchaser Group Flag",
+              "active": true,
+              "displayName": "Purchaser flag"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAcquisitionCategory"
+                    }
+                  },
+                  "Property": "pair_status"
+                }
+              },
+              "queryRef": "DimAcquisitionCategory.pair_status",
+              "nativeQueryRef": "pair_status",
+              "active": true,
+              "displayName": "Pair"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAcquisitionCategory"
+                    }
+                  },
+                  "Property": "source_status"
+                }
+              },
+              "queryRef": "DimAcquisitionCategory.source_status",
+              "nativeQueryRef": "source_status",
+              "active": true,
+              "displayName": "Source status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimAcquisitionCategory"
+                    }
+                  },
+                  "Property": "medium_status"
+                }
+              },
+              "queryRef": "DimAcquisitionCategory.medium_status",
+              "nativeQueryRef": "medium_status",
+              "active": true,
+              "displayName": "Medium status"
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "grid": [
+        {
+          "properties": {
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "autoSizeColumnWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'fixedWidth'"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "values": [
+        {
+          "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "wordWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "171D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DimAcquisitionCategory.first_user_source"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "83D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DimAcquisitionCategory.first_user_medium"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "77D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RetentionByGroup.Group Subsequent Activity Rate"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "92D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RetentionByGroup.Group Strictly Later Session Rate"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "94D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RetentionByGroup.Group Repeat Single Owner IDs Rate"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RetentionByGroup.Group Subsequent Activity Denominator"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "86D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RetentionByGroup.Group Repeat Single Owner IDs Denominator"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "135D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RetentionByGroup.Small Acquisition Group Flag"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "148D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "RetentionByGroup.Small Purchaser Group Flag"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "87D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DimAcquisitionCategory.pair_status"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DimAcquisitionCategory.source_status"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "91D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "DimAcquisitionCategory.medium_status"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Which acquisition groups warrant follow-up?'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#172638'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI Semibold'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "altText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Which acquisition groups warrant follow-up?'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Complete 14-day cohort. No ranking. Check eligible IDs, purchasers and small-group flags before comparing rates · 05c'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#45566B'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontFamily": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Segoe UI'"
+                }
+              }
+            },
+            "titleWrap": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

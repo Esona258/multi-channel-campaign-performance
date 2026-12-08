@@ -1,0 +1,108 @@
+table ItemCoverage
+	lineageTag: 7e88862e-2a85-4e17-b74b-61075982154d
+
+	/// Events with empty item arrays for the one selected event stage.
+	measure 'Events Without Items Count' =
+			IF(
+			    HASONEVALUE(ItemCoverage[event_name]),
+			    CALCULATE(
+			        IF(COUNTROWS(ItemCoverage) = 1, SELECTEDVALUE(ItemCoverage[metric_count])),
+			        KEEPFILTERS(ItemCoverage[metric] = "events_without_items")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Item Coverage
+		lineageTag: a4d9eb7c-92e1-4245-a5b4-daea172cc782
+
+	/// Eligible denominator for events with empty item arrays for the one selected event stage.
+	measure 'Events Without Items Denominator' =
+			IF(
+			    HASONEVALUE(ItemCoverage[event_name]),
+			    CALCULATE(
+			        IF(COUNTROWS(ItemCoverage) = 1, SELECTEDVALUE(ItemCoverage[denominator])),
+			        KEEPFILTERS(ItemCoverage[metric] = "events_without_items")
+			    )
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Item Coverage
+		lineageTag: 5f37190a-d28a-465f-a66a-454bed9ffae6
+
+	/// All recorded purchase item rows.
+	measure 'Purchase Item Rows' =
+			CALCULATE(
+			    IF(COUNTROWS(ItemCoverage) = 1, SELECTEDVALUE(ItemCoverage[metric_count])),
+			    FILTER(ALL(ItemCoverage), ItemCoverage[event_name] = "purchase" && ItemCoverage[metric] = "item_rows")
+			)
+		formatString: #,0
+		displayFolder: 05 Data Quality and Reliability\Item Coverage
+		lineageTag: 84a57539-e8c5-455f-81d4-e4d1eb795980
+
+	/// Events with empty item arrays for the one selected event stage. Divided by the eligible denominator.
+	measure 'Empty Item Array Share' = DIVIDE([Events Without Items Count], [Events Without Items Denominator])
+		formatString: 0.00%
+		displayFolder: 05 Data Quality and Reliability\Item Coverage
+		lineageTag: 387cbc8e-fbdc-4d97-af99-2df762f26fc0
+
+	column section
+		dataType: string
+		lineageTag: 5130b7fc-c567-4850-a908-ba8bb2b25c75
+		summarizeBy: none
+		sourceColumn: section
+
+	column event_name
+		dataType: string
+		lineageTag: 351f3c62-cc24-4eb0-9279-698ce0fe0ec8
+		summarizeBy: none
+		sourceColumn: event_name
+
+	column metric
+		dataType: string
+		lineageTag: 454d72aa-26f9-40ba-afd6-76c88e0f8dc2
+		summarizeBy: none
+		sourceColumn: metric
+
+	column metric_count
+		dataType: int64
+		isHidden
+		lineageTag: 9a0658c0-25ed-42a7-882a-a5c6e38937e8
+		summarizeBy: none
+		sourceColumn: metric_count
+
+	column denominator
+		dataType: int64
+		isHidden
+		lineageTag: 6dfe9e69-e352-42ad-ba16-c2c558283816
+		summarizeBy: none
+		sourceColumn: denominator
+
+	column denominator_basis
+		dataType: string
+		lineageTag: 10ff572d-3652-4184-af0a-eb6093b502b3
+		summarizeBy: none
+		sourceColumn: denominator_basis
+
+	column rate
+		dataType: double
+		isHidden
+		lineageTag: 5b3e5e55-b4f8-4e61-8dff-bcf99a65910a
+		summarizeBy: none
+		sourceColumn: rate
+
+	column MetricLabel
+		dataType: string
+		lineageTag: 6bbee519-757f-4534-bc8f-9eeea4283bd5
+		summarizeBy: none
+		sourceColumn: MetricLabel
+
+	partition ItemCoverage = m
+		mode: import
+		source =
+				let
+				    Rows = Table.SelectRows(Stage04b_product, each List.Contains({"coverage"}, [section])),
+				    Projected = Table.SelectColumns(Rows, {"section", "event_name", "metric", "metric_count", "denominator", "denominator_basis", "rate"}),
+				    ReadableMetrics = Table.AddColumn(Projected, "MetricLabel", each if [metric] = null then null else Text.Proper(Text.Replace([metric], "_", " "), "en-US"), type text)
+				in
+				    PQGrain(ReadableMetrics, {"section", "event_name", "metric"}, {"section", "event_name", "metric"}, "ItemCoverage")
+
+	annotation PBI_ResultType = Table
+

@@ -45,3 +45,21 @@ __pycache__/
 # Original profiling exports retained locally
 /data/profiling/04c_event_traffic_key_coverage.csv
 /data/profiling/05e_repeated_purchase_transaction_ids.csv
+
+# Power BI local state and original or partial exports
+/dashboard/*.pbix
+/dashboard/*.SemanticModel/
+/dashboard/*.Report/
+/dashboard/pbip/**/.pbi/
+/dashboard/pbip/**/.platform
+/dashboard/pbip/**/*.abf
+/dashboard/pbip/**/DAXQueries/
+/dashboard/pbip/**/TMDLScripts/
+/dashboard/pbip/**/_backups/
+
+# Local Power BI build recipes and duplicate design resources
+/dashboard/power_query/
+/dashboard/model/
+/dashboard/design/
+/dashboard/measures/*.tmdl
+/dashboard/measures/README.md
