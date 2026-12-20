@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-ZA"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>XYZ Print | Campaign calculator</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f8f1;color:#103f37;font:16px/1.5 Arial,sans-serif}main{width:min(94%,880px);margin:5vh auto}header,footer,label{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}header{border-bottom:1px solid #ccd7cf;padding-bottom:15px}header b{font-size:21px;letter-spacing:-1px}small{font:bold 12px monospace;text-transform:uppercase;letter-spacing:1px}h1{font-size:clamp(31px,5vw,52px);line-height:1.05;letter-spacing:-.055em;margin:32px 0 10px}p{max-width:670px}section{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0}article{background:#103f37;color:#fffef7;padding:26px;border-radius:18px}output{font-size:42px;font-weight:bold;letter-spacing:-1px;display:block;color:#ffcea5}input{width:100%;accent-color:#12624d;margin:12px 0 20px;cursor:pointer}button{color:inherit;background:none;border:1px solid #829f95;padding:8px 13px;border-radius:20px;font-weight:bold;cursor:pointer;margin:4px}button:hover{background:#dceee3}article p{border-top:1px solid #688f81;padding-top:14px;margin-bottom:0}footer{font-size:13px;border-top:1px solid #ccd7cf;padding-top:16px}a{color:inherit} @media(max-width:650px){section{grid-template-columns:1fr}main{width:90%}}
+</style>
+<main><header><b>Market &amp; Method</b><small>Esona Sisulu / XYZ Print</small></header>
+<h1>Would you increase ad spend?</h1>
+<p>Keep 500 submitted quotes, R800 per order and R10,000 in advertising fixed. Change one assumption to see what happens to the money left after costs.</p>
+<section><div>
+<label for="orders">Completed orders <b id="o"></b></label><input id="orders" type="range" min="0" max="500" value="50">
+<label for="margin">Contribution margin before ads <b id="m"></b></label><input id="margin" type="range" min="1" max="100" value="20">
+<label for="cost">Cost of changing the process <b id="c"></b></label><input id="cost" type="range" min="0" max="5000" step="100" value="0">
+<button id="reset">Reset</button><button id="threshold">Try break-even</button></div>
+<article aria-live="polite"><small>Contribution after campaign costs</small><output id="net"></output><div id="stats"></div><p id="rule"></p><p id="gap"></p></article></section>
+<footer><span>Fictional scenario · Before fixed overheads · No tracking</span><span>Return on ad spend = attributed sales ÷ ad spend</span></footer></main>
+<script>
+const el=id=>document.getElementById(id), money=x=>(x<0?'−':'')+'R'+Math.abs(x).toLocaleString('en-US');
+function render(){
+ const n=+el('orders').value,m=+el('margin').value,c=+el('cost').value;
+ const unit=8*m,needed=Math.ceil((10000+c)/unit),left=unit*n-10000-c;
+ el('o').textContent=n;el('m').textContent=m+'%';el('c').textContent=money(c);
+ el('net').textContent=money(left);el('net').style.color=left<0?'#ffcea5':'#c2f0cf';
+ el('stats').textContent=(n/5).toFixed(1)+'% conversion · '+(n*.08).toFixed(2)+'× ROAS';
+ el('rule').textContent='Each order contributes '+money(unit)+'. Covering '+money(10000+c)+' requires '+needed+' orders ('+(needed/5).toFixed(1)+'% of quotes).';
+ el('gap').textContent=needed>500?'Even converting every quote would leave a shortfall.':left<0?'Another '+(needed-n)+' order'+(needed-n===1?'':'s')+' would cover the gap.':'Costs covered. Check how many orders the ads actually added before scaling.';
+ el('threshold').disabled=needed>500;el('threshold').onclick=()=>{el('orders').value=needed;render()};
+}
+document.querySelectorAll('input').forEach(field=>field.oninput=render);
+el('reset').onclick=()=>{for(const x of document.querySelectorAll('input'))x.value=x.defaultValue;render()};render();
+</script></html>
