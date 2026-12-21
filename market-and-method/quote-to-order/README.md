@@ -58,8 +58,10 @@ I placed a test order on a private demo. [Try the offline version](XYZ-Print.htm
 | `quote_submit` | The visitor submitted the quote |
 | `purchase` | 10 A3 posters × R24 plus R75.50 setup matched the R315.50 event value in ZAR |
 
-The test used a simulated Instagram campaign label. DebugView showed two page views and one session start. Counting the views as two customers would overstate the evidence. The saved user funnel had no processed results at review. This check supports event tracking only. The 500 quotes and 50 orders above are separate scenario inputs. No live ads ran, no customers were interviewed and no sales uplift is claimed.
+The test used a simulated Instagram campaign label. DebugView showed two page views and one session start. Counting the views as two customers would overstate the evidence. The processed 19–20 December 2026 closed funnel subsequently showed one desktop test user at each of the four steps. This confirms the instrumentation for one journey. It cannot estimate customer conversion. This check supports event tracking only. The 500 quotes and 50 orders above are separate scenario inputs. No live ads ran, no customers were interviewed and no sales uplift is claimed.
 
 ## How to reproduce the analysis
 
 Run `python model.py` with Python 3 to reproduce the four scenarios and check the thresholds. Change the margin or add a fixed intervention cost to test the recommendation. The model requires no packages, account or external data. This case is separate from the Google Merchandise Store analysis.
+
+[All Market & Method decisions](../README.md)
